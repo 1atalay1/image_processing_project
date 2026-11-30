@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# model weights are large and are produced by Colab; add a final model with `git add -f` if you want it in the repository
+*.pt
+*.onnx
+# local data
+/data/
+/prep/
+/runs/

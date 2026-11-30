@@ -1,0 +1,467 @@
+import 'dart:async';
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+
+import 'classifier.dart';
+import 'heatmap.dart';
+import 'lesion_model.dart';
+import 'model_info.dart';
+import 'preprocess.dart';
+
+/// One analysed photo.
+class Analysis {
+  Analysis(this.prediction, this.image, this.heatmap, this.preprocessing);
+
+  final Prediction prediction;
+  final ui.Image image; // exactly what the model saw
+  final ui.Image heatmap;
+  final Duration preprocessing;
+
+  void dispose() {
+    image.dispose();
+    heatmap.dispose();
+  }
+}
+
+RgbImage _prepareInBackground((Uint8List, int) job) => preparePhoto(job.$1, job.$2);
+
+Future<ui.Image> _toImage(Uint8List rgba, int size) {
+  final done = Completer<ui.Image>();
+  ui.decodeImageFromPixels(rgba, size, size, ui.PixelFormat.rgba8888, done.complete);
+  return done.future;
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key, required this.loadModel});
+
+  final Future<LesionModel> Function() loadModel;
+
+  @override
+  State<HomePage> createState() => HomePageState();
+}
+
+class HomePageState extends State<HomePage> {
+  final _picker = ImagePicker();
+  LesionModel? _model;
+  SelfCheck? _selfCheck;
+  Object? _loadError;
+  Analysis? _analysis;
+  String? _error;
+  bool _busy = false;
+  bool _showHeatmap = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  Future<void> _start() async {
+    try {
+      final model = await widget.loadModel();
+      if (!mounted) return;
+      setState(() => _model = model);
+      SelfCheck check;
+      try {
+        check = await model.selfCheck();
+      } catch (e) {
+        check = SelfCheck(false, '$e');
+      }
+      if (!mounted) return;
+      setState(() => _selfCheck = check);
+      await _recoverLostPhoto();
+    } catch (e) {
+      if (mounted) setState(() => _loadError = e);
+    }
+  }
+
+  /// Android may stop the app while the camera is open; the picture is handed over on restart.
+  Future<void> _recoverLostPhoto() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      final lost = await _picker.retrieveLostData();
+      final file = lost.file;
+      if (file != null) await analyzeBytes(await file.readAsBytes());
+    } catch (_) {
+      // nothing to recover
+    }
+  }
+
+  @override
+  void dispose() {
+    _model?.close();
+    _analysis?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pick(ImageSource source) async {
+    try {
+      // large photos are first reduced by the system (keeps decoding fast); the final resize repeats training exactly
+      final file = await _picker.pickImage(source: source, maxWidth: 2048, maxHeight: 2048, imageQuality: 100);
+      if (file != null) await analyzeBytes(await file.readAsBytes());
+    } catch (e) {
+      if (mounted) setState(() => _error = 'Could not open the photo: $e');
+    }
+  }
+
+  /// Prepares one photo file and runs the model on it.
+  Future<void> analyzeBytes(Uint8List bytes) async {
+    final model = _model;
+    if (model == null || _busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final size = model.info.inputSize;
+      final watch = Stopwatch()..start();
+      final rgb = await compute(_prepareInBackground, (bytes, size));
+      final preprocessing = watch.elapsed;
+      final prediction = await model.predict(rgb.pixels);
+      final heat = upsampleCam(prediction.cam, prediction.top, prediction.camHeight, prediction.camWidth, size);
+      final image = await _toImage(toRgba(rgb.pixels), size);
+      final heatmap = await _toImage(blendHeatmap(rgb.pixels, heat), size);
+      if (!mounted) return;
+      final previous = _analysis;
+      setState(() => _analysis = Analysis(prediction, image, heatmap, preprocessing));
+      WidgetsBinding.instance.addPostFrameCallback((_) => previous?.dispose());
+    } on FormatException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'The photo could not be analysed: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Skin Lesion Classifier')),
+      body: SafeArea(child: _body(context)),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    final model = _model;
+    if (_loadError != null) return _LoadError(error: _loadError!);
+    if (model == null) {
+      return const Center(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          CircularProgressIndicator(),
+          SizedBox(height: 16),
+          Text('Loading the model…'),
+        ]),
+      );
+    }
+    final analysis = _analysis;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+      children: [
+        const _Disclaimer(),
+        if (model.info.placeholder) const _PlaceholderBanner(),
+        _ModelCard(info: model.info, selfCheck: _selfCheck),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(
+            child: FilledButton.icon(
+              onPressed: _busy ? null : () => _pick(ImageSource.camera),
+              icon: const Icon(Icons.photo_camera),
+              label: const Text('Take photo'),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: FilledButton.tonalIcon(
+              onPressed: _busy ? null : () => _pick(ImageSource.gallery),
+              icon: const Icon(Icons.photo_library),
+              label: const Text('Choose photo'),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        Text(
+          'Fill most of the frame with the lesion, in good light and in focus. Only the centre square is analysed, '
+          'and the photo never leaves the phone.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        if (_busy) const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: LinearProgressIndicator()),
+        if (_error != null) _ErrorCard(message: _error!),
+        if (analysis != null) ...[
+          const SizedBox(height: 16),
+          _ImagePanel(
+            analysis: analysis,
+            showHeatmap: _showHeatmap,
+            onToggle: (value) => setState(() => _showHeatmap = value),
+          ),
+          const SizedBox(height: 8),
+          _Results(info: model.info, analysis: analysis),
+        ],
+      ],
+    );
+  }
+}
+
+class _Disclaimer extends StatelessWidget {
+  const _Disclaimer();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      color: colors.tertiaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.warning_amber_rounded, color: colors.onTertiaryContainer),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'Research prototype, not a medical device. The model makes many mistakes, especially on photos unlike the '
+              'ones it learned from. Never use it to diagnose skin cancer or to rule it out. If a spot worries you or '
+              'changes, see a dermatologist.',
+              style: TextStyle(color: colors.onTertiaryContainer),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _PlaceholderBanner extends StatelessWidget {
+  const _PlaceholderBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      color: colors.errorContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Text(
+          'UNTRAINED PLACEHOLDER MODEL: its outputs are meaningless. Copy the files exported by the Colab notebook '
+          'into mobile/assets/model/ and rebuild the app.',
+          style: TextStyle(color: colors.onErrorContainer, fontWeight: FontWeight.w600),
+        ),
+      ),
+    );
+  }
+}
+
+class _ModelCard extends StatelessWidget {
+  const _ModelCard({required this.info, required this.selfCheck});
+
+  final ModelInfo info;
+  final SelfCheck? selfCheck;
+
+  static String _percent(double value) => '${(100 * value).round()}%';
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
+    final evaluation = info.evaluation;
+    final melanoma = evaluation?.recall['MEL'];
+    final check = selfCheck;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Model: ${info.recipeLabel}', style: text.titleSmall),
+          const SizedBox(height: 4),
+          Text(
+            evaluation == null
+                ? 'No test results are stored with this model.'
+                : 'On PAD-UFES-20 smartphone photos (cross-validation on unseen patients) its balanced accuracy was '
+                    '${_percent(evaluation.balancedAccuracy)} (95% CI ${_percent(evaluation.ciLow)}–'
+                    '${_percent(evaluation.ciHigh)}).'
+                    '${melanoma == null ? '' : ' It missed ${_percent(1 - melanoma)} of the melanomas.'}',
+            style: text.bodySmall,
+          ),
+          const SizedBox(height: 8),
+          Row(children: [
+            Icon(
+              check == null ? Icons.hourglass_top : (check.passed ? Icons.verified : Icons.error),
+              size: 18,
+              color: check == null ? colors.outline : (check.passed ? colors.primary : colors.error),
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                check == null
+                    ? 'Checking the model on this phone…'
+                    : check.passed
+                        ? 'Self-check passed: this phone reproduces the Python outputs.'
+                        : 'Self-check FAILED (${check.detail}). Do not rely on the outputs.',
+                style: text.bodySmall?.copyWith(color: check != null && !check.passed ? colors.error : null),
+              ),
+            ),
+          ]),
+        ]),
+      ),
+    );
+  }
+}
+
+class _ImagePanel extends StatelessWidget {
+  const _ImagePanel({required this.analysis, required this.showHeatmap, required this.onToggle});
+
+  final Analysis analysis;
+  final bool showHeatmap;
+  final ValueChanged<bool> onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 360),
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: RawImage(
+                image: showHeatmap ? analysis.heatmap : analysis.image,
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.medium,
+              ),
+            ),
+          ),
+        ),
+      ),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: const Text('Show where the model looked'),
+        value: showHeatmap,
+        onChanged: onToggle,
+      ),
+      if (showHeatmap)
+        Text(
+          'Yellow to red marks the regions that raised the score of the top class (class activation map). It is not an '
+          'outline of the lesion.',
+          style: text.bodySmall,
+        ),
+    ]);
+  }
+}
+
+class _Results extends StatelessWidget {
+  const _Results({required this.info, required this.analysis});
+
+  final ModelInfo info;
+  final Analysis analysis;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final scores = analysis.prediction.probabilities;
+    final order = List<int>.generate(scores.length, (i) => i)..sort((a, b) => scores[b].compareTo(scores[a]));
+    final top = info.classes[order.first];
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Model output', style: text.titleMedium),
+          const SizedBox(height: 6),
+          Text('Highest score: ${top.name}',
+              key: const Key('top-class'), style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            'The model always picks one of six classes, even for healthy skin or another condition. A score is not the '
+            'probability that you have a disease.',
+            style: text.bodySmall,
+          ),
+          const SizedBox(height: 12),
+          for (final i in order)
+            _ScoreRow(skinClass: info.classes[i], score: scores[i], highlight: i == order.first),
+          const SizedBox(height: 8),
+          Text(
+            'Prepared in ${analysis.preprocessing.inMilliseconds} ms · model ran in '
+            '${analysis.prediction.inferenceTime.inMilliseconds} ms · on this phone',
+            style: text.bodySmall,
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _ScoreRow extends StatelessWidget {
+  const _ScoreRow({required this.skinClass, required this.score, required this.highlight});
+
+  final SkinClass skinClass;
+  final double score;
+  final bool highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final weight = highlight ? FontWeight.w700 : FontWeight.w400;
+    return Padding(
+      key: Key('score-${skinClass.code}'),
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: Text('${skinClass.name} · ${skinClass.code}', style: text.bodyMedium?.copyWith(fontWeight: weight))),
+          Text('${(100 * score).toStringAsFixed(1)}%', style: text.bodyMedium?.copyWith(fontWeight: weight)),
+        ]),
+        const SizedBox(height: 3),
+        LinearProgressIndicator(value: score.clamp(0.0, 1.0), minHeight: 6, borderRadius: BorderRadius.circular(3)),
+        Text(skinClass.category, style: text.labelSmall),
+      ]),
+    );
+  }
+}
+
+class _ErrorCard extends StatelessWidget {
+  const _ErrorCard({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      color: colors.errorContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Text(message, style: TextStyle(color: colors.onErrorContainer)),
+      ),
+    );
+  }
+}
+
+class _LoadError extends StatelessWidget {
+  const _LoadError({required this.error});
+
+  final Object error;
+
+  @override
+  Widget build(BuildContext context) {
+    final missing = error is ModelNotBundled;
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        const Icon(Icons.info_outline, size: 48),
+        const SizedBox(height: 16),
+        Text(
+          missing ? 'No model in this build' : 'The model could not be loaded',
+          style: Theme.of(context).textTheme.titleLarge,
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 12),
+        Text(
+          missing
+              ? 'Export the model with the Colab notebook (section 7), copy skin_lesion.onnx, model_info.json and '
+                  'parity.json into mobile/assets/model/ and rebuild the app.'
+              : '$error',
+          textAlign: TextAlign.center,
+        ),
+      ]),
+    );
+  }
+}

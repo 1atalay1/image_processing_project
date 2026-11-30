@@ -1,0 +1,20 @@
+{
+  "models": [
+    "baseline",
+    "smartphone_aug",
+    "ft_baseline_k20",
+    "ft_smartphone_aug_k50",
+    "dann"
+  ],
+  "seed": 0,
+  "pad_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_pad": 2298,
+  "n_isic": 600,
+  "isic_fold_models": 0
+}
