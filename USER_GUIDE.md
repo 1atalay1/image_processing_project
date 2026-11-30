@@ -56,7 +56,9 @@ explanation was not tested separately; keep that wording in your submission.
 
 ## D. Android app
 
-Full instructions: [mobile/README.md](mobile/README.md). Short version (PowerShell, in the project folder):
+A ready-built APK for most Android phones (64-bit ARM) is in `release/`: copy it to the phone and open it.
+
+To build it yourself, see [mobile/README.md](mobile/README.md). Short version (PowerShell, in the project folder):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\mobile\build_apk.ps1

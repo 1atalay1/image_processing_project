@@ -35,10 +35,13 @@ outputs are meaningless). Run this in the repository root; it needs the Python p
 python -m domainshift.export --placeholder --out_dir mobile/assets/model
 ```
 
-These files are ignored by git. Add them with `git add -f mobile/assets/model/*` if the model should be part of the
-repository.
+This repository includes the final model. Git ignores these files by default, so add a new export with
+`git add -f mobile/assets/model/*`.
 
 ## 2. Build and install
+
+A ready-built APK for 64-bit ARM phones (nearly all current Android phones) is in [`release/`](../release/): copy it
+to the phone and open it. To build the app yourself:
 
 Requirements: Flutter 3.44 or newer and the Android SDK (Android Studio). Check with `flutter doctor`.
 

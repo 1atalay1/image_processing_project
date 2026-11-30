@@ -1,0 +1,106 @@
+{
+  "placeholder": false,
+  "arch": "efficientnet_b0",
+  "recipe": "ft_smartphone_aug_kall",
+  "recipe_label": "Aug + fine-tune (all)",
+  "deployment_training_images": 2298,
+  "protocol": 2,
+  "evaluation": {
+    "description": "patient-level 5-fold cross-validation of this recipe on PAD-UFES-20; the app's model itself is trained on all patients, so it has no held-out test set of its own",
+    "n_images": 2298,
+    "balanced_accuracy": 0.6084654641398463,
+    "balanced_accuracy_ci95": [
+      0.5820674420304709,
+      0.6361812592711253
+    ],
+    "macro_f1": 0.6060982332030211,
+    "recall": {
+      "AK": 0.7415525114155251,
+      "BCC": 0.7696252465483234,
+      "MEL": 0.6025641025641025,
+      "NV": 0.7131147540983607,
+      "SCC": 0.20833333333333334,
+      "BKL": 0.6156028368794325
+    }
+  },
+  "export_note": "ONNX file exported on Google Colab (2026-11-30); checked afterwards on a PC against a PyTorch model rebuilt from the file's own weights (BatchNorm folded into the convolutions). model.pt itself was not compared.",
+  "input": {
+    "name": "pixels",
+    "type": "uint8",
+    "shape": [
+      1,
+      256,
+      256,
+      3
+    ],
+    "preprocessing": "apply EXIF orientation, RGB, centre square crop, Pillow-style antialiased bicubic resize to 256x256"
+  },
+  "classes": [
+    {
+      "code": "AK",
+      "name": "Actinic keratosis",
+      "category": "pre-cancerous"
+    },
+    {
+      "code": "BCC",
+      "name": "Basal cell carcinoma",
+      "category": "cancer"
+    },
+    {
+      "code": "MEL",
+      "name": "Melanoma",
+      "category": "cancer"
+    },
+    {
+      "code": "NV",
+      "name": "Melanocytic nevus (mole)",
+      "category": "benign"
+    },
+    {
+      "code": "SCC",
+      "name": "Squamous cell carcinoma",
+      "category": "cancer"
+    },
+    {
+      "code": "BKL",
+      "name": "Benign keratosis-like lesion",
+      "category": "benign"
+    }
+  ],
+  "onnx_sha256": "07e69f8d3820e6a14338159d176a5e6a5ed697a737f4e91c965e3e07f1d00170",
+  "exported": "2026-11-30",
+  "export_checks": {
+    "max_abs_diff_onnx_vs_pytorch": 1.2503984833921122e-05,
+    "max_abs_diff_wrapper_vs_evaluation": 0.00012194924056529999,
+    "inputs": [
+      {
+        "input": "test picture",
+        "kind": "picture",
+        "probabilities": 8.940696716308594e-07,
+        "cam": 1.2503984833921122e-05,
+        "wrapper": 4.76837158203125e-07
+      },
+      {
+        "input": "mirrored picture",
+        "kind": "picture",
+        "probabilities": 5.364418029785156e-07,
+        "cam": 7.896421476454524e-06,
+        "wrapper": 7.748603820800781e-07
+      },
+      {
+        "input": "darker picture",
+        "kind": "picture",
+        "probabilities": 5.960464477539062e-07,
+        "cam": 7.2944424607445964e-06,
+        "wrapper": 4.172325134277344e-07
+      },
+      {
+        "input": "noise",
+        "kind": "noise",
+        "probabilities": 0.00018395669758319855,
+        "cam": 0.002649407628710369,
+        "wrapper": 0.00012194924056529999
+      }
+    ]
+  }
+}
