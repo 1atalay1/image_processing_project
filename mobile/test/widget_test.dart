@@ -1,0 +1,111 @@
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
+import 'package:skin_lesion_app/main.dart';
+import 'package:skin_lesion_app/src/classifier.dart';
+import 'package:skin_lesion_app/src/home_page.dart';
+import 'package:skin_lesion_app/src/lesion_model.dart';
+import 'package:skin_lesion_app/src/model_info.dart';
+
+const _info = ModelInfo(
+  placeholder: false,
+  recipeLabel: 'Aug + fine-tune (k=50)',
+  arch: 'efficientnet_b0',
+  inputSize: 256,
+  onnxSha256: 'abc',
+  classes: [
+    SkinClass('AK', 'Actinic keratosis', 'pre-cancerous'),
+    SkinClass('BCC', 'Basal cell carcinoma', 'cancer'),
+    SkinClass('MEL', 'Melanoma', 'cancer'),
+    SkinClass('NV', 'Melanocytic nevus (mole)', 'benign'),
+    SkinClass('SCC', 'Squamous cell carcinoma', 'cancer'),
+    SkinClass('BKL', 'Benign keratosis-like lesion', 'benign'),
+  ],
+  evaluation: RecipeEvaluation(balancedAccuracy: 0.54, ciLow: 0.51, ciHigh: 0.57, recall: {'MEL': 0.73}),
+);
+
+class _FakeModel implements LesionModel {
+  Uint8List? lastInput;
+
+  @override
+  ModelInfo get info => _info;
+
+  @override
+  Future<Prediction> predict(Uint8List rgb) async {
+    lastInput = rgb;
+    final cam = Float32List(6 * 7 * 7)..[1 * 49 + 24] = 5; // BCC: evidence in the centre
+    return Prediction(
+        Float32List.fromList([0.1, 0.55, 0.05, 0.2, 0.06, 0.04]), cam, 7, 7, const Duration(milliseconds: 12));
+  }
+
+  @override
+  Future<SelfCheck> selfCheck() async => const SelfCheck(true, 'ok');
+
+  @override
+  Future<void> close() async {}
+}
+
+Uint8List _photo() {
+  final image = img.Image(width: 400, height: 300);
+  img.fill(image, color: img.ColorRgb8(200, 150, 130));
+  img.fillCircle(image, x: 200, y: 150, radius: 50, color: img.ColorRgb8(90, 50, 40));
+  return img.encodePng(image);
+}
+
+void main() {
+  testWidgets('shows the warning and the model card, then the model output for a photo', (tester) async {
+    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    final model = _FakeModel();
+    final home = GlobalKey<HomePageState>();
+    await tester.pumpWidget(SkinLesionApp(loadModel: () async => model, homeKey: home));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('not a medical device'), findsOneWidget);
+    expect(find.textContaining('balanced accuracy was 54%'), findsOneWidget);
+    expect(find.textContaining('missed 27% of the melanomas'), findsOneWidget);
+    expect(find.textContaining('Self-check passed'), findsOneWidget);
+    expect(find.textContaining('PLACEHOLDER'), findsNothing);
+    expect(find.text('Take photo'), findsOneWidget);
+    expect(find.text('Choose photo'), findsOneWidget);
+
+    await tester.runAsync(() => home.currentState!.analyzeBytes(_photo()));
+    await tester.pumpAndSettle();
+
+    expect(model.lastInput, hasLength(256 * 256 * 3));
+    expect(find.text('Highest score: Basal cell carcinoma'), findsOneWidget);
+    expect(find.text('55.0%'), findsOneWidget);
+    for (final c in _info.classes) {
+      expect(find.byKey(Key('score-${c.code}')), findsOneWidget);
+    }
+    // classes are listed from the highest score to the lowest
+    final order = ['BCC', 'NV', 'AK', 'SCC', 'MEL', 'BKL'];
+    final heights = [for (final code in order) tester.getTopLeft(find.byKey(Key('score-$code'))).dy];
+    expect(heights, orderedEquals([...heights]..sort()));
+    expect(find.byType(RawImage), findsOneWidget);
+    expect(find.textContaining('class activation map'), findsOneWidget);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('class activation map'), findsNothing);
+  });
+
+  testWidgets('an unreadable file shows an error instead of a result', (tester) async {
+    final home = GlobalKey<HomePageState>();
+    await tester.pumpWidget(SkinLesionApp(loadModel: () async => _FakeModel(), homeKey: home));
+    await tester.pumpAndSettle();
+    await tester.runAsync(() => home.currentState!.analyzeBytes(Uint8List.fromList([1, 2, 3])));
+    await tester.pumpAndSettle();
+    expect(find.text('This file is not a supported image.'), findsOneWidget);
+    expect(find.textContaining('Highest score'), findsNothing);
+  });
+
+  testWidgets('explains how to add the model when it is not bundled', (tester) async {
+    await tester.pumpWidget(SkinLesionApp(loadModel: () async => throw const ModelNotBundled()));
+    await tester.pumpAndSettle();
+    expect(find.text('No model in this build'), findsOneWidget);
+    expect(find.textContaining('mobile/assets/model/'), findsOneWidget);
+  });
+}

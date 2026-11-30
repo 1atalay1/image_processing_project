@@ -1,0 +1,49 @@
+{
+  "size": 256,
+  "pillow": "12.3.0",
+  "cases": [
+    {
+      "name": "landscape",
+      "width": 640,
+      "height": 480,
+      "tolerance": 0
+    },
+    {
+      "name": "portrait",
+      "width": 301,
+      "height": 538,
+      "tolerance": 0
+    },
+    {
+      "name": "odd_offset",
+      "width": 331,
+      "height": 300,
+      "tolerance": 0
+    },
+    {
+      "name": "large",
+      "width": 1200,
+      "height": 900,
+      "tolerance": 0
+    },
+    {
+      "name": "small_upscaled",
+      "width": 150,
+      "height": 200,
+      "tolerance": 0
+    },
+    {
+      "name": "same_size",
+      "width": 256,
+      "height": 256,
+      "tolerance": 0
+    },
+    {
+      "name": "exif_rotated",
+      "file": "exif_rotated.jpg",
+      "width": 390,
+      "height": 520,
+      "tolerance": 3
+    }
+  ]
+}

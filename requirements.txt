@@ -1,0 +1,13 @@
+torch>=2.2
+torchvision>=0.17
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+pillow>=10.0
+matplotlib>=3.7
+tqdm>=4.65
+onnx>=1.15          # export of the Android model (domainshift/export.py)
+onnxruntime>=1.17    # export check
+onnxscript>=0.1      # only if torch falls back to its dynamo ONNX exporter
+pytest>=7.0          # only for the tests
+nbformat>=5.9        # only for scripts/build_notebook.py
