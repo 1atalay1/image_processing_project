@@ -44,6 +44,13 @@ void main() {
 
     // on a phone screen the results are below the photo, and a list builds only what is on screen: scroll to them
     final page = find.byType(Scrollable).first;
+    // the drawn test picture may be rejected as "not a skin lesion photo"; then ask for the output anyway
+    final anyway = find.text('Show the model output anyway');
+    if (find.byKey(const Key('ood-rejected')).evaluate().isNotEmpty) {
+      await tester.scrollUntilVisible(anyway, 250, scrollable: page);
+      await tester.tap(anyway);
+      await tester.pump(const Duration(milliseconds: 500));
+    }
     await tester.scrollUntilVisible(find.textContaining('Highest score'), 250, scrollable: page);
     for (final code in ['AK', 'BCC', 'MEL', 'NV', 'SCC', 'BKL']) {
       expect(find.byKey(Key('score-$code'), skipOffstage: false), findsOneWidget, reason: code);

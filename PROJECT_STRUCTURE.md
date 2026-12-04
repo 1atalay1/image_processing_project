@@ -55,6 +55,7 @@ The datasets and the image cache are not in the repository; the Colab notebook d
 │   ├── feature_space.py         t-SNE and proxy A-distance between the two domains
 │   ├── plots.py                 shared plotting style
 │   ├── export.py                checked ONNX export and model card for the app
+│   ├── ood.py                   energy score: threshold for rejecting photos that are not skin lesions
 │   ├── writeup.py               writes docs/REPORT.md from the results
 │   └── references.py            the sources cited by the report
 │
@@ -68,6 +69,7 @@ The datasets and the image cache are not in the repository; the Colab notebook d
 ├── tests/                       31 Python tests
 │   ├── test_core.py             labels, metrics, splits, augmentation, Grad-CAM
 │   ├── test_protocol_export.py  recipe versions and the ONNX export checks
+│   ├── test_ood.py              energy / MSP scores, threshold calibration, logits output
 │   └── test_smoke_pipeline.py   every stage end to end on synthetic data
 │
 ├── docs/

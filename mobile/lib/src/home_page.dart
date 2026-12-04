@@ -9,16 +9,22 @@ import 'classifier.dart';
 import 'heatmap.dart';
 import 'lesion_model.dart';
 import 'model_info.dart';
+import 'ood.dart';
 import 'preprocess.dart';
 
 /// One analysed photo.
 class Analysis {
-  Analysis(this.prediction, this.image, this.heatmap, this.preprocessing);
+  Analysis(this.prediction, this.image, this.heatmap, this.preprocessing, [this.ood]);
 
   final Prediction prediction;
   final ui.Image image; // exactly what the model saw
   final ui.Image heatmap;
   final Duration preprocessing;
+
+  /// Whether the photo looks like a skin lesion photo; null when the model has no calibrated threshold.
+  final OodDecision? ood;
+
+  bool get rejected => ood != null && !ood!.accepted;
 
   void dispose() {
     image.dispose();
@@ -52,6 +58,7 @@ class HomePageState extends State<HomePage> {
   String? _error;
   bool _busy = false;
   bool _showHeatmap = true;
+  bool _showRejected = false; // the user asked to see the output for a photo that was not recognised as a lesion
 
   @override
   void initState() {
@@ -121,12 +128,18 @@ class HomePageState extends State<HomePage> {
       final rgb = await compute(_prepareInBackground, (bytes, size));
       final preprocessing = watch.elapsed;
       final prediction = await model.predict(rgb.pixels);
+      final oodConfig = model.info.ood;
+      final logits = prediction.logits;
+      final ood = oodConfig == null || logits == null ? null : oodConfig.decide(logits);
       final heat = upsampleCam(prediction.cam, prediction.top, prediction.camHeight, prediction.camWidth, size);
       final image = await _toImage(toRgba(rgb.pixels), size);
       final heatmap = await _toImage(blendHeatmap(rgb.pixels, heat), size);
       if (!mounted) return;
       final previous = _analysis;
-      setState(() => _analysis = Analysis(prediction, image, heatmap, preprocessing));
+      setState(() {
+        _analysis = Analysis(prediction, image, heatmap, preprocessing, ood);
+        _showRejected = false;
+      });
       WidgetsBinding.instance.addPostFrameCallback((_) => previous?.dispose());
     } on FormatException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -190,8 +203,14 @@ class HomePageState extends State<HomePage> {
         ),
         if (_busy) const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: LinearProgressIndicator()),
         if (_error != null) _ErrorCard(message: _error!),
-        if (analysis != null) ...[
+        if (analysis != null && analysis.rejected && !_showRejected) ...[
           const SizedBox(height: 16),
+          _ImagePanel(analysis: analysis, showHeatmap: false, onToggle: null),
+          const SizedBox(height: 8),
+          _Rejected(decision: analysis.ood!, onShowAnyway: () => setState(() => _showRejected = true)),
+        ] else if (analysis != null) ...[
+          const SizedBox(height: 16),
+          if (analysis.rejected) const _RejectedBanner(),
           _ImagePanel(
             analysis: analysis,
             showHeatmap: _showHeatmap,
@@ -282,6 +301,15 @@ class _ModelCard extends StatelessWidget {
                     '${melanoma == null ? '' : ' It missed ${_percent(1 - melanoma)} of the melanomas.'}',
             style: text.bodySmall,
           ),
+          if (info.ood != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              'Photos that do not look like skin lesion photos are rejected instead of classified'
+              '${info.ood!.targetTpr == null ? '' : ' (tuned to accept ${_percent(info.ood!.targetTpr!)} of real lesion photos)'}.',
+              key: const Key('ood-note'),
+              style: text.bodySmall,
+            ),
+          ],
           const SizedBox(height: 8),
           Row(children: [
             Icon(
@@ -312,7 +340,7 @@ class _ImagePanel extends StatelessWidget {
 
   final Analysis analysis;
   final bool showHeatmap;
-  final ValueChanged<bool> onToggle;
+  final ValueChanged<bool>? onToggle; // null: no heatmap switch
 
   @override
   Widget build(BuildContext context) {
@@ -334,12 +362,15 @@ class _ImagePanel extends StatelessWidget {
           ),
         ),
       ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('Show where the model looked'),
-        value: showHeatmap,
-        onChanged: onToggle,
-      ),
+      if (onToggle != null)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Show where the model looked'),
+          value: showHeatmap,
+          onChanged: onToggle,
+        )
+      else
+        const SizedBox(height: 8),
       if (showHeatmap)
         Text(
           'Yellow to red marks the regions that raised the score of the top class (class activation map). It is not an '
@@ -385,6 +416,72 @@ class _Results extends StatelessWidget {
             style: text.bodySmall,
           ),
         ]),
+      ),
+    );
+  }
+}
+
+/// Shown instead of the scores when the photo does not look like a skin lesion photo.
+class _Rejected extends StatelessWidget {
+  const _Rejected({required this.decision, required this.onShowAnyway});
+
+  final OodDecision decision;
+  final VoidCallback onShowAnyway;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      key: const Key('ood-rejected'),
+      color: colors.errorContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(Icons.block, color: colors.onErrorContainer),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text('Invalid image: not a skin lesion photo',
+                  style: text.titleMedium?.copyWith(color: colors.onErrorContainer, fontWeight: FontWeight.w700)),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          Text(
+            'This photo does not look like the close-up skin lesion photos the model learned from, so no result is '
+            'shown. Take a sharp close-up of the spot on the skin, filling most of the frame, in good light.',
+            style: text.bodyMedium?.copyWith(color: colors.onErrorContainer),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Recognition score ${decision.score.toStringAsFixed(2)}, needs at least '
+            '${decision.threshold.toStringAsFixed(2)}.',
+            style: text.bodySmall?.copyWith(color: colors.onErrorContainer),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(onPressed: onShowAnyway, child: const Text('Show the model output anyway')),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _RejectedBanner extends StatelessWidget {
+  const _RejectedBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      color: colors.errorContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Text(
+          'Not recognised as a skin lesion photo. The output below is almost certainly meaningless.',
+          style: TextStyle(color: colors.onErrorContainer, fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }

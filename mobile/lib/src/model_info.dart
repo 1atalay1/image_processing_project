@@ -4,6 +4,8 @@ library;
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'ood.dart';
+
 class SkinClass {
   const SkinClass(this.code, this.name, this.category);
 
@@ -51,6 +53,7 @@ class ModelInfo {
     required this.onnxSha256,
     this.evaluation,
     this.exported,
+    this.ood,
   });
 
   final bool placeholder;
@@ -61,6 +64,9 @@ class ModelInfo {
   final String onnxSha256;
   final RecipeEvaluation? evaluation;
   final String? exported;
+
+  /// Threshold for rejecting photos that are not skin lesions; null for models that were never calibrated.
+  final OodConfig? ood;
 
   factory ModelInfo.parse(String text) {
     final json = jsonDecode(text) as Map<String, dynamic>;
@@ -77,18 +83,20 @@ class ModelInfo {
       onnxSha256: json['onnx_sha256'] as String,
       evaluation: RecipeEvaluation.fromJson(json['evaluation'] as Map<String, dynamic>?),
       exported: json['exported'] as String?,
+      ood: OodConfig.fromJson(json['ood'] as Map<String, dynamic>?),
     );
   }
 }
 
 /// A test input and the outputs that the exported model produced in Python.
 class ParityCase {
-  const ParityCase(this.onnxSha256, this.pixels, this.probabilities, this.cam);
+  const ParityCase(this.onnxSha256, this.pixels, this.probabilities, this.cam, [this.logits]);
 
   final String onnxSha256;
   final Uint8List pixels;
   final List<double> probabilities;
   final List<double> cam;
+  final List<double>? logits; // models exported before the logits output have none
 
   factory ParityCase.parse(String text) {
     final json = jsonDecode(text) as Map<String, dynamic>;
@@ -98,6 +106,7 @@ class ParityCase {
       base64Decode(json['pixels_base64'] as String),
       numbers('probabilities'),
       numbers('cam'),
+      json['logits'] == null ? null : numbers('logits'),
     );
   }
 }

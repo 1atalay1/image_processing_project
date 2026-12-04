@@ -87,9 +87,8 @@ def test_a_failed_export_check_keeps_the_previous_files(tmp_path, monkeypatch):
     before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
     real = export.run_onnx
 
-    def wrong_outputs(path, pixels):  # as if the ONNX file did not compute what PyTorch computes
-        probs, cam = real(path, pixels)
-        return probs + 0.05, cam
+    def wrong_outputs(path, pixels, outputs=("probabilities", "cam")):  # as if the ONNX file computed something else
+        return [v + 0.05 if name == "probabilities" else v for name, v in zip(outputs, real(path, pixels, outputs))]
 
     monkeypatch.setattr(export, "run_onnx", wrong_outputs)
     with pytest.raises(SystemExit, match="export check failed"):
@@ -104,7 +103,7 @@ def test_cam_equals_gradcam_for_this_architecture():
     pixels = torch.randint(0, 256, (1, CACHE_SIZE, CACHE_SIZE, 3), dtype=torch.uint8)
     module = MobileModel(model, 128).eval()
     with torch.no_grad():
-        probs, cam = module(pixels)
+        probs, cam, _ = module(pixels)
     x = torch.nn.functional.interpolate(pixels.permute(0, 3, 1, 2).float() / 255, size=(128, 128), mode="bilinear",
                                         align_corners=False)
     gcam, _, cls = grad_cam(model, x)
