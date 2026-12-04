@@ -21,13 +21,14 @@ class ModelNotBundled implements Exception {
 }
 
 class Prediction {
-  const Prediction(this.probabilities, this.cam, this.camHeight, this.camWidth, this.inferenceTime);
+  const Prediction(this.probabilities, this.cam, this.camHeight, this.camWidth, this.inferenceTime, {this.logits});
 
   final Float32List probabilities; // one per class, in the order of ModelInfo.classes
   final Float32List cam; // [classes, camHeight, camWidth], flattened
   final int camHeight;
   final int camWidth;
   final Duration inferenceTime;
+  final Float32List? logits; // scores before the softmax; null if the model file has no "logits" output
 
   /// Index of the highest-scoring class.
   int get top {
@@ -103,12 +104,14 @@ class SkinClassifier implements LesionModel {
       outputs = await _session.run({'pixels': input});
       watch.stop();
       final cam = outputs['cam']!;
+      final logits = outputs['logits'];
       return Prediction(
         await _floats(outputs['probabilities']!),
         await _floats(cam),
         cam.shape[2],
         cam.shape[3],
         watch.elapsed,
+        logits: logits == null ? null : await _floats(logits),
       );
     } finally {
       await input.dispose();
@@ -142,7 +145,24 @@ class SkinClassifier implements LesionModel {
     for (var i = 0; i < result.cam.length; i++) {
       camError = math.max(camError, (result.cam[i] - _parity.cam[i]).abs() / camScale);
     }
-    final passed = probabilityError < 2e-3 && camError < 2e-2;
+    final ood = info.ood;
+    if (ood != null) {
+      if (ood.onnxSha256 != null && ood.onnxSha256 != fileSha256) {
+        return const SelfCheck(false, 'the photo-rejection threshold was calibrated for a different model file');
+      }
+      if (result.logits == null) return const SelfCheck(false, 'the model file has no logits output');
+    }
+    var logitError = 0.0;
+    final expectedLogits = _parity.logits;
+    final logits = result.logits;
+    if (expectedLogits != null && logits != null) {
+      if (logits.length != expectedLogits.length) return const SelfCheck(false, 'logits shape differs from Python');
+      final scale = expectedLogits.fold(1.0, (m, v) => math.max(m, v.abs()));
+      for (var i = 0; i < logits.length; i++) {
+        logitError = math.max(logitError, (logits[i] - expectedLogits[i]).abs() / scale);
+      }
+    }
+    final passed = probabilityError < 2e-3 && camError < 2e-2 && logitError < 2e-3;
     return SelfCheck(passed, 'largest probability difference to Python: ${probabilityError.toStringAsExponential(1)}');
   }
 

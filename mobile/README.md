@@ -15,7 +15,41 @@ internet connection and no permissions.
   those computed in Python for exactly that file;
 * for a photo: the **score of each of the six classes**, the class with the highest score, and a **class activation
   map** showing which regions raised that score (for this network it equals Grad-CAM);
-* the preprocessing and inference times.
+* the preprocessing and inference times;
+* **"Invalid image: not a skin lesion photo"** instead of a result when the photo does not look like the lesion photos
+  the model learned from (see [below](#rejecting-photos-that-are-not-skin-lesions)); the output can still be shown on
+  request, marked as meaningless.
+
+## Rejecting photos that are not skin lesions
+
+A softmax classifier always shares 100% among its six classes, so a photo of a cup can get a 90% "top class". Without
+retraining, the app computes the **energy score** of the model's logits, `score = T · logsumexp(logits / T)` with
+`T = 1` (Liu et al., NeurIPS 2020), and accepts a photo only if `score ≥ threshold`. The threshold is stored in the
+`"ood"` block of `assets/model/model_info.json`, together with the SHA-256 of the model file it belongs to; the
+self-check fails if they do not match. A model without an `"ood"` block shows every result, as before.
+
+The threshold was chosen so that 95% of real lesion photos are accepted (`python -m domainshift.ood calibrate`). The
+PAD-UFES-20 photos are not available outside Colab and the app's model was trained on all of them, so the calibration
+used **MILK10k clinical close-up lesion photos** from the ISIC archive (5 240 photos, never seen in training), half to
+choose the threshold and half to check it:
+
+| photos | n | energy (threshold 2.17) | max softmax (threshold 0.38) |
+|---|---|---|---|
+| MILK10k lesions, held out | 2 620 | 94.8% accepted | 95.0% accepted |
+| Imagenette (dogs, fish, trucks, churches, …) | 3 925 | 36% rejected | 29% rejected |
+| flower photos | 3 670 | 26% rejected | 23% rejected |
+| AUROC lesions vs. unrelated | | 0.75 | 0.66 |
+
+Energy separates better than the max softmax, but on its own it **rejects only about a third of unrelated photos**:
+MILK10k photos are themselves unlike the training photos, so the model's logits on them are as small as on many
+unrelated photos. To recalibrate on photos closer to the app's use (e.g. a held-out PAD-UFES-20 split on Colab):
+
+```powershell
+python -m domainshift.ood calibrate --model_dir mobile/assets/model --id <lesion photo folder> --ood <unrelated photo folders> --write
+```
+
+A model exported with an older version of `domainshift/export.py` has no `logits` output; add it without touching the
+weights with `python -m domainshift.ood add-logits --model_dir mobile/assets/model` (done for the bundled model).
 
 ## 1. Put the model into the app
 
@@ -110,6 +144,7 @@ lib/src/classifier.dart    ONNX Runtime session, self-check
 lib/src/preprocess.dart    Pillow-compatible preprocessing
 lib/src/heatmap.dart       class activation map overlay
 lib/src/model_info.dart    model_info.json and parity.json
+lib/src/ood.dart           energy score and threshold for rejecting non-lesion photos
 build_apk.ps1              build / analyze / test helper for Windows
 test_driver/               driver for running the device tests with a prebuilt APK
 tool/make_goldens.py       reference data for the preprocessing test

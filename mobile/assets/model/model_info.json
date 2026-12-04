@@ -67,7 +67,7 @@
       "category": "benign"
     }
   ],
-  "onnx_sha256": "07e69f8d3820e6a14338159d176a5e6a5ed697a737f4e91c965e3e07f1d00170",
+  "onnx_sha256": "ea63ca9cba2c32eb95ca299d7d9447929c72a9c9c1cb0693b911b44c163ba9f6",
   "exported": "2026-11-30",
   "export_checks": {
     "max_abs_diff_onnx_vs_pytorch": 1.2503984833921122e-05,
@@ -101,6 +101,61 @@
         "cam": 0.002649407628710369,
         "wrapper": 0.00012194924056529999
       }
-    ]
+    ],
+    "logits_output_added": {
+      "date": "2026-12-04",
+      "note": "'logits' output added after export (Identity on the Softmax input); weights unchanged, probabilities and CAM bit-identical to the previous file",
+      "max_abs_diff_softmax_of_logits_vs_probabilities": 7.752546737904709e-08
+    }
+  },
+  "ood": {
+    "score": "energy",
+    "temperature": 1.0,
+    "threshold": 2.1650709128026397,
+    "target_tpr": 0.95,
+    "onnx_sha256": "ea63ca9cba2c32eb95ca299d7d9447929c72a9c9c1cb0693b911b44c163ba9f6",
+    "calibrated": "2026-12-04",
+    "calibration": {
+      "id_images": "MILK10k clinical close-up lesion photos (ISIC archive, CC-BY-NC); not seen in training",
+      "n_calibration": 2620,
+      "n_holdout": 2620,
+      "seed": 0,
+      "energy": {
+        "score": "energy",
+        "threshold": 2.1650709128026397,
+        "tpr_calibration": 0.95,
+        "tpr_holdout": 0.9480916030534351,
+        "ood": {
+          "imagenette": {
+            "n": 3925,
+            "accepted": 0.6356687898089172
+          },
+          "flowers": {
+            "n": 3670,
+            "accepted": 0.7422343324250681
+          }
+        },
+        "ood_rejected_total": 0.31283739302172486,
+        "auroc": 0.7458501474955902
+      },
+      "msp": {
+        "score": "msp",
+        "threshold": 0.37651388990736295,
+        "tpr_calibration": 0.95,
+        "tpr_holdout": 0.95,
+        "ood": {
+          "imagenette": {
+            "n": 3925,
+            "accepted": 0.7143949044585988
+          },
+          "flowers": {
+            "n": 3670,
+            "accepted": 0.7692098092643052
+          }
+        },
+        "ood_rejected_total": 0.2591178406846609,
+        "auroc": 0.6563620853414008
+      }
+    }
   }
 }

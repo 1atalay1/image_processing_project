@@ -9,8 +9,13 @@ Writes into --out_dir
                        output "probabilities" float [1,6]       softmax, class order of model_info.json
                        output "cam"           float [1,6,7,7]   class activation maps; for this architecture
                                                                 (global average pool + linear) they equal Grad-CAM
+                       output "logits"        float [1,6]       scores before the softmax; the app computes the energy
+                                                                score from them to reject photos that are not lesions
     model_info.json    classes, preprocessing, recipe and its cross-validated PAD-UFES-20 performance
     parity.json        a test input and the outputs the app must reproduce on the phone
+
+A new model needs a new threshold for rejecting non-lesion photos: run ``python -m domainshift.ood calibrate`` after the
+export (see domainshift/ood.py); until then the model card has no "ood" block and the app shows every result.
 
 The graph resizes 256 -> 224 and normalizes internally exactly like the evaluation code. Before anything is accepted,
 ONNX Runtime outputs are compared with PyTorch, and PyTorch's wrapper with the evaluation path of ``engine.predict``;
@@ -44,15 +49,17 @@ CACHE_SIZE = 256  # side of the training cache (prepare.py --cache_size)
 # ONNX Runtime's graph optimisation off moved the CAM of noise by 9e-4; the correct wrapper differed from the evaluation
 # path by 1.2e-4 on noise and 8e-7 on pictures, while real preprocessing mistakes (alignment, antialiasing, interpolation,
 # no resize, channel order) differed by 7e-4 or more on every picture and 2e-2 or more on noise.
-TOLERANCE = {"picture": {"probabilities": 1e-3, "cam": 1e-3, "wrapper": 1e-4},
-             "noise": {"probabilities": 1e-2, "cam": 5e-2, "wrapper": 5e-3}}
+# "logits" is relative to max(1, largest logit), like the CAM.
+TOLERANCE = {"picture": {"probabilities": 1e-3, "cam": 1e-3, "logits": 1e-3, "wrapper": 1e-4},
+             "noise": {"probabilities": 1e-2, "cam": 5e-2, "logits": 5e-2, "wrapper": 5e-3}}
+OUTPUTS = ("probabilities", "cam", "logits")
 CLASS_NAMES = {"AK": "Actinic keratosis", "BCC": "Basal cell carcinoma", "MEL": "Melanoma",
                "NV": "Melanocytic nevus (mole)", "SCC": "Squamous cell carcinoma", "BKL": "Benign keratosis-like lesion"}
 MALIGNANCY = {"AK": "pre-cancerous", "BCC": "cancer", "MEL": "cancer", "NV": "benign", "SCC": "cancer", "BKL": "benign"}
 
 
 class MobileModel(nn.Module):
-    """uint8 NHWC pixels -> (class probabilities, class activation maps)."""
+    """uint8 NHWC pixels -> (class probabilities, class activation maps, logits)."""
 
     def __init__(self, model: Classifier, img_size: int):
         super().__init__()
@@ -63,9 +70,10 @@ class MobileModel(nn.Module):
         x = pixels.permute(0, 3, 1, 2).float() / 255.0
         x = F.interpolate(x, size=(self.img_size, self.img_size), mode="bilinear", align_corners=False)
         fmap = self.model.feature_map(x)
-        probs = torch.softmax(self.model.head(fmap), dim=1)
+        logits = self.model.head(fmap)
+        probs = torch.softmax(logits, dim=1)
         cam = F.relu(torch.einsum("kc,bchw->bkhw", self.model.fc.weight, fmap))
-        return probs, cam
+        return probs, cam, logits
 
 
 def parity_image(size: int = CACHE_SIZE) -> np.ndarray:
@@ -80,7 +88,7 @@ def parity_image(size: int = CACHE_SIZE) -> np.ndarray:
 
 def export_onnx(module: nn.Module, path: Path, cache_size: int = CACHE_SIZE) -> None:
     dummy = torch.zeros(1, cache_size, cache_size, 3, dtype=torch.uint8)
-    kwargs = dict(input_names=["pixels"], output_names=["probabilities", "cam"], opset_version=17)
+    kwargs = dict(input_names=["pixels"], output_names=list(OUTPUTS), opset_version=17)
     try:  # TorchScript-based exporter: one self-contained file
         torch.onnx.export(module, (dummy,), str(path), dynamo=False, **kwargs)
     except Exception as exc:  # noqa: BLE001 - newer torch versions: fall back to the dynamo exporter
@@ -88,10 +96,10 @@ def export_onnx(module: nn.Module, path: Path, cache_size: int = CACHE_SIZE) -> 
         torch.onnx.export(module, (dummy,), str(path), dynamo=True, external_data=False, **kwargs)
 
 
-def run_onnx(path: Path, pixels: np.ndarray):
+def run_onnx(path: Path, pixels: np.ndarray, outputs=("probabilities", "cam")):
     import onnxruntime as ort
     session = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
-    return session.run(["probabilities", "cam"], {"pixels": pixels})
+    return session.run(list(outputs), {"pixels": pixels})
 
 
 def check_inputs(size: int = CACHE_SIZE) -> list[tuple[str, str, np.ndarray]]:
@@ -103,7 +111,7 @@ def check_inputs(size: int = CACHE_SIZE) -> list[tuple[str, str, np.ndarray]]:
 
 
 def within_tolerance(kind: str, diff: dict) -> bool:
-    return all(diff[key] <= limit for key, limit in TOLERANCE[kind].items())  # NaN fails as well
+    return all(diff[key] <= limit for key, limit in TOLERANCE[kind].items() if key in diff)  # NaN fails as well
 
 
 def verify(module: MobileModel, path: Path, inputs: list[tuple[str, str, np.ndarray]]) -> dict:
@@ -113,16 +121,18 @@ def verify(module: MobileModel, path: Path, inputs: list[tuple[str, str, np.ndar
     for name, kind, img in inputs:
         x = torch.from_numpy(img[None])
         with torch.no_grad():
-            probs, cam = module(x)
+            probs, cam, logits = module(x)
             reference = torch.softmax(module.model(prep(x)), 1)
         o_probs, o_cam = run_onnx(path, img[None])
+        (o_logits,) = run_onnx(path, img[None], ("logits",))
         scale = max(1.0, float(cam.abs().max()))
         diff = {"probabilities": float(np.abs(o_probs - probs.numpy()).max()),
                 "cam": float(np.abs(o_cam - cam.numpy()).max()) / scale,
+                "logits": float(np.abs(o_logits - logits.numpy()).max()) / max(1.0, float(logits.abs().max())),
                 "wrapper": float((probs - reference).abs().max())}
         ok = within_tolerance(kind, diff)
         print(f"  export check, {name}: ONNX vs PyTorch probabilities {diff['probabilities']:.1e}, CAM "
-              f"{diff['cam']:.1e} | wrapper vs evaluation {diff['wrapper']:.1e} | {'ok' if ok else 'FAILED'}")
+              f"{diff['cam']:.1e}, logits {diff['logits']:.1e} | wrapper vs evaluation {diff['wrapper']:.1e} | {'ok' if ok else 'FAILED'}")
         rows.append({"input": name, "kind": kind, **diff})
         if not ok:
             failed.append(name)
@@ -165,7 +175,7 @@ def write_bundle(module: MobileModel, out_dir: Path, info: dict, cache_size: int
     finally:
         draft.unlink(missing_ok=True)
     test = parity_image(cache_size)
-    probs, cam = run_onnx(path, test[None])
+    probs, cam, logits = run_onnx(path, test[None], OUTPUTS)
     sha = hashlib.sha256(path.read_bytes()).hexdigest()
     info = {**info, "input": {"name": "pixels", "type": "uint8", "shape": [1, cache_size, cache_size, 3],
                               "preprocessing": "apply EXIF orientation, RGB, centre square crop, Pillow-style "
@@ -175,7 +185,8 @@ def write_bundle(module: MobileModel, out_dir: Path, info: dict, cache_size: int
     (out_dir / "model_info.json").write_text(json.dumps(info, indent=2))
     (out_dir / "parity.json").write_text(json.dumps({
         "onnx_sha256": sha, "pixels_base64": base64.b64encode(test.tobytes()).decode(),
-        "probabilities": [float(v) for v in probs[0]], "cam_shape": list(cam.shape),
+        "probabilities": [float(v) for v in probs[0]], "logits": [float(v) for v in logits[0]],
+        "cam_shape": list(cam.shape),
         "cam": [float(v) for v in cam.ravel()]}))
     size = path.stat().st_size / 1e6
     print(f"exported {path} ({size:.1f} MB) | ONNX vs PyTorch max diff {checks['max_abs_diff_onnx_vs_pytorch']:.1e} | "
