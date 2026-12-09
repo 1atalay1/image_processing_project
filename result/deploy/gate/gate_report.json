@@ -1,0 +1,150 @@
+{
+  "threshold": 0.5,
+  "validation": {
+    "face": {
+      "n": 318,
+      "accepted": 0.0
+    },
+    "face_patch": {
+      "n": 423,
+      "accepted": 0.0
+    },
+    "hand": {
+      "n": 275,
+      "accepted": 0.0
+    },
+    "hand_patch": {
+      "n": 364,
+      "accepted": 0.0
+    },
+    "milk_clinical": {
+      "n": 513,
+      "accepted": 1.0
+    },
+    "milk_dermoscopy": {
+      "n": 513,
+      "accepted": 1.0
+    },
+    "object": {
+      "n": 509,
+      "accepted": 0.0
+    },
+    "pad": {
+      "n": 203,
+      "accepted": 1.0
+    },
+    "skin_patch": {
+      "n": 242,
+      "accepted": 0.02066115702479339
+    }
+  },
+  "test": {
+    "face": {
+      "n": 652,
+      "accepted": 0.0
+    },
+    "face_patch": {
+      "n": 780,
+      "accepted": 0.001282051282051282
+    },
+    "flowers": {
+      "n": 3670,
+      "accepted": 0.08228882833787465
+    },
+    "hand": {
+      "n": 422,
+      "accepted": 0.0
+    },
+    "hand_patch": {
+      "n": 581,
+      "accepted": 0.0
+    },
+    "imagenette": {
+      "n": 3925,
+      "accepted": 0.0045859872611464965
+    },
+    "milk_clinical": {
+      "n": 1048,
+      "accepted": 1.0
+    },
+    "milk_dermoscopy": {
+      "n": 1048,
+      "accepted": 1.0
+    },
+    "object": {
+      "n": 960,
+      "accepted": 0.0010416666666666667
+    },
+    "pad": {
+      "n": 484,
+      "accepted": 1.0
+    },
+    "skin_patch": {
+      "n": 520,
+      "accepted": 0.023076923076923078
+    }
+  },
+  "counts": {
+    "pad": {
+      "train": 1611,
+      "val": 203,
+      "test": 484
+    },
+    "skin_patch": {
+      "train": 1724,
+      "val": 242,
+      "test": 520
+    },
+    "milk_dermoscopy": {
+      "train": 3679,
+      "val": 513,
+      "test": 1048
+    },
+    "milk_clinical": {
+      "train": 3679,
+      "val": 513,
+      "test": 1048
+    },
+    "hand": {
+      "train": 2303,
+      "val": 275,
+      "test": 422
+    },
+    "hand_patch": {
+      "train": 3055,
+      "val": 364,
+      "test": 581
+    },
+    "face": {
+      "train": 2030,
+      "val": 318,
+      "test": 652
+    },
+    "face_patch": {
+      "train": 2797,
+      "val": 423,
+      "test": 780
+    },
+    "object": {
+      "train": 3531,
+      "val": 509,
+      "test": 960
+    },
+    "imagenette": {
+      "train": 0,
+      "val": 0,
+      "test": 3925
+    },
+    "flowers": {
+      "train": 0,
+      "val": 0,
+      "test": 3670
+    }
+  },
+  "summary": {
+    "lesion_accepted": 1.0,
+    "healthy_skin_rejected": 0.9956006768189509,
+    "objects_rejected": 0.9989583333333333,
+    "unseen_rejected": 0.9578670177748518
+  }
+}

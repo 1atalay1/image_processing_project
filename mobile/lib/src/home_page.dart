@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'classifier.dart';
+import 'gate.dart';
 import 'heatmap.dart';
 import 'lesion_model.dart';
 import 'model_info.dart';
@@ -14,21 +15,29 @@ import 'preprocess.dart';
 
 /// One analysed photo.
 class Analysis {
-  Analysis(this.prediction, this.image, this.heatmap, this.preprocessing, [this.ood]);
+  Analysis(Prediction this.prediction, this.image, ui.Image this.heatmap, this.preprocessing, [this.ood])
+      : stoppedByGate = null;
 
-  final Prediction prediction;
+  /// The lesion gate said no: the classifier was not run, so there are no scores and no heatmap.
+  Analysis.notALesion(this.image, this.preprocessing, GateDecision this.stoppedByGate)
+      : prediction = null,
+        heatmap = null,
+        ood = null;
+
+  final Prediction? prediction;
   final ui.Image image; // exactly what the model saw
-  final ui.Image heatmap;
+  final ui.Image? heatmap;
   final Duration preprocessing;
+  final GateDecision? stoppedByGate;
 
-  /// Whether the photo looks like a skin lesion photo; null when the model has no calibrated threshold.
+  /// Energy-score check, used only by builds without a lesion gate; null when the model has no calibrated threshold.
   final OodDecision? ood;
 
   bool get rejected => ood != null && !ood!.accepted;
 
   void dispose() {
     image.dispose();
-    heatmap.dispose();
+    heatmap?.dispose();
   }
 }
 
@@ -127,17 +136,26 @@ class HomePageState extends State<HomePage> {
       final watch = Stopwatch()..start();
       final rgb = await compute(_prepareInBackground, (bytes, size));
       final preprocessing = watch.elapsed;
-      final prediction = await model.predict(rgb.pixels);
-      final oodConfig = model.info.ood;
-      final logits = prediction.logits;
-      final ood = oodConfig == null || logits == null ? null : oodConfig.decide(logits);
-      final heat = upsampleCam(prediction.cam, prediction.top, prediction.camHeight, prediction.camWidth, size);
       final image = await _toImage(toRgba(rgb.pixels), size);
-      final heatmap = await _toImage(blendHeatmap(rgb.pixels, heat), size);
+      // first "is this a skin lesion?"; the six-class model runs only if the gate says yes
+      final screened = await model.screen(rgb.pixels);
+      final Analysis analysis;
+      if (screened != null && !screened.accepted) {
+        analysis = Analysis.notALesion(image, preprocessing, screened);
+      } else {
+        final prediction = await model.predict(rgb.pixels);
+        // with a gate, the gate alone decides; the energy score is the fallback for builds without one
+        final oodConfig = screened == null ? model.info.ood : null;
+        final logits = prediction.logits;
+        final ood = oodConfig == null || logits == null ? null : oodConfig.decide(logits);
+        final heat = upsampleCam(prediction.cam, prediction.top, prediction.camHeight, prediction.camWidth, size);
+        final heatmap = await _toImage(blendHeatmap(rgb.pixels, heat), size);
+        analysis = Analysis(prediction, image, heatmap, preprocessing, ood);
+      }
       if (!mounted) return;
       final previous = _analysis;
       setState(() {
-        _analysis = Analysis(prediction, image, heatmap, preprocessing, ood);
+        _analysis = analysis;
         _showRejected = false;
       });
       WidgetsBinding.instance.addPostFrameCallback((_) => previous?.dispose());
@@ -176,7 +194,7 @@ class HomePageState extends State<HomePage> {
       children: [
         const _Disclaimer(),
         if (model.info.placeholder) const _PlaceholderBanner(),
-        _ModelCard(info: model.info, selfCheck: _selfCheck),
+        _ModelCard(info: model.info, gate: model.gate, selfCheck: _selfCheck),
         const SizedBox(height: 12),
         Row(children: [
           Expanded(
@@ -203,7 +221,12 @@ class HomePageState extends State<HomePage> {
         ),
         if (_busy) const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: LinearProgressIndicator()),
         if (_error != null) _ErrorCard(message: _error!),
-        if (analysis != null && analysis.rejected && !_showRejected) ...[
+        if (analysis != null && analysis.stoppedByGate != null) ...[
+          const SizedBox(height: 16),
+          _ImagePanel(analysis: analysis, showHeatmap: false, onToggle: null),
+          const SizedBox(height: 8),
+          const _NotALesion(),
+        ] else if (analysis != null && analysis.rejected && !_showRejected) ...[
           const SizedBox(height: 16),
           _ImagePanel(analysis: analysis, showHeatmap: false, onToggle: null),
           const SizedBox(height: 8),
@@ -272,12 +295,24 @@ class _PlaceholderBanner extends StatelessWidget {
 }
 
 class _ModelCard extends StatelessWidget {
-  const _ModelCard({required this.info, required this.selfCheck});
+  const _ModelCard({required this.info, required this.gate, required this.selfCheck});
 
   final ModelInfo info;
+  final GateInfo? gate;
   final SelfCheck? selfCheck;
 
   static String _percent(double value) => '${(100 * value).round()}%';
+
+  /// Rounded down, so that 99.6% is never shown as 100%.
+  static String _atLeast(double value) => '${(100 * value).floor()}%';
+
+  static String _gateNote(GateInfo gate) {
+    const first = 'A first check rejects photos that do not show a skin lesion, before the model classifies them.';
+    final accepted = gate.lesionAccepted, healthy = gate.healthySkinRejected, objects = gate.objectsRejected;
+    if (accepted == null || healthy == null || objects == null) return first;
+    return '$first In tests it accepted ${_atLeast(accepted)} of lesion photos and rejected ${_atLeast(healthy)} of '
+        'healthy skin photos and ${_atLeast(objects)} of everyday objects.';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -301,7 +336,10 @@ class _ModelCard extends StatelessWidget {
                     '${melanoma == null ? '' : ' It missed ${_percent(1 - melanoma)} of the melanomas.'}',
             style: text.bodySmall,
           ),
-          if (info.ood != null) ...[
+          if (gate != null) ...[
+            const SizedBox(height: 4),
+            Text(_gateNote(gate!), key: const Key('gate-note'), style: text.bodySmall),
+          ] else if (info.ood != null) ...[
             const SizedBox(height: 4),
             Text(
               'Photos that do not look like skin lesion photos are rejected instead of classified'
@@ -390,7 +428,7 @@ class _Results extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final scores = analysis.prediction.probabilities;
+    final scores = analysis.prediction!.probabilities;
     final order = List<int>.generate(scores.length, (i) => i)..sort((a, b) => scores[b].compareTo(scores[a]));
     final top = info.classes[order.first];
     return Card(
@@ -412,7 +450,7 @@ class _Results extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Prepared in ${analysis.preprocessing.inMilliseconds} ms · model ran in '
-            '${analysis.prediction.inferenceTime.inMilliseconds} ms · on this phone',
+            '${analysis.prediction!.inferenceTime.inMilliseconds} ms · on this phone',
             style: text.bodySmall,
           ),
         ]),
@@ -421,7 +459,46 @@ class _Results extends StatelessWidget {
   }
 }
 
-/// Shown instead of the scores when the photo does not look like a skin lesion photo.
+/// Shown when the lesion gate did not find a skin lesion; the photo was not classified.
+class _NotALesion extends StatelessWidget {
+  const _NotALesion();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      key: const Key('gate-rejected'),
+      color: colors.errorContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(Icons.block, color: colors.onErrorContainer),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text('No skin lesion found in this photo',
+                  style: text.titleMedium?.copyWith(color: colors.onErrorContainer, fontWeight: FontWeight.w700)),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          Text(
+            'The photo was not classified. Take a sharp close-up of the spot on the skin, filling most of the frame, '
+            'in good light.',
+            style: text.bodyMedium?.copyWith(color: colors.onErrorContainer),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'This does not mean the skin is healthy. If a spot worries you or changes, see a dermatologist.',
+            style: text.bodySmall?.copyWith(color: colors.onErrorContainer),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Shown instead of the scores when the energy score says the photo is not like the lesion photos (no gate).
 class _Rejected extends StatelessWidget {
   const _Rejected({required this.decision, required this.onShowAnyway});
 

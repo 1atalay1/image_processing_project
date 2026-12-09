@@ -1,0 +1,41 @@
+{
+  "environment": {
+    "cpu": "Intel(R) Core(TM) i5-4210U CPU @ 1.70GHz",
+    "logical_cores": 4,
+    "os": "Windows 10",
+    "python": "3.13.5",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.2.6",
+    "pillow": "11.3.0"
+  },
+  "models": {
+    "gate": {
+      "parameters": 1518881,
+      "macs": 55487424,
+      "load_ms": 117.93289985507727,
+      "median_ms": 4.149699932895601,
+      "p90_ms": 6.065340014174581,
+      "runs": 30,
+      "memory_added_mb": 21.48828125,
+      "process_peak_mb": 67.1328125,
+      "file_mb": 6.088811
+    },
+    "classifier": {
+      "parameters": 4015234,
+      "macs": 384542432,
+      "load_ms": 179.44140010513365,
+      "median_ms": 23.769499850459397,
+      "p90_ms": 29.8814200097695,
+      "runs": 30,
+      "memory_added_mb": 52.55859375,
+      "process_peak_mb": 98.19921875,
+      "file_mb": 16.05336
+    }
+  },
+  "preprocessing_ms": 25.47620004042983,
+  "preprocessing_photo": [
+    4032,
+    3024
+  ],
+  "apk_mb": 66.930081
+}

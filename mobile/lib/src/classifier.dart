@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'gate.dart';
 import 'lesion_model.dart';
 import 'model_info.dart';
 
@@ -49,14 +50,82 @@ class SelfCheck {
 
 String _digest(Uint8List bytes) => sha256.convert(bytes).toString();
 
+/// ONNX Runtime needs a file. Its name contains the hash of the content, so an updated app never reuses an old model
+/// that an earlier version left on the phone.
+Future<File> _extract(Uint8List bytes, String digest, String prefix) async {
+  final dir = await getApplicationSupportDirectory();
+  final file = File('${dir.path}/${prefix}_${digest.substring(0, 16)}.onnx');
+  if (await file.exists() && await file.length() == bytes.length) return file;
+  await for (final entry in dir.list()) {
+    final name = entry.uri.pathSegments.last;
+    if (entry is File && name.startsWith('${prefix}_') && name.endsWith('.onnx')) await entry.delete();
+  }
+  final part = File('${file.path}.part');
+  await part.writeAsBytes(bytes, flush: true);
+  return part.rename(file.path);
+}
+
+/// The lesion gate's ONNX session (optional: only in builds that contain gate_info.json).
+class _Gate {
+  _Gate(this.info, this.fileSha256, this.parity, this.session);
+
+  final GateInfo info;
+  final String fileSha256;
+  final GateParity parity;
+  final OrtSession session;
+
+  static Future<_Gate?> load() async {
+    final String infoText;
+    try {
+      infoText = await rootBundle.loadString('$modelAssetDir/gate_info.json');
+    } on FlutterError {
+      return null; // built without a gate
+    }
+    final parity = GateParity.parse(await rootBundle.loadString('$modelAssetDir/gate_parity.json'));
+    final data = await rootBundle.load('$modelAssetDir/gate.onnx');
+    final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    final digest = await compute(_digest, bytes);
+    final file = await _extract(bytes, digest, 'gate');
+    return _Gate(GateInfo.parse(infoText), digest, parity, await OnnxRuntime().createSession(file.path));
+  }
+
+  Future<double> probability(Uint8List rgb, int size) async {
+    final input = await OrtValue.fromList(rgb, [1, size, size, 3]);
+    var outputs = <String, OrtValue>{};
+    try {
+      outputs = await session.run({'pixels': input});
+      final values = await outputs['lesion_probability']!.asFlattenedList();
+      return (values.first as num).toDouble();
+    } finally {
+      await input.dispose();
+      for (final value in outputs.values) {
+        await value.dispose();
+      }
+    }
+  }
+
+  /// Null if the gate on this phone reproduces Python, otherwise what is wrong.
+  Future<String?> failure(int size) async {
+    if (parity.onnxSha256 != fileSha256 || info.onnxSha256 != fileSha256) {
+      return 'gate_info.json or gate_parity.json belongs to a different gate file';
+    }
+    final p = await probability(parity.pixels, size);
+    return (p - parity.probability).abs() < 2e-3 ? null : 'the lesion gate does not reproduce the Python output';
+  }
+}
+
 class SkinClassifier implements LesionModel {
-  SkinClassifier._(this.info, this.fileSha256, this._parity, this._session);
+  SkinClassifier._(this.info, this.fileSha256, this._parity, this._session, this._gate);
 
   @override
   final ModelInfo info;
   final String fileSha256;
   final ParityCase _parity;
   final OrtSession _session;
+  final _Gate? _gate;
+
+  @override
+  GateInfo? get gate => _gate?.info;
 
   static Future<SkinClassifier> load() async {
     final String infoText, parityText;
@@ -70,24 +139,17 @@ class SkinClassifier implements LesionModel {
     }
     final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
     final digest = await compute(_digest, bytes);
-    final file = await _extract(bytes, digest);
+    final file = await _extract(bytes, digest, 'model');
     final session = await OnnxRuntime().createSession(file.path);
-    return SkinClassifier._(ModelInfo.parse(infoText), digest, ParityCase.parse(parityText), session);
+    return SkinClassifier._(
+        ModelInfo.parse(infoText), digest, ParityCase.parse(parityText), session, await _Gate.load());
   }
 
-  /// ONNX Runtime needs a file. Its name contains the hash of the content, so an updated app never reuses an old model
-  /// that an earlier version left on the phone.
-  static Future<File> _extract(Uint8List bytes, String digest) async {
-    final dir = await getApplicationSupportDirectory();
-    final file = File('${dir.path}/model_${digest.substring(0, 16)}.onnx');
-    if (await file.exists() && await file.length() == bytes.length) return file;
-    await for (final entry in dir.list()) {
-      final name = entry.uri.pathSegments.last;
-      if (entry is File && name.startsWith('model_') && name.endsWith('.onnx')) await entry.delete();
-    }
-    final part = File('${file.path}.part');
-    await part.writeAsBytes(bytes, flush: true);
-    return part.rename(file.path);
+  @override
+  Future<GateDecision?> screen(Uint8List rgb) async {
+    final gate = _gate;
+    if (gate == null) return null;
+    return GateDecision(await gate.probability(rgb, info.inputSize), gate.info.threshold);
   }
 
   /// [rgb]: the prepared image, inputSize × inputSize × 3 bytes.
@@ -163,9 +225,14 @@ class SkinClassifier implements LesionModel {
       }
     }
     final passed = probabilityError < 2e-3 && camError < 2e-2 && logitError < 2e-3;
+    final gateFailure = await _gate?.failure(info.inputSize);
+    if (gateFailure != null) return SelfCheck(false, gateFailure);
     return SelfCheck(passed, 'largest probability difference to Python: ${probabilityError.toStringAsExponential(1)}');
   }
 
   @override
-  Future<void> close() => _session.close();
+  Future<void> close() async {
+    await _session.close();
+    await _gate?.session.close();
+  }
 }

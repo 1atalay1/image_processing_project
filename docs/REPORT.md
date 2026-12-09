@@ -268,9 +268,31 @@ A distance of 2 means a linear classifier separates the domains perfectly. DANN 
 
 ## 7. Mobile application
 
-A small Flutter app for Android (folder `mobile/`) runs the exported model on the phone with ONNX Runtime; no image leaves the device. The user takes or picks a photo and sees the probability of each of the six classes and the class activation map [21] of the predicted class (for this architecture identical to Grad-CAM [15]). The app repeats the training preprocessing, including Pillow's antialiased bicubic resize, and can verify at run time that the model on the phone reproduces the outputs computed in Python. It is a research prototype for testing the model, **not a medical device**.
+A small Flutter app for Android (folder `mobile/`) runs the exported model on the phone with ONNX Runtime; no image leaves the device. The user takes or picks a photo; if the lesion gate (7.1) accepts it, the app shows the probability of each of the six classes and the class activation map [21] of the predicted class (for this architecture identical to Grad-CAM [15]). The app repeats the training preprocessing, including Pillow's antialiased bicubic resize, and can verify at run time that the model on the phone reproduces the outputs computed in Python. It is a research prototype for testing the model, **not a medical device**.
 
 Deployed recipe: **Aug + fine-tune (all)**, trained on labeled images from all PAD-UFES-20 patients. Its cross-validated performance: balanced accuracy 0.608 [0.582, 0.636], melanoma recall 0.60, so it misses about 40% of melanomas. Aug + fine-tune (k=50) found more melanomas (recall 0.73) at a balanced accuracy of 0.561; a different recipe can be deployed with `--deploy_run`. These are means over the seeds; the model in the app was trained with seed 0.
+
+### 7.1 Lesion gate
+
+The classifier always answers with one of its six classes, even for a photo of a car or of a healthy hand. The app therefore runs a second, separate network first: a MobileNetV3-Small [22], started from ImageNet weights, that only decides whether the photo is a close-up of a skin lesion. The classifier runs only if it says yes. The gate was trained for 5 epochs on 24409 images, half of every batch being lesion photos (PAD-UFES-20 [4] and MILK10k [23]) and half other pictures: COCO photos [24], hands [25], faces [26], skin patches of both, and corner crops of mole photos. Splits are by patient, lesion or person (70/10/20). A photo is accepted if the lesion probability is at least 0.50; the threshold is chosen on the validation part so that every lesion source keeps at least 99% of its photos, and is never set above 0.5.
+
+| test photos | n | right answer | answered right |
+|---|---|---|---|
+| lesions, smartphone photos (PAD-UFES-20) | 484 | accept | 100.0% |
+| lesions, clinical close-ups (MILK10k) | 1048 | accept | 100.0% |
+| lesions, dermoscopy (MILK10k) | 1048 | accept | 100.0% |
+| whole hands | 422 | reject | 100.0% |
+| skin patches of hands | 581 | reject | 100.0% |
+| faces | 652 | reject | 100.0% |
+| skin patches of faces | 780 | reject | 99.9% |
+| skin next to a mole (corner crops) | 520 | reject | 97.7% |
+| everyday photos (COCO) | 960 | reject | 99.9% |
+| Imagenette, never used in training | 3925 | reject | 99.5% |
+| flower photos, never used in training | 3670 | reject | 91.8% |
+
+In total 100.0% of the lesion photos were accepted, and 99.6% of the healthy-skin pictures and 99.9% of the everyday photos were rejected. Before the gate, the app used an energy-score threshold on the classifier's logits [27]. On the same two never-seen sets it rejected 36% (Imagenette) and 26% (flowers) of the photos, against 99.5% and 91.8% for the gate. It remains only as a fallback for builds without a gate.
+
+**What these numbers do not show.** Training and test pictures come from the same few collections, so part of this near-perfect separation may rest on how the collections differ (camera, lighting, background) rather than on the lesion. There is no independent set of phone photos of healthy skin, so the rate for a user's own hand or face is not measured. Skin conditions outside the six classes (for example eczema or acne) were not tested; they will probably pass and receive one of the six labels. A rejection does not mean that the skin is healthy.
 
 ## 8. Conclusion
 
@@ -287,6 +309,8 @@ python -m domainshift.pipeline --prep_dir prep --runs_dir runs --stages dann --d
 python -m domainshift.pipeline --prep_dir prep --runs_dir runs --seeds 0 1 2 --stages report gradcam features writeup
 python -m domainshift.pipeline --prep_dir prep --runs_dir runs --seeds 0 1 2 --stages deploy export writeup
 ```
+
+The app's lesion gate (7.1) is trained separately with `colab_gate.ipynb`, which runs `python -m domainshift.gate`.
 
 ## References
 
@@ -331,3 +355,15 @@ python -m domainshift.pipeline --prep_dir prep --runs_dir runs --seeds 0 1 2 --s
 [20] M. Long, Z. Cao, J. Wang and M. I. Jordan, "Conditional adversarial domain adaptation," in *Advances in Neural Information Processing Systems* 31, 2018. https://proceedings.neurips.cc/paper_files/paper/2018/hash/ab88b15733f543179858600245108dd8-Abstract.html
 
 [21] B. Zhou, A. Khosla, A. Lapedriza, A. Oliva and A. Torralba, "Learning deep features for discriminative localization," in *Proc. IEEE Conference on Computer Vision and Pattern Recognition*, pp. 2921–2929, 2016. https://doi.org/10.1109/CVPR.2016.319
+
+[22] A. Howard, M. Sandler, G. Chu, L.-C. Chen, B. Chen, M. Tan, W. Wang, Y. Zhu, R. Pang, V. Vasudevan, Q. V. Le and H. Adam, "Searching for MobileNetV3," in *Proc. IEEE/CVF International Conference on Computer Vision*, pp. 1314–1324, 2019. https://doi.org/10.1109/ICCV.2019.00140
+
+[23] MILK study team, *MILK10k*, ISIC Archive, 2025 (CC BY-NC 4.0). https://doi.org/10.34970/648456
+
+[24] T.-Y. Lin, M. Maire, S. Belongie, J. Hays, P. Perona, D. Ramanan, P. Dollár and C. L. Zitnick, "Microsoft COCO: Common objects in context," in *Computer Vision – ECCV 2014*, pp. 740–755, 2014. https://doi.org/10.1007/978-3-319-10602-1_48
+
+[25] M. Afifi, "11K Hands: Gender recognition and biometric identification using a large dataset of hand images," *Multimedia Tools and Applications* 78, pp. 20835–20854, 2019. https://doi.org/10.1007/s11042-019-7424-8
+
+[26] K. Kärkkäinen and J. Joo, "FairFace: Face attribute dataset for balanced race, gender, and age for bias measurement and mitigation," in *Proc. IEEE Winter Conference on Applications of Computer Vision*, pp. 1547–1557, 2021. https://doi.org/10.1109/WACV48630.2021.00159
+
+[27] W. Liu, X. Wang, J. Owens and Y. Li, "Energy-based out-of-distribution detection," in *Advances in Neural Information Processing Systems* 33, 2020. https://proceedings.neurips.cc/paper_files/paper/2020/hash/f5496252609c43eb8a3d147ab9b9c006-Abstract.html

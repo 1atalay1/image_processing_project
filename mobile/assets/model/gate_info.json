@@ -1,0 +1,76 @@
+{
+  "arch": "mobilenet_v3_small",
+  "pretrained": true,
+  "summary": {
+    "lesion_accepted": 1.0,
+    "healthy_skin_rejected": 0.9956006768189509,
+    "objects_rejected": 0.9989583333333333,
+    "unseen_rejected": 0.9578670177748518
+  },
+  "test": {
+    "face": {
+      "n": 652,
+      "accepted": 0.0
+    },
+    "face_patch": {
+      "n": 780,
+      "accepted": 0.001282051282051282
+    },
+    "flowers": {
+      "n": 3670,
+      "accepted": 0.08228882833787465
+    },
+    "hand": {
+      "n": 422,
+      "accepted": 0.0
+    },
+    "hand_patch": {
+      "n": 581,
+      "accepted": 0.0
+    },
+    "imagenette": {
+      "n": 3925,
+      "accepted": 0.0045859872611464965
+    },
+    "milk_clinical": {
+      "n": 1048,
+      "accepted": 1.0
+    },
+    "milk_dermoscopy": {
+      "n": 1048,
+      "accepted": 1.0
+    },
+    "object": {
+      "n": 960,
+      "accepted": 0.0010416666666666667
+    },
+    "pad": {
+      "n": 484,
+      "accepted": 1.0
+    },
+    "skin_patch": {
+      "n": 520,
+      "accepted": 0.023076923076923078
+    }
+  },
+  "target_accept": 0.99,
+  "epochs": 5,
+  "seed": 0,
+  "threshold": 0.5,
+  "onnx_sha256": "c5e565a8401759e5589a0680599af00ff4739ce3fc8eda41b2bd2c40c0371e45",
+  "exported": "2026-12-07",
+  "input": {
+    "name": "pixels",
+    "type": "uint8",
+    "shape": [
+      1,
+      256,
+      256,
+      3
+    ]
+  },
+  "output": {
+    "name": "lesion_probability",
+    "meaning": "accept the photo if >= threshold"
+  }
+}

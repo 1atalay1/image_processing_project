@@ -67,6 +67,10 @@ powershell -ExecutionPolicy Bypass -File .\mobile\build_apk.ps1
 The APK appears in `mobile\dist\`. Copy it to an Android phone and open it (allow installing from this source), or
 install it with `adb install -r <apk>`.
 
+**Lesion gate (rejects photos without a skin lesion, including healthy skin).** Upload `colab_gate.ipynb` to Colab,
+choose a T4 GPU and run all cells (about 30 minutes; when asked, allow Drive access so that a copy of the result is
+kept there). Unzip the downloaded `gate_model.zip` into `mobile/assets/model/` and build the app again. Then try it with your own photos of healthy hands and face.
+
 ## E. Frequent problems
 
 | Symptom | Solution |

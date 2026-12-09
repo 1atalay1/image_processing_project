@@ -16,11 +16,33 @@ internet connection and no permissions.
 * for a photo: the **score of each of the six classes**, the class with the highest score, and a **class activation
   map** showing which regions raised that score (for this network it equals Grad-CAM);
 * the preprocessing and inference times;
-* **"Invalid image: not a skin lesion photo"** instead of a result when the photo does not look like the lesion photos
-  the model learned from (see [below](#rejecting-photos-that-are-not-skin-lesions)); the output can still be shown on
-  request, marked as meaningless.
+* **"No skin lesion found in this photo"** (and no result) when the [lesion gate](#lesion-gate-first-check) rejects the
+  photo. In builds without a gate, the energy-score check below shows "Invalid image: not a skin lesion photo", and
+  the output can still be shown on request, marked as meaningless.
 
-## Rejecting photos that are not skin lesions
+## Lesion gate (first check)
+
+A second, small network (MobileNetV3-Small) answers one question before the classifier runs: *is this a close-up of a
+skin lesion?* Only accepted photos are classified. It is trained to reject everyday objects, whole hands and faces and
+close-ups of healthy skin (`domainshift/gate.py` lists the data). The bundled gate on its test photos:
+
+| photos | result |
+|---|---|
+| lesion photos (PAD-UFES-20, MILK10k), 2 580 | 100% accepted |
+| healthy skin: hands, faces, skin patches, 2 955 | 99.6% rejected |
+| everyday photos (COCO), 960 | 99.9% rejected |
+| picture kinds never used in training (Imagenette, flowers), 7 595 | 95.8% rejected |
+
+The test photos come from the same few collections as the training photos, and no independent set of phone photos of
+healthy skin was available, so try it with your own photos. Things that resemble lesions can pass, and other skin
+conditions are likely to pass and then get one of the six classes. Details: [docs/REPORT.md](../docs/REPORT.md),
+section 7.1. The rates are also stored in `gate_info.json` and shown on the model card.
+
+To train it again, upload `colab_gate.ipynb` (repository root) to Google Colab, select a GPU runtime and run all cells
+(about 30 minutes). Unzip the downloaded `gate_model.zip` into `mobile/assets/model/` (`gate.onnx`, `gate_info.json`,
+`gate_parity.json`) and rebuild the app. The self-check also checks the gate.
+
+## Rejecting photos that are not skin lesions (fallback without a gate)
 
 A softmax classifier always shares 100% among its six classes, so a photo of a cup can get a 90% "top class". Without
 retraining, the app computes the **energy score** of the model's logits, `score = T · logsumexp(logits / T)` with
@@ -144,7 +166,8 @@ lib/src/classifier.dart    ONNX Runtime session, self-check
 lib/src/preprocess.dart    Pillow-compatible preprocessing
 lib/src/heatmap.dart       class activation map overlay
 lib/src/model_info.dart    model_info.json and parity.json
-lib/src/ood.dart           energy score and threshold for rejecting non-lesion photos
+lib/src/gate.dart          lesion gate: is this a skin lesion photo? (runs before the classifier)
+lib/src/ood.dart           energy score and threshold, the fallback without a gate
 build_apk.ps1              build / analyze / test helper for Windows
 test_driver/               driver for running the device tests with a prebuilt APK
 tool/make_goldens.py       reference data for the preprocessing test

@@ -4,6 +4,10 @@
 /// The resampling is a port of Pillow's `Resample.c` including its 22-bit fixed-point arithmetic, so the pixels are
 /// identical to the ones the model was trained and evaluated on (checked byte for byte in `test/preprocess_test.dart`).
 /// A plain bilinear or nearest-neighbour shrink of a large phone photo would alias and change the model's output.
+///
+/// Adapted from Pillow (https://github.com/python-pillow/Pillow, src/libImaging/Resample.c).
+/// Copyright © 1997-2011 by Secret Labs AB, © 1995-2011 by Fredrik Lundh and contributors,
+/// © 2010 by Jeffrey A. Clark and contributors. MIT-CMU License: see THIRD_PARTY_NOTICES.md.
 library;
 
 import 'dart:math' as math;

@@ -4,7 +4,8 @@
     python -m domainshift.writeup --runs_dir result --out docs/REPORT.md      # from a downloaded results folder
 
 It needs only the files that the notebook downloads: seed*/*/{config.json, metrics.json, history.csv} and
-report/*.csv; gradcam/, features/, report/dataset_summary.json and deploy/mobile_model/ are used when present.
+report/*.csv; gradcam/, features/, report/dataset_summary.json, deploy/mobile_model/ and deploy/gate/ are used when
+present.
 Every number in the text is read from these files, and the sentences that interpret them are chosen from the numbers
 (for example whether a confidence interval excludes zero), so the report stays consistent after re-training.
 Observations that need a person looking at the figures go into <runs_dir>/gradcam/observations.md (Markdown bullet
@@ -83,6 +84,9 @@ class Results:
         if self.features is not None:
             self.features = self.features.set_index("model")
         self.deploy = _json(d / "deploy" / "mobile_model" / "model_info.json")
+        self.gate = _json(d / "deploy" / "gate" / "gate_info.json")
+        self.gate_report = _json(d / "deploy" / "gate" / "gate_report.json")
+        self.energy = _json(d / "deploy" / "gate" / "energy_check.json")  # the check the app used before the gate
 
     def of(self, name: str) -> list[Run]:
         return [r for r in self.runs if r.cfg.get("name") == name]
@@ -950,10 +954,68 @@ def limitations(res) -> list[str]:
     return ["## 6. Limitations", "", *[f"* {t}" for t in items], ""]
 
 
+GATE_ROWS = (  # source in gate_report.json, what it is, should the gate accept it?
+    ("pad", "lesions, smartphone photos (PAD-UFES-20)", True),
+    ("milk_clinical", "lesions, clinical close-ups (MILK10k)", True),
+    ("milk_dermoscopy", "lesions, dermoscopy (MILK10k)", True),
+    ("hand", "whole hands", False),
+    ("hand_patch", "skin patches of hands", False),
+    ("face", "faces", False),
+    ("face_patch", "skin patches of faces", False),
+    ("skin_patch", "skin next to a mole (corner crops)", False),
+    ("object", "everyday photos (COCO)", False),
+    ("imagenette", "Imagenette, never used in training", False),
+    ("flowers", "flower photos, never used in training", False),
+)
+
+
+def gate_section(res) -> list[str]:
+    g, rep = res.gate, res.gate_report
+    if not g or not rep:
+        return []
+    test, summary = rep["test"], g["summary"]
+    n_train = sum(c["train"] for c in rep["counts"].values())
+    md = ["### 7.1 Lesion gate", "",
+          "The classifier always answers with one of its six classes, even for a photo of a car or of a healthy hand. The "
+          f"app therefore runs a second, separate network first: a MobileNetV3-Small {res.cite('mobilenetv3')}, started "
+          "from ImageNet weights, that only decides whether the photo is a close-up of a skin lesion. The classifier runs "
+          f"only if it says yes. The gate was trained for {g['epochs']} epochs on {n_train} images, half of every batch "
+          f"being lesion photos (PAD-UFES-20 {res.cite('padufes20')} and MILK10k {res.cite('milk10k')}) and half other "
+          f"pictures: COCO photos {res.cite('coco')}, hands {res.cite('hands11k')}, faces {res.cite('fairface')}, skin "
+          "patches of both, and corner crops of mole photos. Splits are by patient, lesion or person (70/10/20). A photo "
+          f"is accepted if the lesion probability is at least {g['threshold']:.2f}; the threshold is chosen on the "
+          f"validation part so that every lesion source keeps at least {100 * g['target_accept']:.0f}% of its photos, "
+          "and is never set above 0.5.", ""]
+    rows = [[label, str(test[s]["n"]), "accept" if keep else "reject",
+             f"{100 * (test[s]['accepted'] if keep else 1 - test[s]['accepted']):.1f}%"]
+            for s, label, keep in GATE_ROWS if s in test]
+    md += table(["test photos", "n", "right answer", "answered right"], rows)
+    text = (f"In total {100 * summary['lesion_accepted']:.1f}% of the lesion photos were accepted, and "
+            f"{100 * summary['healthy_skin_rejected']:.1f}% of the healthy-skin pictures and "
+            f"{100 * summary['objects_rejected']:.1f}% of the everyday photos were rejected.")
+    if res.energy:
+        old = res.energy["calibration"]["energy"]["ood"]
+        text += (" Before the gate, the app used an energy-score threshold on the classifier's logits "
+                 f"{res.cite('energy')}. On the same two never-seen sets it rejected "
+                 f"{100 * (1 - old['imagenette']['accepted']):.0f}% (Imagenette) and "
+                 f"{100 * (1 - old['flowers']['accepted']):.0f}% (flowers) of the photos, against "
+                 f"{100 * (1 - test['imagenette']['accepted']):.1f}% and {100 * (1 - test['flowers']['accepted']):.1f}% "
+                 "for the gate. It remains only as a fallback for builds without a gate.")
+    return md + [text, "",
+                 "**What these numbers do not show.** Training and test pictures come from the same few collections, so "
+                 "part of this near-perfect separation may rest on how the collections differ (camera, lighting, "
+                 "background) rather than on the lesion. There is no independent set of phone photos of healthy skin, so "
+                 "the rate for a user's own hand or face is not measured. Skin conditions outside the six classes (for "
+                 "example eczema or acne) were not tested; they will probably pass and receive one of the six labels. A "
+                 "rejection does not mean that the skin is healthy.", ""]
+
+
 def app_section(res) -> list[str]:
+    shows = ("The user takes or picks a photo; if the lesion gate (7.1) accepts it, the app shows"
+             if res.gate and res.gate_report else "The user takes or picks a photo and sees")
     md = ["## 7. Mobile application", "",
           "A small Flutter app for Android (folder `mobile/`) runs the exported model on the phone with ONNX Runtime; no "
-          "image leaves the device. The user takes or picks a photo and sees the probability of each of the six classes "
+          f"image leaves the device. {shows} the probability of each of the six classes "
           f"and the class activation map {res.cite('cam')} of the predicted class (for this architecture identical to "
           f"Grad-CAM {res.cite('gradcam')}). The app "
           "repeats the training preprocessing, including Pillow's antialiased bicubic resize, and can verify at run time "
@@ -976,7 +1038,7 @@ def app_section(res) -> list[str]:
             text += (f" These are means over the seeds; the model in the app was trained with seed "
                      f"{res.deploy_cfg['seed']}.")
         md += [text, ""]
-    return md
+    return md + gate_section(res)
 
 
 def conclusion(res, fx) -> list[str]:
@@ -1034,9 +1096,11 @@ def reproduce(res) -> list[str]:
                         "--stages report gradcam features writeup")
     commands.append(f"python -m domainshift.pipeline --prep_dir prep --runs_dir runs --seeds {seeds} "
                     "--stages deploy export writeup")
+    gate = (["The app's lesion gate (7.1) is trained separately with `colab_gate.ipynb`, which runs "
+             "`python -m domainshift.gate`.", ""] if res.gate else [])
     return ["## 9. Reproducibility", "",
             "All experiments run from `colab_pipeline.ipynb` (Google Colab with a GPU), or from the command line:", "",
-            "```bash", *commands, "```", ""]
+            "```bash", *commands, "```", "", *gate]
 
 
 def build(res: Results, out: Path) -> str:

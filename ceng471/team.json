@@ -1,0 +1,13 @@
+{
+  "course": "CENG471 Introduction to Image Processing",
+  "semester": "2026–2027 Fall",
+  "group": "[group number]",
+  "members": [
+    {"role": "Person 1", "name": "[Person 1 name]", "id": "[student number]"},
+    {"role": "Person 2", "name": "[Person 2 name]", "id": "[student number]"}
+  ],
+  "repository": "https://github.com/1atalay1/image_processing_project",
+  "version": "ceng471-submission",
+  "date": "December 2026",
+  "learning_outcomes_confirmed": false
+}

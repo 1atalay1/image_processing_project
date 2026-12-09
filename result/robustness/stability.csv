@@ -1,0 +1,953 @@
+kind,source,row,label,degradation,level,gate,accepted,energy_accepted,prediction,unchanged,clean_class_prob
+lesion,isic,0,MEL,clean,0,1.0,True,True,NV,True,0.5029250383377075
+lesion,isic,1,NV,clean,0,0.9999933242797852,True,True,NV,True,0.9617947936058044
+lesion,isic,2,AK,clean,0,0.9999998807907104,True,True,AK,True,0.6567270755767822
+lesion,isic,3,MEL,clean,0,0.9985067844390869,True,True,MEL,True,0.8726697564125061
+lesion,isic,4,BCC,clean,0,1.0,True,True,BCC,True,0.40202367305755615
+lesion,isic,5,BKL,clean,0,0.9999996423721313,True,True,NV,True,0.5541551113128662
+lesion,isic,6,SCC,clean,0,0.9909099340438843,True,True,NV,True,0.4909334182739258
+lesion,isic,7,AK,clean,0,0.999995231628418,True,True,MEL,True,0.896386981010437
+lesion,isic,8,NV,clean,0,0.999990701675415,True,True,NV,True,0.9819934964179993
+lesion,isic,9,BCC,clean,0,0.999944806098938,True,True,BCC,True,0.6579276323318481
+lesion,isic,10,BKL,clean,0,0.952731728553772,True,False,NV,True,0.21209952235221863
+lesion,isic,11,SCC,clean,0,0.9911236763000488,True,True,NV,True,0.6366604566574097
+lesion,pad,0,NV,clean,0,0.9999858140945435,True,True,NV,True,0.999531626701355
+lesion,pad,1,AK,clean,0,0.9932370781898499,True,True,AK,True,0.8515090942382812
+lesion,pad,2,SCC,clean,0,1.0,True,True,AK,True,0.5250738263130188
+lesion,pad,3,SCC,clean,0,1.0,True,False,BCC,True,0.5700905323028564
+lesion,pad,4,NV,clean,0,0.9999749660491943,True,True,NV,True,0.9165428280830383
+lesion,pad,5,BCC,clean,0,0.9934964776039124,True,False,BCC,True,0.4497496783733368
+lesion,pad,6,AK,clean,0,0.9999871850013733,True,True,BCC,True,0.36411598324775696
+lesion,pad,7,BKL,clean,0,1.0,True,True,BKL,True,0.7685480117797852
+lesion,pad,8,BCC,clean,0,1.0,True,True,BCC,True,0.7202710509300232
+lesion,pad,9,MEL,clean,0,0.9999988079071045,True,True,MEL,True,0.980052649974823
+lesion,pad,10,BKL,clean,0,0.9999998807907104,True,True,BKL,True,0.5671122670173645
+lesion,pad,11,MEL,clean,0,0.9999997019767761,True,True,MEL,True,0.5837882161140442
+negative,flat skin colour,0,,clean,0,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,clean,0,1.7881393432617188e-07,False,True,NV,,
+negative,random noise,2,,clean,0,4.073977470397949e-05,False,True,NV,,
+negative,checkerboard,3,,clean,0,9.447336196899414e-06,False,True,NV,,
+lesion,isic,0,MEL,noise,1,0.9999998807907104,True,True,NV,True,0.5724831223487854
+lesion,isic,1,NV,noise,1,0.9999836683273315,True,True,NV,True,0.9314910769462585
+lesion,isic,2,AK,noise,1,0.9999999403953552,True,False,NV,False,0.12063023447990417
+lesion,isic,3,MEL,noise,1,0.9909546971321106,True,True,MEL,True,0.6402081251144409
+lesion,isic,4,BCC,noise,1,0.999998927116394,True,True,SCC,False,0.2847004234790802
+lesion,isic,5,BKL,noise,1,0.9999866485595703,True,True,NV,True,0.5201765894889832
+lesion,isic,6,SCC,noise,1,0.9978665709495544,True,True,SCC,False,0.07084828615188599
+lesion,isic,7,AK,noise,1,0.999999463558197,True,True,MEL,True,0.9391775727272034
+lesion,isic,8,NV,noise,1,0.9998501539230347,True,True,NV,True,0.9440791606903076
+lesion,isic,9,BCC,noise,1,0.9996370077133179,True,True,BCC,True,0.6552683711051941
+lesion,isic,10,BKL,noise,1,0.9997276067733765,True,False,AK,False,0.1875612586736679
+lesion,isic,11,SCC,noise,1,0.997721791267395,True,True,BCC,False,0.319207102060318
+lesion,pad,0,NV,noise,1,0.9999572038650513,True,True,NV,True,0.9375506639480591
+lesion,pad,1,AK,noise,1,0.9242523908615112,True,True,AK,True,0.9127975702285767
+lesion,pad,2,SCC,noise,1,1.0,True,True,AK,True,0.6427029967308044
+lesion,pad,3,SCC,noise,1,0.9999999403953552,True,True,BCC,True,0.5332788228988647
+lesion,pad,4,NV,noise,1,0.9999903440475464,True,True,NV,True,0.8058220744132996
+lesion,pad,5,BCC,noise,1,0.9629364609718323,True,False,BCC,True,0.41080906987190247
+lesion,pad,6,AK,noise,1,0.9985772371292114,True,True,AK,False,0.23826290667057037
+lesion,pad,7,BKL,noise,1,0.9999963641166687,True,True,BKL,True,0.4302058517932892
+lesion,pad,8,BCC,noise,1,0.9999998807907104,True,True,BCC,True,0.7452189326286316
+lesion,pad,9,MEL,noise,1,0.9999998807907104,True,True,MEL,True,0.9733635783195496
+lesion,pad,10,BKL,noise,1,0.9997275471687317,True,False,BKL,True,0.3487071990966797
+lesion,pad,11,MEL,noise,1,0.9999998807907104,True,True,MEL,True,0.6475203633308411
+negative,flat skin colour,0,,noise,1,7.519125938415527e-05,False,False,AK,,
+negative,textured skin colour,1,,noise,1,1.996755599975586e-06,False,True,NV,,
+negative,random noise,2,,noise,1,4.3064355850219727e-05,False,True,NV,,
+negative,checkerboard,3,,noise,1,0.001964002847671509,False,True,NV,,
+lesion,isic,0,MEL,noise,2,0.9999998211860657,True,True,NV,True,0.799597442150116
+lesion,isic,1,NV,noise,2,0.9999801516532898,True,True,NV,True,0.9654638171195984
+lesion,isic,2,AK,noise,2,1.0,True,False,MEL,False,0.18127065896987915
+lesion,isic,3,MEL,noise,2,0.9009695053100586,True,True,NV,False,0.32808399200439453
+lesion,isic,4,BCC,noise,2,0.9999657869338989,True,True,AK,False,0.22251971065998077
+lesion,isic,5,BKL,noise,2,0.9999857544898987,True,True,NV,True,0.6671752333641052
+lesion,isic,6,SCC,noise,2,0.9998568296432495,True,True,SCC,False,0.07009949535131454
+lesion,isic,7,AK,noise,2,0.9999997615814209,True,True,MEL,True,0.5330485701560974
+lesion,isic,8,NV,noise,2,0.9991961717605591,True,True,NV,True,0.9215416312217712
+lesion,isic,9,BCC,noise,2,0.9806469678878784,True,True,BCC,True,0.5941574573516846
+lesion,isic,10,BKL,noise,2,0.99988853931427,True,False,AK,False,0.12187143415212631
+lesion,isic,11,SCC,noise,2,0.9998928308486938,True,False,SCC,False,0.22259609401226044
+lesion,pad,0,NV,noise,2,0.9997405409812927,True,True,NV,True,0.9591467380523682
+lesion,pad,1,AK,noise,2,0.7274744510650635,True,True,NV,False,0.14893759787082672
+lesion,pad,2,SCC,noise,2,1.0,True,True,AK,True,0.7456139326095581
+lesion,pad,3,SCC,noise,2,0.999998927116394,True,False,AK,False,0.19655880331993103
+lesion,pad,4,NV,noise,2,0.9999984502792358,True,True,NV,True,0.900762140750885
+lesion,pad,5,BCC,noise,2,0.8968905210494995,True,True,BKL,False,0.05233370140194893
+lesion,pad,6,AK,noise,2,0.9990460872650146,True,True,AK,False,0.036543913185596466
+lesion,pad,7,BKL,noise,2,0.9990818500518799,True,True,NV,False,0.3405105471611023
+lesion,pad,8,BCC,noise,2,0.9999982714653015,True,False,BCC,True,0.3296365737915039
+lesion,pad,9,MEL,noise,2,1.0,True,True,MEL,True,0.9115797281265259
+lesion,pad,10,BKL,noise,2,0.9989030361175537,True,True,AK,False,0.16031557321548462
+lesion,pad,11,MEL,noise,2,1.0,True,True,MEL,True,0.39931270480155945
+negative,flat skin colour,0,,noise,2,1.0102987289428711e-05,False,True,NV,,
+negative,textured skin colour,1,,noise,2,0.0046842992305755615,False,True,AK,,
+negative,random noise,2,,noise,2,4.225969314575195e-05,False,True,NV,,
+negative,checkerboard,3,,noise,2,7.748603820800781e-07,False,False,NV,,
+lesion,isic,0,MEL,noise,3,0.9999282360076904,True,True,NV,True,0.9005969166755676
+lesion,isic,1,NV,noise,3,0.9990696310997009,True,True,NV,True,0.9284054040908813
+lesion,isic,2,AK,noise,3,0.9997609853744507,True,True,NV,False,0.052920691668987274
+lesion,isic,3,MEL,noise,3,0.024632513523101807,False,True,NV,False,0.10639188438653946
+lesion,isic,4,BCC,noise,3,0.46587884426116943,False,True,NV,False,2.6370313207735308e-05
+lesion,isic,5,BKL,noise,3,0.9997867345809937,True,True,NV,True,0.8235712647438049
+lesion,isic,6,SCC,noise,3,0.9993292689323425,True,True,NV,True,0.9125096201896667
+lesion,isic,7,AK,noise,3,0.9954363703727722,True,True,NV,False,0.14926518499851227
+lesion,isic,8,NV,noise,3,0.9861809015274048,True,True,NV,True,0.8145573139190674
+lesion,isic,9,BCC,noise,3,0.011119693517684937,False,True,NV,False,0.0001922750670928508
+lesion,isic,10,BKL,noise,3,0.9993364810943604,True,True,NV,True,0.8978885412216187
+lesion,isic,11,SCC,noise,3,0.9995258450508118,True,True,NV,True,0.9209138751029968
+lesion,pad,0,NV,noise,3,0.2653096318244934,False,True,NV,True,0.7060855031013489
+lesion,pad,1,AK,noise,3,1.4722347259521484e-05,False,True,NV,False,0.006501988973468542
+lesion,pad,2,SCC,noise,3,0.9797313213348389,True,True,NV,False,0.010142259299755096
+lesion,pad,3,SCC,noise,3,0.9905267953872681,True,True,NV,False,0.00013457245950121433
+lesion,pad,4,NV,noise,3,0.9915619492530823,True,True,NV,True,0.8134103417396545
+lesion,pad,5,BCC,noise,3,0.5214340686798096,True,True,NV,False,0.0036986186169087887
+lesion,pad,6,AK,noise,3,0.016464024782180786,False,True,NV,False,0.0006959678721614182
+lesion,pad,7,BKL,noise,3,0.7724584341049194,True,True,NV,False,0.2616749703884125
+lesion,pad,8,BCC,noise,3,0.9283740520477295,True,True,NV,False,0.00014074704085942358
+lesion,pad,9,MEL,noise,3,0.9998459815979004,True,True,NV,False,0.23594830930233002
+lesion,pad,10,BKL,noise,3,0.00024503469467163086,False,True,NV,False,0.15454226732254028
+lesion,pad,11,MEL,noise,3,0.9758902192115784,True,True,NV,False,0.2243538647890091
+negative,flat skin colour,0,,noise,3,1.9073486328125e-06,False,True,NV,,
+negative,textured skin colour,1,,noise,3,8.225440979003906e-06,False,True,NV,,
+negative,random noise,2,,noise,3,3.629922866821289e-05,False,True,NV,,
+negative,checkerboard,3,,noise,3,5.364418029785156e-07,False,False,NV,,
+lesion,isic,0,MEL,defocus,1,0.9999999403953552,True,True,MEL,False,0.41040486097335815
+lesion,isic,1,NV,defocus,1,0.999985933303833,True,True,NV,True,0.9864234328269958
+lesion,isic,2,AK,defocus,1,0.9999997019767761,True,True,AK,True,0.3939153254032135
+lesion,isic,3,MEL,defocus,1,0.999057948589325,True,True,MEL,True,0.8562753200531006
+lesion,isic,4,BCC,defocus,1,0.9999998807907104,True,True,SCC,False,0.34841540455818176
+lesion,isic,5,BKL,defocus,1,0.9999979734420776,True,True,NV,True,0.6403898596763611
+lesion,isic,6,SCC,defocus,1,0.9881129264831543,True,True,NV,True,0.4892112612724304
+lesion,isic,7,AK,defocus,1,0.999987006187439,True,True,MEL,True,0.892466127872467
+lesion,isic,8,NV,defocus,1,0.9999932050704956,True,True,NV,True,0.9785273671150208
+lesion,isic,9,BCC,defocus,1,0.9998338222503662,True,True,BCC,True,0.6556875705718994
+lesion,isic,10,BKL,defocus,1,0.9329935312271118,True,False,BCC,False,0.16463825106620789
+lesion,isic,11,SCC,defocus,1,0.9847272038459778,True,True,NV,True,0.7619181275367737
+lesion,pad,0,NV,defocus,1,0.9999934434890747,True,True,NV,True,0.9978565573692322
+lesion,pad,1,AK,defocus,1,0.9944344758987427,True,True,AK,True,0.7906275987625122
+lesion,pad,2,SCC,defocus,1,1.0,True,False,BKL,False,0.2546822130680084
+lesion,pad,3,SCC,defocus,1,1.0,True,True,BCC,True,0.5068710446357727
+lesion,pad,4,NV,defocus,1,0.9999881982803345,True,True,NV,True,0.9048511385917664
+lesion,pad,5,BCC,defocus,1,0.9779677391052246,True,False,BCC,True,0.4275306463241577
+lesion,pad,6,AK,defocus,1,0.9999883770942688,True,True,BCC,True,0.3372683525085449
+lesion,pad,7,BKL,defocus,1,0.9999999403953552,True,True,BKL,True,0.7638285756111145
+lesion,pad,8,BCC,defocus,1,1.0,True,True,BCC,True,0.777098536491394
+lesion,pad,9,MEL,defocus,1,0.9999958872795105,True,True,MEL,True,0.9767078757286072
+lesion,pad,10,BKL,defocus,1,1.0,True,True,SCC,False,0.3223886489868164
+lesion,pad,11,MEL,defocus,1,0.999999463558197,True,True,MEL,True,0.4554152190685272
+negative,flat skin colour,0,,defocus,1,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,defocus,1,1.4901161193847656e-07,False,True,NV,,
+negative,random noise,2,,defocus,1,1.0073184967041016e-05,False,True,NV,,
+negative,checkerboard,3,,defocus,1,0.0006306171417236328,False,True,NV,,
+lesion,isic,0,MEL,defocus,2,0.9999997019767761,True,True,NV,True,0.6075548529624939
+lesion,isic,1,NV,defocus,2,0.9998936057090759,True,True,NV,True,0.9608176946640015
+lesion,isic,2,AK,defocus,2,0.9999994039535522,True,True,MEL,False,0.01473410427570343
+lesion,isic,3,MEL,defocus,2,0.996820330619812,True,True,MEL,True,0.7021639943122864
+lesion,isic,4,BCC,defocus,2,0.9999986290931702,True,True,SCC,False,0.18486334383487701
+lesion,isic,5,BKL,defocus,2,0.9999696016311646,True,True,NV,True,0.6096757054328918
+lesion,isic,6,SCC,defocus,2,0.8861272931098938,True,True,NV,True,0.6091484427452087
+lesion,isic,7,AK,defocus,2,0.999879002571106,True,True,MEL,True,0.8469117879867554
+lesion,isic,8,NV,defocus,2,0.9999945759773254,True,True,NV,True,0.9765774607658386
+lesion,isic,9,BCC,defocus,2,0.9975738525390625,True,True,BCC,True,0.5889413952827454
+lesion,isic,10,BKL,defocus,2,0.5704193711280823,True,False,AK,False,0.1975916177034378
+lesion,isic,11,SCC,defocus,2,0.9325995445251465,True,True,NV,True,0.8481795191764832
+lesion,pad,0,NV,defocus,2,0.9999948740005493,True,True,NV,True,0.9924833178520203
+lesion,pad,1,AK,defocus,2,0.9943159818649292,True,True,AK,True,0.6009731292724609
+lesion,pad,2,SCC,defocus,2,0.9999998807907104,True,False,AK,True,0.26935383677482605
+lesion,pad,3,SCC,defocus,2,1.0,True,True,BCC,True,0.4591028690338135
+lesion,pad,4,NV,defocus,2,0.9999979734420776,True,True,NV,True,0.8695189356803894
+lesion,pad,5,BCC,defocus,2,0.850915789604187,True,False,BCC,True,0.45041608810424805
+lesion,pad,6,AK,defocus,2,0.9999880790710449,True,True,BCC,True,0.37631165981292725
+lesion,pad,7,BKL,defocus,2,0.9999974966049194,True,True,BKL,True,0.5156362056732178
+lesion,pad,8,BCC,defocus,2,0.9999997615814209,True,True,BCC,True,0.7031808495521545
+lesion,pad,9,MEL,defocus,2,0.9999902844429016,True,True,MEL,True,0.951690137386322
+lesion,pad,10,BKL,defocus,2,0.999996542930603,True,False,BKL,True,0.3813079297542572
+lesion,pad,11,MEL,defocus,2,0.999998927116394,True,True,MEL,True,0.6157543659210205
+negative,flat skin colour,0,,defocus,2,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,defocus,2,8.940696716308594e-08,False,True,NV,,
+negative,random noise,2,,defocus,2,1.4066696166992188e-05,False,True,AK,,
+negative,checkerboard,3,,defocus,2,2.0563602447509766e-06,False,True,NV,,
+lesion,isic,0,MEL,defocus,3,0.9999735355377197,True,True,NV,True,0.9102653861045837
+lesion,isic,1,NV,defocus,3,0.996299684047699,True,True,NV,True,0.9772449135780334
+lesion,isic,2,AK,defocus,3,0.9998296499252319,True,True,NV,False,0.00022879648895468563
+lesion,isic,3,MEL,defocus,3,0.14046621322631836,False,True,NV,False,0.1820957064628601
+lesion,isic,4,BCC,defocus,3,0.9892135858535767,True,True,NV,False,0.008996101096272469
+lesion,isic,5,BKL,defocus,3,0.9699777364730835,True,True,NV,True,0.9191966652870178
+lesion,isic,6,SCC,defocus,3,0.009579390287399292,False,True,NV,True,0.9499179720878601
+lesion,isic,7,AK,defocus,3,0.9960057735443115,True,True,NV,False,0.06226685270667076
+lesion,isic,8,NV,defocus,3,0.4581298530101776,False,True,NV,True,0.9459977149963379
+lesion,isic,9,BCC,defocus,3,0.9402222633361816,True,True,NV,False,0.04137752205133438
+lesion,isic,10,BKL,defocus,3,0.007215172052383423,False,True,NV,True,0.946502685546875
+lesion,isic,11,SCC,defocus,3,0.701982855796814,True,True,NV,True,0.9751405119895935
+lesion,pad,0,NV,defocus,3,0.9995021820068359,True,True,NV,True,0.9311557412147522
+lesion,pad,1,AK,defocus,3,0.6711183786392212,True,False,AK,True,0.3305792808532715
+lesion,pad,2,SCC,defocus,3,0.9958070516586304,True,False,NV,False,0.13985036313533783
+lesion,pad,3,SCC,defocus,3,0.9999456405639648,True,True,NV,False,0.011032260954380035
+lesion,pad,4,NV,defocus,3,0.9999860525131226,True,True,NV,True,0.9596431255340576
+lesion,pad,5,BCC,defocus,3,0.013401716947555542,False,False,AK,False,0.2547425627708435
+lesion,pad,6,AK,defocus,3,0.9815706014633179,True,True,AK,False,0.09562639147043228
+lesion,pad,7,BKL,defocus,3,0.9954586029052734,True,True,NV,False,0.15630975365638733
+lesion,pad,8,BCC,defocus,3,0.9996924996376038,True,True,NV,False,0.0392167828977108
+lesion,pad,9,MEL,defocus,3,0.9999837875366211,True,True,NV,False,0.03866589069366455
+lesion,pad,10,BKL,defocus,3,0.379279226064682,False,True,NV,False,0.08522915840148926
+lesion,pad,11,MEL,defocus,3,0.9999908208847046,True,True,NV,False,0.3590930998325348
+negative,flat skin colour,0,,defocus,3,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,defocus,3,1.8775463104248047e-06,False,True,NV,,
+negative,random noise,2,,defocus,3,0.3744359612464905,False,False,AK,,
+negative,checkerboard,3,,defocus,3,3.4570693969726562e-06,False,True,NV,,
+lesion,isic,0,MEL,motion,1,0.9999998807907104,True,True,MEL,False,0.3038940131664276
+lesion,isic,1,NV,motion,1,0.9999744892120361,True,True,NV,True,0.9703031182289124
+lesion,isic,2,AK,motion,1,0.9999996423721313,True,True,BKL,False,0.10804635286331177
+lesion,isic,3,MEL,motion,1,0.9890670776367188,True,True,MEL,True,0.7744976282119751
+lesion,isic,4,BCC,motion,1,0.9999997615814209,True,True,SCC,False,0.34349822998046875
+lesion,isic,5,BKL,motion,1,0.9999948143959045,True,True,NV,True,0.6696630120277405
+lesion,isic,6,SCC,motion,1,0.9439781904220581,True,True,NV,True,0.5463566780090332
+lesion,isic,7,AK,motion,1,0.9999516010284424,True,True,MEL,True,0.885116457939148
+lesion,isic,8,NV,motion,1,0.9999976754188538,True,True,NV,True,0.9317916631698608
+lesion,isic,9,BCC,motion,1,0.9998898506164551,True,True,BCC,True,0.7560400366783142
+lesion,isic,10,BKL,motion,1,0.9113747477531433,True,False,AK,False,0.13911911845207214
+lesion,isic,11,SCC,motion,1,0.9503636360168457,True,True,NV,True,0.8711383938789368
+lesion,pad,0,NV,motion,1,0.9999861121177673,True,True,NV,True,0.9865546226501465
+lesion,pad,1,AK,motion,1,0.9760236740112305,True,True,AK,True,0.7051987051963806
+lesion,pad,2,SCC,motion,1,1.0,True,False,MEL,False,0.16022074222564697
+lesion,pad,3,SCC,motion,1,0.9999999403953552,True,True,BCC,True,0.5549346208572388
+lesion,pad,4,NV,motion,1,0.9999960064888,True,True,NV,True,0.9059635400772095
+lesion,pad,5,BCC,motion,1,0.9868474006652832,True,False,BCC,True,0.42231592535972595
+lesion,pad,6,AK,motion,1,0.9999988079071045,True,True,AK,False,0.2941095232963562
+lesion,pad,7,BKL,motion,1,0.9999998807907104,True,True,BKL,True,0.6197019815444946
+lesion,pad,8,BCC,motion,1,0.9999998807907104,True,True,BCC,True,0.8073260188102722
+lesion,pad,9,MEL,motion,1,0.9999879598617554,True,True,MEL,True,0.9766654372215271
+lesion,pad,10,BKL,motion,1,0.9999984502792358,True,False,SCC,False,0.26171961426734924
+lesion,pad,11,MEL,motion,1,0.9999974966049194,True,True,BKL,False,0.3192107677459717
+negative,flat skin colour,0,,motion,1,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,motion,1,5.960464477539063e-08,False,True,NV,,
+negative,random noise,2,,motion,1,6.902217864990234e-05,False,True,NV,,
+negative,checkerboard,3,,motion,1,5.960464477539063e-08,False,True,NV,,
+lesion,isic,0,MEL,motion,2,0.9999793171882629,True,True,MEL,False,0.44287481904029846
+lesion,isic,1,NV,motion,2,0.9992154836654663,True,True,NV,True,0.9791756868362427
+lesion,isic,2,AK,motion,2,0.9999953508377075,True,True,MEL,False,0.01454287488013506
+lesion,isic,3,MEL,motion,2,0.7330421209335327,True,True,MEL,True,0.5258620381355286
+lesion,isic,4,BCC,motion,2,0.9999901056289673,True,True,SCC,False,0.1450699269771576
+lesion,isic,5,BKL,motion,2,0.9999251365661621,True,True,NV,True,0.8397892117500305
+lesion,isic,6,SCC,motion,2,0.21428218483924866,False,True,NV,True,0.9169129133224487
+lesion,isic,7,AK,motion,2,0.9971054792404175,True,True,MEL,True,0.7944658398628235
+lesion,isic,8,NV,motion,2,0.9999757409095764,True,True,NV,True,0.9754393696784973
+lesion,isic,9,BCC,motion,2,0.9982522130012512,True,True,BCC,True,0.6299196481704712
+lesion,isic,10,BKL,motion,2,0.44379937648773193,False,False,NV,True,0.3925934135913849
+lesion,isic,11,SCC,motion,2,0.6872051358222961,True,True,NV,True,0.8655989766120911
+lesion,pad,0,NV,motion,2,0.9999942779541016,True,True,NV,True,0.9614980220794678
+lesion,pad,1,AK,motion,2,0.32552120089530945,False,True,AK,True,0.6030014753341675
+lesion,pad,2,SCC,motion,2,0.9999916553497314,True,False,BCC,False,0.12198781967163086
+lesion,pad,3,SCC,motion,2,0.9999934434890747,True,True,SCC,False,0.3328591585159302
+lesion,pad,4,NV,motion,2,0.9999971389770508,True,True,NV,True,0.9452784657478333
+lesion,pad,5,BCC,motion,2,0.9157924056053162,True,False,BCC,True,0.3920709192752838
+lesion,pad,6,AK,motion,2,0.9999361038208008,True,True,BCC,True,0.4191514253616333
+lesion,pad,7,BKL,motion,2,0.9999786019325256,True,True,MEL,False,0.21845655143260956
+lesion,pad,8,BCC,motion,2,0.9997526407241821,True,True,BCC,True,0.5462961792945862
+lesion,pad,9,MEL,motion,2,0.9998569488525391,True,True,NV,False,0.4411965012550354
+lesion,pad,10,BKL,motion,2,0.9682377576828003,True,False,NV,False,0.1732388436794281
+lesion,pad,11,MEL,motion,2,0.9999614953994751,True,True,BKL,False,0.46566691994667053
+negative,flat skin colour,0,,motion,2,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,motion,2,0.0,False,True,NV,,
+negative,random noise,2,,motion,2,0.00010943412780761719,False,True,NV,,
+negative,checkerboard,3,,motion,2,3.546476364135742e-06,False,True,NV,,
+lesion,isic,0,MEL,motion,3,0.9995849132537842,True,True,NV,True,0.7081306576728821
+lesion,isic,1,NV,motion,3,0.9983466267585754,True,True,NV,True,0.981594443321228
+lesion,isic,2,AK,motion,3,0.9988962411880493,True,True,NV,False,0.0012790964683517814
+lesion,isic,3,MEL,motion,3,0.09271913766860962,False,True,NV,False,0.2635391056537628
+lesion,isic,4,BCC,motion,3,0.9960046410560608,True,True,NV,False,0.04730804264545441
+lesion,isic,5,BKL,motion,3,0.9988589286804199,True,True,NV,True,0.9447827339172363
+lesion,isic,6,SCC,motion,3,0.011780470609664917,False,True,NV,True,0.9413415193557739
+lesion,isic,7,AK,motion,3,0.9934702515602112,True,True,NV,False,0.26926669478416443
+lesion,isic,8,NV,motion,3,0.9991631507873535,True,True,NV,True,0.9837414026260376
+lesion,isic,9,BCC,motion,3,0.9974391460418701,True,False,BCC,True,0.3136575520038605
+lesion,isic,10,BKL,motion,3,0.08975407481193542,False,True,NV,True,0.9098645448684692
+lesion,isic,11,SCC,motion,3,0.06956395506858826,False,True,NV,True,0.9534093141555786
+lesion,pad,0,NV,motion,3,0.9999924898147583,True,True,NV,True,0.937777042388916
+lesion,pad,1,AK,motion,3,0.0041789710521698,False,True,AK,True,0.4595906138420105
+lesion,pad,2,SCC,motion,3,0.9993412494659424,True,False,BCC,False,0.13187475502490997
+lesion,pad,3,SCC,motion,3,0.9997260570526123,True,True,NV,False,0.06737866997718811
+lesion,pad,4,NV,motion,3,0.9999479055404663,True,True,NV,True,0.9397647380828857
+lesion,pad,5,BCC,motion,3,0.938416600227356,True,False,BCC,True,0.2892308235168457
+lesion,pad,6,AK,motion,3,0.9864093065261841,True,False,AK,False,0.23760269582271576
+lesion,pad,7,BKL,motion,3,0.9999350309371948,True,True,NV,False,0.07244309037923813
+lesion,pad,8,BCC,motion,3,0.978933572769165,True,False,BCC,True,0.28269627690315247
+lesion,pad,9,MEL,motion,3,0.9998917579650879,True,True,NV,False,0.010526291094720364
+lesion,pad,10,BKL,motion,3,0.12066102027893066,False,True,NV,False,0.07442379742860794
+lesion,pad,11,MEL,motion,3,0.9318641424179077,True,True,MEL,True,0.4883389174938202
+negative,flat skin colour,0,,motion,3,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,motion,3,5.960464477539063e-08,False,True,NV,,
+negative,random noise,2,,motion,3,2.1189451217651367e-05,False,True,NV,,
+negative,checkerboard,3,,motion,3,0.0,False,True,NV,,
+lesion,isic,0,MEL,contrast,1,1.0,True,True,NV,True,0.6524600982666016
+lesion,isic,1,NV,contrast,1,0.9999966025352478,True,True,NV,True,0.9913384914398193
+lesion,isic,2,AK,contrast,1,0.9999998807907104,True,True,AK,True,0.4119439423084259
+lesion,isic,3,MEL,contrast,1,0.9995261430740356,True,True,MEL,True,0.7127947211265564
+lesion,isic,4,BCC,contrast,1,0.9999994039535522,True,False,AK,False,0.22915449738502502
+lesion,isic,5,BKL,contrast,1,0.9999994039535522,True,True,NV,True,0.7868590950965881
+lesion,isic,6,SCC,contrast,1,0.9973948001861572,True,True,NV,True,0.45278695225715637
+lesion,isic,7,AK,contrast,1,0.9999908804893494,True,True,MEL,True,0.5171000361442566
+lesion,isic,8,NV,contrast,1,0.999998927116394,True,True,NV,True,0.9870556592941284
+lesion,isic,9,BCC,contrast,1,0.9999992847442627,True,True,BCC,True,0.5422590374946594
+lesion,isic,10,BKL,contrast,1,0.9835597276687622,True,False,BCC,False,0.2615509033203125
+lesion,isic,11,SCC,contrast,1,0.993838906288147,True,True,NV,True,0.6765830516815186
+lesion,pad,0,NV,contrast,1,0.9999909996986389,True,True,NV,True,0.9975889921188354
+lesion,pad,1,AK,contrast,1,0.8977679014205933,True,True,AK,True,0.5674325823783875
+lesion,pad,2,SCC,contrast,1,1.0,True,False,BKL,False,0.2730967104434967
+lesion,pad,3,SCC,contrast,1,0.9999998807907104,True,False,AK,False,0.199560284614563
+lesion,pad,4,NV,contrast,1,0.999984622001648,True,True,NV,True,0.9380708932876587
+lesion,pad,5,BCC,contrast,1,0.9997397661209106,True,False,MEL,False,0.2894637882709503
+lesion,pad,6,AK,contrast,1,0.9999749660491943,True,False,BCC,True,0.2883893549442291
+lesion,pad,7,BKL,contrast,1,0.9999998807907104,True,True,BKL,True,0.3720740079879761
+lesion,pad,8,BCC,contrast,1,0.9999998211860657,True,True,BCC,True,0.7032396793365479
+lesion,pad,9,MEL,contrast,1,0.9999890327453613,True,True,NV,False,0.4053015410900116
+lesion,pad,10,BKL,contrast,1,0.9998595714569092,True,False,BKL,True,0.26712551712989807
+lesion,pad,11,MEL,contrast,1,0.9999903440475464,True,True,BKL,False,0.16244179010391235
+negative,flat skin colour,0,,contrast,1,0.007103294134140015,False,True,NV,,
+negative,textured skin colour,1,,contrast,1,1.4901161193847656e-07,False,True,NV,,
+negative,random noise,2,,contrast,1,2.2411346435546875e-05,False,True,NV,,
+negative,checkerboard,3,,contrast,1,1.58846378326416e-05,False,True,NV,,
+lesion,isic,0,MEL,contrast,2,1.0,True,True,NV,True,0.8317967653274536
+lesion,isic,1,NV,contrast,2,0.9999992847442627,True,True,NV,True,0.9326207041740417
+lesion,isic,2,AK,contrast,2,1.0,True,True,BKL,False,0.1267818808555603
+lesion,isic,3,MEL,contrast,2,0.9980974197387695,True,True,MEL,True,0.5253702402114868
+lesion,isic,4,BCC,contrast,2,0.9998894333839417,True,False,NV,False,0.1085895374417305
+lesion,isic,5,BKL,contrast,2,0.9999963641166687,True,True,NV,True,0.8986243605613708
+lesion,isic,6,SCC,contrast,2,0.998096227645874,True,True,NV,True,0.7059164047241211
+lesion,isic,7,AK,contrast,2,0.9999731779098511,True,True,BKL,False,0.19571134448051453
+lesion,isic,8,NV,contrast,2,0.9999979734420776,True,True,NV,True,0.9723384380340576
+lesion,isic,9,BCC,contrast,2,0.999998927116394,True,True,BKL,False,0.11931323260068893
+lesion,isic,10,BKL,contrast,2,0.9971120357513428,True,False,NV,True,0.5399144887924194
+lesion,isic,11,SCC,contrast,2,0.9926881790161133,True,True,BCC,False,0.37887096405029297
+lesion,pad,0,NV,contrast,2,0.9999967217445374,True,True,NV,True,0.9766448736190796
+lesion,pad,1,AK,contrast,2,0.005234390497207642,False,True,BKL,False,0.13551300764083862
+lesion,pad,2,SCC,contrast,2,0.9999961256980896,True,False,BKL,False,0.21046549081802368
+lesion,pad,3,SCC,contrast,2,0.9999922513961792,True,True,NV,False,0.07444614171981812
+lesion,pad,4,NV,contrast,2,0.9999871253967285,True,True,NV,True,0.9146857857704163
+lesion,pad,5,BCC,contrast,2,0.9996644258499146,True,False,MEL,False,0.10319908708333969
+lesion,pad,6,AK,contrast,2,0.9911435842514038,True,False,AK,False,0.13889652490615845
+lesion,pad,7,BKL,contrast,2,0.9999997615814209,True,True,NV,False,0.3445560932159424
+lesion,pad,8,BCC,contrast,2,0.9999516010284424,True,True,BCC,True,0.3177088797092438
+lesion,pad,9,MEL,contrast,2,0.999929666519165,True,True,NV,False,0.02666427381336689
+lesion,pad,10,BKL,contrast,2,0.9591924548149109,True,True,NV,False,0.054835688322782516
+lesion,pad,11,MEL,contrast,2,0.9995094537734985,True,True,BKL,False,0.05075002834200859
+negative,flat skin colour,0,,contrast,2,0.0033999085426330566,False,True,NV,,
+negative,textured skin colour,1,,contrast,2,4.76837158203125e-07,False,True,NV,,
+negative,random noise,2,,contrast,2,5.4776668548583984e-05,False,False,NV,,
+negative,checkerboard,3,,contrast,2,3.5762786865234375e-06,False,True,NV,,
+lesion,isic,0,MEL,contrast,3,0.9999966621398926,True,True,NV,True,0.8204758763313293
+lesion,isic,1,NV,contrast,3,0.9999995231628418,True,True,NV,True,0.9852332472801208
+lesion,isic,2,AK,contrast,3,0.9999997019767761,True,True,NV,False,0.007439213804900646
+lesion,isic,3,MEL,contrast,3,0.9679454565048218,True,True,NV,False,0.09630465507507324
+lesion,isic,4,BCC,contrast,3,0.35619664192199707,False,True,NV,False,0.004335992969572544
+lesion,isic,5,BKL,contrast,3,0.9997602701187134,True,True,NV,True,0.9446227550506592
+lesion,isic,6,SCC,contrast,3,0.9931524395942688,True,True,NV,True,0.8791412711143494
+lesion,isic,7,AK,contrast,3,0.999297022819519,True,True,NV,False,0.046957071870565414
+lesion,isic,8,NV,contrast,3,0.9998553991317749,True,True,NV,True,0.9892503023147583
+lesion,isic,9,BCC,contrast,3,0.9999821186065674,True,True,NV,False,0.05697670206427574
+lesion,isic,10,BKL,contrast,3,0.9177531003952026,True,True,NV,True,0.959170937538147
+lesion,isic,11,SCC,contrast,3,0.9660860896110535,True,True,NV,True,0.9163265824317932
+lesion,pad,0,NV,contrast,3,0.9999529123306274,True,True,NV,True,0.9284951090812683
+lesion,pad,1,AK,contrast,3,0.0001652836799621582,False,False,NV,False,0.273733526468277
+lesion,pad,2,SCC,contrast,3,0.9904941916465759,True,True,NV,False,0.010119267739355564
+lesion,pad,3,SCC,contrast,3,0.9949342012405396,True,True,NV,False,0.0038396180607378483
+lesion,pad,4,NV,contrast,3,0.9977622032165527,True,True,NV,True,0.9268326163291931
+lesion,pad,5,BCC,contrast,3,0.9945727586746216,True,False,NV,False,0.02790219336748123
+lesion,pad,6,AK,contrast,3,0.04779207706451416,False,True,NV,False,0.014139926061034203
+lesion,pad,7,BKL,contrast,3,0.9999915957450867,True,True,NV,False,0.34121719002723694
+lesion,pad,8,BCC,contrast,3,0.9996517896652222,True,True,NV,False,0.020873555913567543
+lesion,pad,9,MEL,contrast,3,0.999981164932251,True,True,NV,False,0.035798121243715286
+lesion,pad,10,BKL,contrast,3,0.18673089146614075,False,True,NV,False,0.025722702965140343
+lesion,pad,11,MEL,contrast,3,0.9938969612121582,True,True,NV,False,0.025473186746239662
+negative,flat skin colour,0,,contrast,3,0.0014906227588653564,False,True,NV,,
+negative,textured skin colour,1,,contrast,3,1.8656253814697266e-05,False,True,NV,,
+negative,random noise,2,,contrast,3,0.00010794401168823242,False,True,SCC,,
+negative,checkerboard,3,,contrast,3,7.12275505065918e-06,False,True,NV,,
+lesion,isic,0,MEL,dark,1,0.9999997615814209,True,True,NV,True,0.6776931881904602
+lesion,isic,1,NV,dark,1,0.9999986886978149,True,True,NV,True,0.9567769765853882
+lesion,isic,2,AK,dark,1,0.9999971389770508,True,True,BKL,False,0.07241655886173248
+lesion,isic,3,MEL,dark,1,0.9984238147735596,True,True,MEL,True,0.582446813583374
+lesion,isic,4,BCC,dark,1,0.9999698400497437,True,True,BCC,True,0.3306529223918915
+lesion,isic,5,BKL,dark,1,0.9999967813491821,True,True,NV,True,0.9658132791519165
+lesion,isic,6,SCC,dark,1,0.9911527633666992,True,True,NV,True,0.7818292379379272
+lesion,isic,7,AK,dark,1,0.9998071193695068,True,True,MEL,True,0.8691413402557373
+lesion,isic,8,NV,dark,1,0.9999989867210388,True,True,NV,True,0.9675485491752625
+lesion,isic,9,BCC,dark,1,0.9999863505363464,True,True,BCC,True,0.46943971514701843
+lesion,isic,10,BKL,dark,1,0.770910918712616,True,False,BCC,False,0.28263452649116516
+lesion,isic,11,SCC,dark,1,0.9965821504592896,True,True,NV,True,0.6298815011978149
+lesion,pad,0,NV,dark,1,0.9999901056289673,True,True,NV,True,0.8606155514717102
+lesion,pad,1,AK,dark,1,0.9184364080429077,True,True,AK,True,0.5034193992614746
+lesion,pad,2,SCC,dark,1,0.9999997615814209,True,False,AK,True,0.40220850706100464
+lesion,pad,3,SCC,dark,1,0.9999975562095642,True,False,AK,False,0.16110481321811676
+lesion,pad,4,NV,dark,1,0.9999825954437256,True,True,NV,True,0.8388291001319885
+lesion,pad,5,BCC,dark,1,0.9981502294540405,True,False,MEL,False,0.26292088627815247
+lesion,pad,6,AK,dark,1,0.9995009899139404,True,True,AK,False,0.16516682505607605
+lesion,pad,7,BKL,dark,1,0.9999995827674866,True,True,MEL,False,0.2970283031463623
+lesion,pad,8,BCC,dark,1,0.9999741911888123,True,True,BCC,True,0.7498493790626526
+lesion,pad,9,MEL,dark,1,0.9999747276306152,True,True,MEL,True,0.9674491286277771
+lesion,pad,10,BKL,dark,1,0.99998539686203,True,False,BKL,True,0.3397669494152069
+lesion,pad,11,MEL,dark,1,0.9999895095825195,True,True,MEL,True,0.5174698233604431
+negative,flat skin colour,0,,dark,1,0.0032415390014648438,False,True,NV,,
+negative,textured skin colour,1,,dark,1,5.120038986206055e-05,False,True,NV,,
+negative,random noise,2,,dark,1,2.79843807220459e-05,False,True,NV,,
+negative,checkerboard,3,,dark,1,0.018011778593063354,False,True,NV,,
+lesion,isic,0,MEL,dark,2,0.9999992847442627,True,True,NV,True,0.656862735748291
+lesion,isic,1,NV,dark,2,0.9999963641166687,True,True,NV,True,0.9773465991020203
+lesion,isic,2,AK,dark,2,0.9999924898147583,True,False,NV,False,0.05005291849374771
+lesion,isic,3,MEL,dark,2,0.9501467347145081,True,True,NV,False,0.2585853338241577
+lesion,isic,4,BCC,dark,2,0.8311574459075928,True,False,NV,False,0.07160074263811111
+lesion,isic,5,BKL,dark,2,0.9999655485153198,True,True,NV,True,0.9263370037078857
+lesion,isic,6,SCC,dark,2,0.9717086553573608,True,True,NV,True,0.9119755029678345
+lesion,isic,7,AK,dark,2,0.8966456651687622,True,True,NV,False,0.28008219599723816
+lesion,isic,8,NV,dark,2,0.9999653100967407,True,True,NV,True,0.9339800477027893
+lesion,isic,9,BCC,dark,2,0.9998794794082642,True,False,BKL,False,0.27450379729270935
+lesion,isic,10,BKL,dark,2,0.13343703746795654,False,True,NV,True,0.9414845108985901
+lesion,isic,11,SCC,dark,2,0.9816186428070068,True,True,NV,True,0.8980012536048889
+lesion,pad,0,NV,dark,2,0.9999375343322754,True,True,NV,True,0.8136283755302429
+lesion,pad,1,AK,dark,2,0.23372167348861694,False,False,AK,True,0.3453349769115448
+lesion,pad,2,SCC,dark,2,0.9987666606903076,True,False,AK,True,0.35375839471817017
+lesion,pad,3,SCC,dark,2,0.9559355974197388,True,True,NV,False,0.029601871967315674
+lesion,pad,4,NV,dark,2,0.9998862743377686,True,True,NV,True,0.6486698985099792
+lesion,pad,5,BCC,dark,2,0.9675042629241943,True,True,MEL,False,0.06900626420974731
+lesion,pad,6,AK,dark,2,0.8782593607902527,True,False,AK,False,0.07048489898443222
+lesion,pad,7,BKL,dark,2,0.9998786449432373,True,True,NV,False,0.0958612710237503
+lesion,pad,8,BCC,dark,2,0.9474520683288574,True,False,AK,False,0.12159063667058945
+lesion,pad,9,MEL,dark,2,0.9998188018798828,True,True,NV,False,0.3333060145378113
+lesion,pad,10,BKL,dark,2,0.9971665143966675,True,True,NV,False,0.09566346555948257
+lesion,pad,11,MEL,dark,2,0.9969063997268677,True,False,AK,False,0.14091329276561737
+negative,flat skin colour,0,,dark,2,0.0019776523113250732,False,True,NV,,
+negative,textured skin colour,1,,dark,2,0.0004101693630218506,False,True,NV,,
+negative,random noise,2,,dark,2,4.7773122787475586e-05,False,False,NV,,
+negative,checkerboard,3,,dark,2,0.004597127437591553,False,True,NV,,
+lesion,isic,0,MEL,dark,3,0.9999324083328247,True,True,NV,True,0.7334665060043335
+lesion,isic,1,NV,dark,3,0.9999845027923584,True,True,NV,True,0.8979161381721497
+lesion,isic,2,AK,dark,3,0.9503084421157837,True,True,NV,False,0.004093536641448736
+lesion,isic,3,MEL,dark,3,0.04575890302658081,False,False,NV,False,0.052580200135707855
+lesion,isic,4,BCC,dark,3,0.010538548231124878,False,True,NV,False,0.06508737802505493
+lesion,isic,5,BKL,dark,3,0.9347375631332397,True,True,NV,True,0.8706729412078857
+lesion,isic,6,SCC,dark,3,0.15144667029380798,False,True,NV,True,0.985577404499054
+lesion,isic,7,AK,dark,3,0.04954034090042114,False,True,NV,False,0.034673627465963364
+lesion,isic,8,NV,dark,3,0.9408252239227295,True,True,NV,True,0.8972209095954895
+lesion,isic,9,BCC,dark,3,0.9231271743774414,True,False,NV,False,0.03997600078582764
+lesion,isic,10,BKL,dark,3,0.01719030737876892,False,True,NV,True,0.9716159701347351
+lesion,isic,11,SCC,dark,3,0.6117252707481384,True,True,NV,True,0.992113471031189
+lesion,pad,0,NV,dark,3,0.8830891847610474,True,True,NV,True,0.889711856842041
+lesion,pad,1,AK,dark,3,0.007897734642028809,False,False,NV,False,0.12643581628799438
+lesion,pad,2,SCC,dark,3,0.10976770520210266,False,False,NV,False,0.12152620404958725
+lesion,pad,3,SCC,dark,3,0.009940743446350098,False,True,NV,False,0.028629377484321594
+lesion,pad,4,NV,dark,3,0.058872729539871216,False,True,NV,True,0.77203369140625
+lesion,pad,5,BCC,dark,3,0.2152726650238037,False,False,AK,False,0.054921116679906845
+lesion,pad,6,AK,dark,3,0.04166567325592041,False,False,NV,False,0.044996898621320724
+lesion,pad,7,BKL,dark,3,0.6704888939857483,True,True,NV,False,0.1247505396604538
+lesion,pad,8,BCC,dark,3,0.24606192111968994,False,False,NV,False,0.06234440952539444
+lesion,pad,9,MEL,dark,3,0.9994746446609497,True,True,NV,False,0.09960130602121353
+lesion,pad,10,BKL,dark,3,0.0420188307762146,False,True,NV,False,0.12405764311552048
+lesion,pad,11,MEL,dark,3,0.9654475450515747,True,False,NV,False,0.1637154072523117
+negative,flat skin colour,0,,dark,3,0.0011456608772277832,False,True,NV,,
+negative,textured skin colour,1,,dark,3,0.0009744465351104736,False,True,NV,,
+negative,random noise,2,,dark,3,3.135204315185547e-05,False,False,NV,,
+negative,checkerboard,3,,dark,3,0.0005116760730743408,False,True,NV,,
+lesion,isic,0,MEL,bright,1,0.999999463558197,True,True,MEL,False,0.40169405937194824
+lesion,isic,1,NV,bright,1,0.9998133778572083,True,True,NV,True,0.8605042695999146
+lesion,isic,2,AK,bright,1,0.9999997615814209,True,True,AK,True,0.8510062098503113
+lesion,isic,3,MEL,bright,1,0.9991418123245239,True,True,MEL,True,0.8704387545585632
+lesion,isic,4,BCC,bright,1,0.9999982118606567,True,True,SCC,False,0.2773723900318146
+lesion,isic,5,BKL,bright,1,0.9999997615814209,True,True,MEL,False,0.1263377070426941
+lesion,isic,6,SCC,bright,1,0.98412024974823,True,False,NV,True,0.41650909185409546
+lesion,isic,7,AK,bright,1,0.999998152256012,True,True,MEL,True,0.8273530602455139
+lesion,isic,8,NV,bright,1,0.9999444484710693,True,True,NV,True,0.9663786292076111
+lesion,isic,9,BCC,bright,1,0.9998833537101746,True,True,BCC,True,0.6957627534866333
+lesion,isic,10,BKL,bright,1,0.9596594572067261,True,False,AK,False,0.15000389516353607
+lesion,isic,11,SCC,bright,1,0.9938923120498657,True,False,BCC,False,0.2816997170448303
+lesion,pad,0,NV,bright,1,0.9999908208847046,True,True,NV,True,0.9986646175384521
+lesion,pad,1,AK,bright,1,0.9946138858795166,True,True,AK,True,0.87471604347229
+lesion,pad,2,SCC,bright,1,1.0,True,False,BKL,False,0.29550451040267944
+lesion,pad,3,SCC,bright,1,1.0,True,True,BCC,True,0.7379098534584045
+lesion,pad,4,NV,bright,1,0.9999979734420776,True,True,NV,True,0.8235407471656799
+lesion,pad,5,BCC,bright,1,0.9890536069869995,True,False,BCC,True,0.39417630434036255
+lesion,pad,6,AK,bright,1,0.9999915361404419,True,True,AK,False,0.2792055904865265
+lesion,pad,7,BKL,bright,1,0.9999997615814209,True,True,BKL,True,0.8583206534385681
+lesion,pad,8,BCC,bright,1,1.0,True,True,BCC,True,0.6060868501663208
+lesion,pad,9,MEL,bright,1,0.9999985694885254,True,True,MEL,True,0.9876002073287964
+lesion,pad,10,BKL,bright,1,0.9999997019767761,True,True,BKL,True,0.4675547480583191
+lesion,pad,11,MEL,bright,1,0.9999998807907104,True,True,MEL,True,0.4078385531902313
+negative,flat skin colour,0,,bright,1,0.002334088087081909,False,True,NV,,
+negative,textured skin colour,1,,bright,1,5.602836608886719e-06,False,True,NV,,
+negative,random noise,2,,bright,1,2.73287296295166e-05,False,True,NV,,
+negative,checkerboard,3,,bright,1,9.447336196899414e-06,False,True,NV,,
+lesion,isic,0,MEL,bright,2,0.9999978542327881,True,True,NV,True,0.7379855513572693
+lesion,isic,1,NV,bright,2,0.998175859451294,True,True,NV,True,0.8810654282569885
+lesion,isic,2,AK,bright,2,0.999999463558197,True,True,AK,True,0.7291169762611389
+lesion,isic,3,MEL,bright,2,0.9969292879104614,True,True,MEL,True,0.5440342426300049
+lesion,isic,4,BCC,bright,2,0.999998927116394,True,True,AK,False,0.154398575425148
+lesion,isic,5,BKL,bright,2,0.99997878074646,True,True,MEL,False,0.2101697325706482
+lesion,isic,6,SCC,bright,2,0.6280316114425659,True,True,BCC,False,0.08612599968910217
+lesion,isic,7,AK,bright,2,0.9999988079071045,True,True,MEL,True,0.8234977126121521
+lesion,isic,8,NV,bright,2,0.9989277720451355,True,True,NV,True,0.905513346195221
+lesion,isic,9,BCC,bright,2,0.9999884366989136,True,True,BCC,True,0.46489009261131287
+lesion,isic,10,BKL,bright,2,0.9906219244003296,True,False,AK,False,0.11696233600378036
+lesion,isic,11,SCC,bright,2,0.0754983127117157,False,False,NV,True,0.4733355641365051
+lesion,pad,0,NV,bright,2,0.9999970197677612,True,True,NV,True,0.9993001222610474
+lesion,pad,1,AK,bright,2,0.9987213611602783,True,True,AK,True,0.9323999285697937
+lesion,pad,2,SCC,bright,2,1.0,True,True,AK,True,0.3764105439186096
+lesion,pad,3,SCC,bright,2,1.0,True,True,BCC,True,0.7116810083389282
+lesion,pad,4,NV,bright,2,0.9999977946281433,True,True,NV,True,0.8226564526557922
+lesion,pad,5,BCC,bright,2,0.969840407371521,True,False,SCC,False,0.3258596658706665
+lesion,pad,6,AK,bright,2,0.9998805522918701,True,True,AK,False,0.24911227822303772
+lesion,pad,7,BKL,bright,2,0.9999642372131348,True,False,NV,False,0.17339682579040527
+lesion,pad,8,BCC,bright,2,0.9999998807907104,True,True,BCC,True,0.5505378246307373
+lesion,pad,9,MEL,bright,2,0.9999984502792358,True,True,MEL,True,0.6081894636154175
+lesion,pad,10,BKL,bright,2,0.9999992847442627,True,False,AK,False,0.2232455611228943
+lesion,pad,11,MEL,bright,2,1.0,True,True,BKL,False,0.2469993531703949
+negative,flat skin colour,0,,bright,2,0.002885967493057251,False,True,NV,,
+negative,textured skin colour,1,,bright,2,3.9458274841308594e-05,False,False,SCC,,
+negative,random noise,2,,bright,2,3.999471664428711e-05,False,True,BKL,,
+negative,checkerboard,3,,bright,2,9.447336196899414e-06,False,True,NV,,
+lesion,isic,0,MEL,bright,3,0.9986792206764221,True,True,NV,True,0.902726411819458
+lesion,isic,1,NV,bright,3,0.9911249279975891,True,True,NV,True,0.9325650334358215
+lesion,isic,2,AK,bright,3,0.9999806880950928,True,False,NV,False,0.27955228090286255
+lesion,isic,3,MEL,bright,3,0.998867392539978,True,False,MEL,True,0.399811714887619
+lesion,isic,4,BCC,bright,3,0.02810630202293396,False,True,NV,False,0.008613603189587593
+lesion,isic,5,BKL,bright,3,0.9949312210083008,True,True,NV,True,0.6769514679908752
+lesion,isic,6,SCC,bright,3,0.07777026295661926,False,True,NV,True,0.7933123111724854
+lesion,isic,7,AK,bright,3,0.9892481565475464,True,True,MEL,True,0.6194605827331543
+lesion,isic,8,NV,bright,3,0.9968199729919434,True,True,NV,True,0.9621700048446655
+lesion,isic,9,BCC,bright,3,0.9450479745864868,True,False,NV,False,0.09404054284095764
+lesion,isic,10,BKL,bright,3,0.8154382705688477,True,True,NV,True,0.8576092720031738
+lesion,isic,11,SCC,bright,3,0.032137393951416016,False,True,NV,True,0.8944478034973145
+lesion,pad,0,NV,bright,3,0.9999906420707703,True,True,NV,True,0.9884613752365112
+lesion,pad,1,AK,bright,3,0.9999761581420898,True,True,AK,True,0.9170583486557007
+lesion,pad,2,SCC,bright,3,0.9999998807907104,True,True,AK,True,0.5621240139007568
+lesion,pad,3,SCC,bright,3,1.0,True,True,BCC,True,0.5936883687973022
+lesion,pad,4,NV,bright,3,0.9999985098838806,True,True,NV,True,0.9815198183059692
+lesion,pad,5,BCC,bright,3,0.6397973895072937,True,False,BCC,True,0.3277018964290619
+lesion,pad,6,AK,bright,3,0.9999997615814209,True,True,AK,False,0.14189304411411285
+lesion,pad,7,BKL,bright,3,0.8041837215423584,True,True,NV,False,0.04107891395688057
+lesion,pad,8,BCC,bright,3,0.9999997615814209,True,True,BCC,True,0.6795125603675842
+lesion,pad,9,MEL,bright,3,0.9996001720428467,True,True,NV,False,0.014028321951627731
+lesion,pad,10,BKL,bright,3,0.9327526092529297,True,True,NV,False,0.08876929432153702
+lesion,pad,11,MEL,bright,3,0.9999959468841553,True,False,NV,False,0.295196533203125
+negative,flat skin colour,0,,bright,3,0.003040611743927002,False,True,NV,,
+negative,textured skin colour,1,,bright,3,2.5331974029541016e-05,False,True,NV,,
+negative,random noise,2,,bright,3,3.8564205169677734e-05,False,True,MEL,,
+negative,checkerboard,3,,bright,3,9.447336196899414e-06,False,True,NV,,
+lesion,isic,0,MEL,shadow,1,0.9999998807907104,True,True,MEL,False,0.44820675253868103
+lesion,isic,1,NV,shadow,1,0.9999914169311523,True,True,NV,True,0.9814971685409546
+lesion,isic,2,AK,shadow,1,1.0,True,True,AK,True,0.4898819327354431
+lesion,isic,3,MEL,shadow,1,0.9975966811180115,True,True,MEL,True,0.6287262439727783
+lesion,isic,4,BCC,shadow,1,0.9999998211860657,True,True,BCC,True,0.35968589782714844
+lesion,isic,5,BKL,shadow,1,0.9999997019767761,True,True,NV,True,0.7160588502883911
+lesion,isic,6,SCC,shadow,1,0.9878281950950623,True,True,NV,True,0.4983961284160614
+lesion,isic,7,AK,shadow,1,0.9999971389770508,True,True,MEL,True,0.8950810432434082
+lesion,isic,8,NV,shadow,1,0.9999921321868896,True,True,NV,True,0.946502149105072
+lesion,isic,9,BCC,shadow,1,0.9999955296516418,True,True,BCC,True,0.7051753401756287
+lesion,isic,10,BKL,shadow,1,0.9283689856529236,True,False,BCC,False,0.16921688616275787
+lesion,isic,11,SCC,shadow,1,0.9889293313026428,True,True,NV,True,0.5943430066108704
+lesion,pad,0,NV,shadow,1,0.9999878406524658,True,True,NV,True,0.9994286894798279
+lesion,pad,1,AK,shadow,1,0.9991277456283569,True,True,AK,True,0.8656613230705261
+lesion,pad,2,SCC,shadow,1,1.0,True,True,AK,True,0.47857603430747986
+lesion,pad,3,SCC,shadow,1,1.0,True,True,BCC,True,0.5979961156845093
+lesion,pad,4,NV,shadow,1,0.9999986886978149,True,True,NV,True,0.8198570609092712
+lesion,pad,5,BCC,shadow,1,0.9928964972496033,True,False,BCC,True,0.3577199876308441
+lesion,pad,6,AK,shadow,1,0.9999926090240479,True,True,AK,False,0.29678791761398315
+lesion,pad,7,BKL,shadow,1,0.9999999403953552,True,True,BKL,True,0.7207132577896118
+lesion,pad,8,BCC,shadow,1,1.0,True,True,BCC,True,0.6926285028457642
+lesion,pad,9,MEL,shadow,1,0.9999995231628418,True,True,MEL,True,0.9815904498100281
+lesion,pad,10,BKL,shadow,1,1.0,True,True,BKL,True,0.6300662159919739
+lesion,pad,11,MEL,shadow,1,1.0,True,True,MEL,True,0.4605594575405121
+negative,flat skin colour,0,,shadow,1,0.0004725456237792969,False,True,NV,,
+negative,textured skin colour,1,,shadow,1,6.136298179626465e-05,False,True,NV,,
+negative,random noise,2,,shadow,1,5.8025121688842773e-05,False,True,NV,,
+negative,checkerboard,3,,shadow,1,0.26788121461868286,False,True,NV,,
+lesion,isic,0,MEL,shadow,2,0.9999983310699463,True,True,NV,True,0.5721129775047302
+lesion,isic,1,NV,shadow,2,0.9999683499336243,True,True,NV,True,0.9731796383857727
+lesion,isic,2,AK,shadow,2,1.0,True,True,AK,True,0.3297228217124939
+lesion,isic,3,MEL,shadow,2,0.9928243160247803,True,False,MEL,True,0.4802703261375427
+lesion,isic,4,BCC,shadow,2,0.9999996423721313,True,True,AK,False,0.2586146593093872
+lesion,isic,5,BKL,shadow,2,0.9999992847442627,True,True,NV,True,0.7118141055107117
+lesion,isic,6,SCC,shadow,2,0.9845001697540283,True,True,NV,True,0.38899457454681396
+lesion,isic,7,AK,shadow,2,0.9999973773956299,True,True,MEL,True,0.8419526219367981
+lesion,isic,8,NV,shadow,2,0.9999936819076538,True,True,NV,True,0.9409931898117065
+lesion,isic,9,BCC,shadow,2,0.9999963045120239,True,True,BCC,True,0.7011805176734924
+lesion,isic,10,BKL,shadow,2,0.8448936939239502,True,False,BCC,False,0.15104368329048157
+lesion,isic,11,SCC,shadow,2,0.9941617846488953,True,True,NV,True,0.4845234751701355
+lesion,pad,0,NV,shadow,2,0.9999936819076538,True,True,NV,True,0.9985563158988953
+lesion,pad,1,AK,shadow,2,0.9998191595077515,True,True,AK,True,0.8977165222167969
+lesion,pad,2,SCC,shadow,2,0.9999999403953552,True,True,AK,True,0.5940543413162231
+lesion,pad,3,SCC,shadow,2,1.0,True,True,BCC,True,0.579231858253479
+lesion,pad,4,NV,shadow,2,0.9999992847442627,True,True,NV,True,0.839094340801239
+lesion,pad,5,BCC,shadow,2,0.9959803819656372,True,False,BCC,True,0.3218800723552704
+lesion,pad,6,AK,shadow,2,0.9999908208847046,True,True,AK,False,0.17535093426704407
+lesion,pad,7,BKL,shadow,2,0.9999957084655762,True,True,BKL,True,0.6155508756637573
+lesion,pad,8,BCC,shadow,2,1.0,True,True,BCC,True,0.6264864206314087
+lesion,pad,9,MEL,shadow,2,0.9999984502792358,True,True,MEL,True,0.9687906503677368
+lesion,pad,10,BKL,shadow,2,0.9999998807907104,True,False,BKL,True,0.4391975402832031
+lesion,pad,11,MEL,shadow,2,0.9999998807907104,True,True,BKL,False,0.23853377997875214
+negative,flat skin colour,0,,shadow,2,0.00030356645584106445,False,True,NV,,
+negative,textured skin colour,1,,shadow,2,0.0032864511013031006,False,False,NV,,
+negative,random noise,2,,shadow,2,0.00010940432548522949,False,True,NV,,
+negative,checkerboard,3,,shadow,2,0.05029401183128357,False,True,NV,,
+lesion,isic,0,MEL,shadow,3,0.9999883770942688,True,True,NV,True,0.6267542243003845
+lesion,isic,1,NV,shadow,3,0.9999535083770752,True,True,NV,True,0.9120048880577087
+lesion,isic,2,AK,shadow,3,1.0,True,True,MEL,False,0.17909015715122223
+lesion,isic,3,MEL,shadow,3,0.9922828078269958,True,False,MEL,True,0.29455727338790894
+lesion,isic,4,BCC,shadow,3,0.9999977350234985,True,False,AK,False,0.15505178272724152
+lesion,isic,5,BKL,shadow,3,0.9999868273735046,True,True,NV,True,0.9572044014930725
+lesion,isic,6,SCC,shadow,3,0.9854518175125122,True,True,NV,True,0.42259687185287476
+lesion,isic,7,AK,shadow,3,0.9999957084655762,True,True,MEL,True,0.5202491283416748
+lesion,isic,8,NV,shadow,3,0.9999279975891113,True,True,NV,True,0.9096586108207703
+lesion,isic,9,BCC,shadow,3,0.9999934434890747,True,False,BCC,True,0.5615308880805969
+lesion,isic,10,BKL,shadow,3,0.8650156855583191,True,False,AK,False,0.14359627664089203
+lesion,isic,11,SCC,shadow,3,0.9980493783950806,True,True,BCC,False,0.38246750831604004
+lesion,pad,0,NV,shadow,3,0.9999960660934448,True,True,NV,True,0.9969285130500793
+lesion,pad,1,AK,shadow,3,0.9996544122695923,True,True,AK,True,0.8854719400405884
+lesion,pad,2,SCC,shadow,3,1.0,True,True,AK,True,0.747144877910614
+lesion,pad,3,SCC,shadow,3,1.0,True,False,BCC,True,0.4583377242088318
+lesion,pad,4,NV,shadow,3,0.9999915361404419,True,True,NV,True,0.8613294363021851
+lesion,pad,5,BCC,shadow,3,0.9959040880203247,True,False,BCC,True,0.3168882131576538
+lesion,pad,6,AK,shadow,3,0.9997649192810059,True,True,AK,False,0.13321217894554138
+lesion,pad,7,BKL,shadow,3,0.999956488609314,True,True,MEL,False,0.3653724789619446
+lesion,pad,8,BCC,shadow,3,0.9999996423721313,True,True,BCC,True,0.5756654739379883
+lesion,pad,9,MEL,shadow,3,0.9999957084655762,True,True,MEL,True,0.8176485300064087
+lesion,pad,10,BKL,shadow,3,0.9999558925628662,True,False,BKL,True,0.27352896332740784
+lesion,pad,11,MEL,shadow,3,0.9999998807907104,True,True,BKL,False,0.1530257612466812
+negative,flat skin colour,0,,shadow,3,0.0002790689468383789,False,True,NV,,
+negative,textured skin colour,1,,shadow,3,0.005127936601638794,False,True,NV,,
+negative,random noise,2,,shadow,3,0.0002397298812866211,False,True,NV,,
+negative,checkerboard,3,,shadow,3,0.02679428458213806,False,True,NV,,
+lesion,isic,0,MEL,cast,1,0.9999992251396179,True,True,MEL,False,0.4517609477043152
+lesion,isic,1,NV,cast,1,0.9999940395355225,True,True,NV,True,0.8976247906684875
+lesion,isic,2,AK,cast,1,0.9999991655349731,True,True,AK,True,0.6655168533325195
+lesion,isic,3,MEL,cast,1,0.9978964924812317,True,True,MEL,True,0.8614663481712341
+lesion,isic,4,BCC,cast,1,0.9999979734420776,True,True,SCC,False,0.3092784881591797
+lesion,isic,5,BKL,cast,1,0.9999990463256836,True,True,NV,True,0.5899937748908997
+lesion,isic,6,SCC,cast,1,0.9892476797103882,True,True,NV,True,0.5918883085250854
+lesion,isic,7,AK,cast,1,0.9999929666519165,True,True,MEL,True,0.8810229301452637
+lesion,isic,8,NV,cast,1,0.9999363422393799,True,True,NV,True,0.9677653908729553
+lesion,isic,9,BCC,cast,1,0.9997938871383667,True,True,BCC,True,0.7366763949394226
+lesion,isic,10,BKL,cast,1,0.9396636486053467,True,False,NV,True,0.2522202432155609
+lesion,isic,11,SCC,cast,1,0.994547963142395,True,True,NV,True,0.43666785955429077
+lesion,pad,0,NV,cast,1,0.9999914169311523,True,True,NV,True,0.9996212720870972
+lesion,pad,1,AK,cast,1,0.8120560646057129,True,True,AK,True,0.8526384234428406
+lesion,pad,2,SCC,cast,1,1.0,True,True,AK,True,0.48178157210350037
+lesion,pad,3,SCC,cast,1,1.0,True,True,BCC,True,0.5961433053016663
+lesion,pad,4,NV,cast,1,0.9999808073043823,True,True,NV,True,0.8625533580780029
+lesion,pad,5,BCC,cast,1,0.9474055767059326,True,False,BCC,True,0.3711913526058197
+lesion,pad,6,AK,cast,1,0.9994820952415466,True,True,AK,False,0.3155975639820099
+lesion,pad,7,BKL,cast,1,0.9999996423721313,True,True,BKL,True,0.7826165556907654
+lesion,pad,8,BCC,cast,1,0.9999995231628418,True,True,BCC,True,0.7307090163230896
+lesion,pad,9,MEL,cast,1,0.9999983310699463,True,True,MEL,True,0.9828251004219055
+lesion,pad,10,BKL,cast,1,0.9999971985816956,True,True,BKL,True,0.8905472755432129
+lesion,pad,11,MEL,cast,1,0.9999992847442627,True,True,MEL,True,0.6922249794006348
+negative,flat skin colour,0,,cast,1,0.002946019172668457,False,True,NV,,
+negative,textured skin colour,1,,cast,1,0.0,False,True,NV,,
+negative,random noise,2,,cast,1,1.2964010238647461e-05,False,True,NV,,
+negative,checkerboard,3,,cast,1,0.0,False,True,NV,,
+lesion,isic,0,MEL,cast,2,0.9999957084655762,True,True,NV,True,0.5236902236938477
+lesion,isic,1,NV,cast,2,0.9999878406524658,True,True,NV,True,0.9434247016906738
+lesion,isic,2,AK,cast,2,0.9999922513961792,True,True,AK,True,0.652575671672821
+lesion,isic,3,MEL,cast,2,0.9915287494659424,True,True,MEL,True,0.689264714717865
+lesion,isic,4,BCC,cast,2,0.999978244304657,True,True,AK,False,0.268614262342453
+lesion,isic,5,BKL,cast,2,0.9999973773956299,True,True,MEL,False,0.31690099835395813
+lesion,isic,6,SCC,cast,2,0.975001335144043,True,True,NV,True,0.7436984181404114
+lesion,isic,7,AK,cast,2,0.9999683499336243,True,True,MEL,True,0.8582116961479187
+lesion,isic,8,NV,cast,2,0.9994114637374878,True,True,NV,True,0.9656968712806702
+lesion,isic,9,BCC,cast,2,0.9995461702346802,True,True,BCC,True,0.7168093919754028
+lesion,isic,10,BKL,cast,2,0.7999969720840454,True,False,NV,True,0.2676287293434143
+lesion,isic,11,SCC,cast,2,0.996233344078064,True,False,NV,True,0.4844430983066559
+lesion,pad,0,NV,cast,2,0.9999954700469971,True,True,NV,True,0.999691367149353
+lesion,pad,1,AK,cast,2,0.6674783229827881,True,True,AK,True,0.8230583071708679
+lesion,pad,2,SCC,cast,2,1.0,True,True,AK,True,0.4811953902244568
+lesion,pad,3,SCC,cast,2,0.9999998211860657,True,True,BCC,True,0.5483898520469666
+lesion,pad,4,NV,cast,2,0.999963641166687,True,True,NV,True,0.8364639282226562
+lesion,pad,5,BCC,cast,2,0.7562144994735718,True,False,MEL,False,0.2719117999076843
+lesion,pad,6,AK,cast,2,0.9965711832046509,True,False,AK,False,0.23885850608348846
+lesion,pad,7,BKL,cast,2,0.9999972581863403,True,True,BKL,True,0.8097808957099915
+lesion,pad,8,BCC,cast,2,0.9999662637710571,True,True,BCC,True,0.7001738548278809
+lesion,pad,9,MEL,cast,2,0.9999953508377075,True,True,MEL,True,0.9842297434806824
+lesion,pad,10,BKL,cast,2,0.999305009841919,True,True,BKL,True,0.973982572555542
+lesion,pad,11,MEL,cast,2,0.9999933242797852,True,False,MEL,True,0.45684918761253357
+negative,flat skin colour,0,,cast,2,0.00186234712600708,False,True,NV,,
+negative,textured skin colour,1,,cast,2,2.9802322387695312e-08,False,True,AK,,
+negative,random noise,2,,cast,2,4.26173210144043e-06,False,True,NV,,
+negative,checkerboard,3,,cast,2,0.03030848503112793,False,True,NV,,
+lesion,isic,0,MEL,cast,3,0.9999966621398926,True,True,NV,True,0.5885906219482422
+lesion,isic,1,NV,cast,3,0.9999732971191406,True,True,NV,True,0.9429230093955994
+lesion,isic,2,AK,cast,3,0.9999741315841675,True,True,AK,True,0.3950430452823639
+lesion,isic,3,MEL,cast,3,0.9506434202194214,True,True,MEL,True,0.5342897772789001
+lesion,isic,4,BCC,cast,3,0.9994313716888428,True,True,AK,False,0.2334662526845932
+lesion,isic,5,BKL,cast,3,0.9999983310699463,True,True,MEL,False,0.35500216484069824
+lesion,isic,6,SCC,cast,3,0.9531595706939697,True,True,NV,True,0.936180830001831
+lesion,isic,7,AK,cast,3,0.999903678894043,True,True,MEL,True,0.7544371485710144
+lesion,isic,8,NV,cast,3,0.9986401200294495,True,True,NV,True,0.9724346399307251
+lesion,isic,9,BCC,cast,3,0.9989656209945679,True,True,BCC,True,0.667579710483551
+lesion,isic,10,BKL,cast,3,0.48841625452041626,False,False,NV,True,0.3626701235771179
+lesion,isic,11,SCC,cast,3,0.9953645467758179,True,True,NV,True,0.6857764720916748
+lesion,pad,0,NV,cast,3,0.9999969005584717,True,True,NV,True,0.9997319579124451
+lesion,pad,1,AK,cast,3,0.6103031635284424,True,True,AK,True,0.7712204456329346
+lesion,pad,2,SCC,cast,3,0.9999997019767761,True,True,AK,True,0.42836418747901917
+lesion,pad,3,SCC,cast,3,0.9999982714653015,True,True,BCC,True,0.36581742763519287
+lesion,pad,4,NV,cast,3,0.9999690055847168,True,True,NV,True,0.8794985413551331
+lesion,pad,5,BCC,cast,3,0.39334067702293396,False,False,MEL,False,0.19381003081798553
+lesion,pad,6,AK,cast,3,0.9569219350814819,True,False,AK,False,0.09856962412595749
+lesion,pad,7,BKL,cast,3,0.9999915957450867,True,True,BKL,True,0.7769604921340942
+lesion,pad,8,BCC,cast,3,0.999335527420044,True,True,BCC,True,0.4761503338813782
+lesion,pad,9,MEL,cast,3,0.9999944567680359,True,True,MEL,True,0.9625301361083984
+lesion,pad,10,BKL,cast,3,0.9955790042877197,True,True,BKL,True,0.9210918545722961
+lesion,pad,11,MEL,cast,3,0.9999356269836426,True,False,BKL,False,0.2687317430973053
+negative,flat skin colour,0,,cast,3,0.0007926225662231445,False,True,NV,,
+negative,textured skin colour,1,,cast,3,9.447336196899414e-06,False,True,NV,,
+negative,random noise,2,,cast,3,1.817941665649414e-06,False,True,MEL,,
+negative,checkerboard,3,,cast,3,0.00346258282661438,False,True,NV,,
+lesion,isic,0,MEL,lowres,1,1.0,True,True,MEL,False,0.41440489888191223
+lesion,isic,1,NV,lowres,1,0.9999765157699585,True,True,NV,True,0.9838458299636841
+lesion,isic,2,AK,lowres,1,0.9999997615814209,True,True,AK,True,0.39084678888320923
+lesion,isic,3,MEL,lowres,1,0.9993439316749573,True,True,MEL,True,0.8588762283325195
+lesion,isic,4,BCC,lowres,1,0.9999997615814209,True,True,BCC,True,0.36387190222740173
+lesion,isic,5,BKL,lowres,1,0.9999983310699463,True,True,NV,True,0.6219618916511536
+lesion,isic,6,SCC,lowres,1,0.9899085760116577,True,True,NV,True,0.4642840325832367
+lesion,isic,7,AK,lowres,1,0.9999849796295166,True,True,MEL,True,0.869284451007843
+lesion,isic,8,NV,lowres,1,0.9999911189079285,True,True,NV,True,0.9773704409599304
+lesion,isic,9,BCC,lowres,1,0.9997959733009338,True,True,BCC,True,0.6353738307952881
+lesion,isic,10,BKL,lowres,1,0.9166184663772583,True,False,AK,False,0.16043874621391296
+lesion,isic,11,SCC,lowres,1,0.9854776859283447,True,True,NV,True,0.7846015691757202
+lesion,pad,0,NV,lowres,1,0.9999905824661255,True,True,NV,True,0.9988213181495667
+lesion,pad,1,AK,lowres,1,0.9929134845733643,True,True,AK,True,0.8121846914291382
+lesion,pad,2,SCC,lowres,1,1.0,True,False,BKL,False,0.23387441039085388
+lesion,pad,3,SCC,lowres,1,1.0,True,True,BCC,True,0.5227659940719604
+lesion,pad,4,NV,lowres,1,0.9999920129776001,True,True,NV,True,0.8908120393753052
+lesion,pad,5,BCC,lowres,1,0.9719924926757812,True,False,BCC,True,0.43459779024124146
+lesion,pad,6,AK,lowres,1,0.9999850392341614,True,True,AK,False,0.3128540813922882
+lesion,pad,7,BKL,lowres,1,0.9999998211860657,True,True,BKL,True,0.7420948147773743
+lesion,pad,8,BCC,lowres,1,0.9999999403953552,True,True,BCC,True,0.782680094242096
+lesion,pad,9,MEL,lowres,1,0.9999974966049194,True,True,MEL,True,0.9801359176635742
+lesion,pad,10,BKL,lowres,1,0.9999998807907104,True,True,BKL,True,0.3642495274543762
+lesion,pad,11,MEL,lowres,1,0.9999996423721313,True,True,MEL,True,0.40051212906837463
+negative,flat skin colour,0,,lowres,1,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,lowres,1,1.1920928955078125e-07,False,True,NV,,
+negative,random noise,2,,lowres,1,6.4373016357421875e-06,False,True,NV,,
+negative,checkerboard,3,,lowres,1,0.000701606273651123,False,True,NV,,
+lesion,isic,0,MEL,lowres,2,0.9999997615814209,True,True,NV,True,0.5715690851211548
+lesion,isic,1,NV,lowres,2,0.9998313188552856,True,True,NV,True,0.9681181311607361
+lesion,isic,2,AK,lowres,2,0.9999998211860657,True,True,MEL,False,0.02586611919105053
+lesion,isic,3,MEL,lowres,2,0.9943268299102783,True,True,MEL,True,0.746802568435669
+lesion,isic,4,BCC,lowres,2,0.9999972581863403,True,True,SCC,False,0.2061653435230255
+lesion,isic,5,BKL,lowres,2,0.9999669790267944,True,True,NV,True,0.6541953086853027
+lesion,isic,6,SCC,lowres,2,0.9106988906860352,True,True,NV,True,0.5655239820480347
+lesion,isic,7,AK,lowres,2,0.9999049305915833,True,True,MEL,True,0.8427733182907104
+lesion,isic,8,NV,lowres,2,0.99998939037323,True,True,NV,True,0.9688277840614319
+lesion,isic,9,BCC,lowres,2,0.9970691204071045,True,True,BCC,True,0.6024191379547119
+lesion,isic,10,BKL,lowres,2,0.45241472125053406,False,False,AK,False,0.19319124519824982
+lesion,isic,11,SCC,lowres,2,0.9396833181381226,True,True,NV,True,0.8359200954437256
+lesion,pad,0,NV,lowres,2,0.9999847412109375,True,True,NV,True,0.9915988445281982
+lesion,pad,1,AK,lowres,2,0.9955102205276489,True,True,AK,True,0.627176821231842
+lesion,pad,2,SCC,lowres,2,0.9999998807907104,True,False,AK,True,0.26631173491477966
+lesion,pad,3,SCC,lowres,2,1.0,True,True,BCC,True,0.46466317772865295
+lesion,pad,4,NV,lowres,2,0.9999992251396179,True,True,NV,True,0.851803719997406
+lesion,pad,5,BCC,lowres,2,0.8694571256637573,True,False,BCC,True,0.4166857600212097
+lesion,pad,6,AK,lowres,2,0.9999970197677612,True,True,BCC,True,0.3701619505882263
+lesion,pad,7,BKL,lowres,2,0.999998927116394,True,True,BKL,True,0.4905979037284851
+lesion,pad,8,BCC,lowres,2,0.9999999403953552,True,True,BCC,True,0.6397072076797485
+lesion,pad,9,MEL,lowres,2,0.9999890327453613,True,True,MEL,True,0.952478289604187
+lesion,pad,10,BKL,lowres,2,0.9999955892562866,True,False,BKL,True,0.4265323281288147
+lesion,pad,11,MEL,lowres,2,0.9999985694885254,True,True,MEL,True,0.5744321346282959
+negative,flat skin colour,0,,lowres,2,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,lowres,2,8.940696716308594e-08,False,True,NV,,
+negative,random noise,2,,lowres,2,2.4646520614624023e-05,False,True,AK,,
+negative,checkerboard,3,,lowres,2,1.4007091522216797e-06,False,True,NV,,
+lesion,isic,0,MEL,lowres,3,0.9999597072601318,True,True,NV,True,0.8855711221694946
+lesion,isic,1,NV,lowres,3,0.9984602928161621,True,True,NV,True,0.9723718166351318
+lesion,isic,2,AK,lowres,3,0.9997284412384033,True,True,NV,False,0.00016187889559660107
+lesion,isic,3,MEL,lowres,3,0.12918290495872498,False,True,NV,False,0.29435044527053833
+lesion,isic,4,BCC,lowres,3,0.9507184028625488,True,True,NV,False,0.015458754263818264
+lesion,isic,5,BKL,lowres,3,0.9863179922103882,True,True,NV,True,0.9134929180145264
+lesion,isic,6,SCC,lowres,3,0.0064955949783325195,False,True,NV,True,0.9232119917869568
+lesion,isic,7,AK,lowres,3,0.9962378740310669,True,True,NV,False,0.11408881098031998
+lesion,isic,8,NV,lowres,3,0.5568219423294067,True,True,NV,True,0.9470332264900208
+lesion,isic,9,BCC,lowres,3,0.9427900314331055,True,True,NV,False,0.10668755322694778
+lesion,isic,10,BKL,lowres,3,0.007046550512313843,False,True,NV,True,0.9448920488357544
+lesion,isic,11,SCC,lowres,3,0.519949734210968,True,True,NV,True,0.9658529758453369
+lesion,pad,0,NV,lowres,3,0.9998586773872375,True,True,NV,True,0.8823313117027283
+lesion,pad,1,AK,lowres,3,0.3553884029388428,False,True,AK,True,0.446876585483551
+lesion,pad,2,SCC,lowres,3,0.9917736649513245,True,False,AK,True,0.27775174379348755
+lesion,pad,3,SCC,lowres,3,0.9999602437019348,True,True,NV,False,0.01030032243579626
+lesion,pad,4,NV,lowres,3,0.9999833703041077,True,True,NV,True,0.9515576958656311
+lesion,pad,5,BCC,lowres,3,0.0678984522819519,False,False,AK,False,0.22254826128482819
+lesion,pad,6,AK,lowres,3,0.9952874183654785,True,True,AK,False,0.0629488006234169
+lesion,pad,7,BKL,lowres,3,0.997006356716156,True,True,NV,False,0.3297273516654968
+lesion,pad,8,BCC,lowres,3,0.9992595911026001,True,True,NV,False,0.03871413320302963
+lesion,pad,9,MEL,lowres,3,0.9999860525131226,True,True,NV,False,0.054500117897987366
+lesion,pad,10,BKL,lowres,3,0.25171542167663574,False,True,NV,False,0.06850992888212204
+lesion,pad,11,MEL,lowres,3,0.9999971389770508,True,True,NV,False,0.4269372224807739
+negative,flat skin colour,0,,lowres,3,0.0033806562423706055,False,True,NV,,
+negative,textured skin colour,1,,lowres,3,4.172325134277344e-07,False,True,NV,,
+negative,random noise,2,,lowres,3,0.32848647236824036,False,True,AK,,
+negative,checkerboard,3,,lowres,3,2.16066837310791e-05,False,True,NV,,
+lesion,isic,0,MEL,jpeg,1,0.9999967813491821,True,True,NV,True,0.5998832583427429
+lesion,isic,1,NV,jpeg,1,0.9999947547912598,True,True,NV,True,0.9562200903892517
+lesion,isic,2,AK,jpeg,1,0.9999973773956299,True,True,BKL,False,0.11564110219478607
+lesion,isic,3,MEL,jpeg,1,0.9902465343475342,True,True,MEL,True,0.5854185223579407
+lesion,isic,4,BCC,jpeg,1,0.999992311000824,True,True,SCC,False,0.35537663102149963
+lesion,isic,5,BKL,jpeg,1,0.9999909996986389,True,True,NV,True,0.695128858089447
+lesion,isic,6,SCC,jpeg,1,0.9747039675712585,True,False,NV,True,0.45646774768829346
+lesion,isic,7,AK,jpeg,1,0.9998470544815063,True,True,MEL,True,0.6602979302406311
+lesion,isic,8,NV,jpeg,1,0.9999048709869385,True,True,NV,True,0.9837946891784668
+lesion,isic,9,BCC,jpeg,1,0.992199182510376,True,False,BKL,False,0.3035593628883362
+lesion,isic,10,BKL,jpeg,1,0.5331977605819702,True,False,AK,False,0.11643579602241516
+lesion,isic,11,SCC,jpeg,1,0.899468183517456,True,True,NV,True,0.7104852199554443
+lesion,pad,0,NV,jpeg,1,0.9999892711639404,True,True,NV,True,0.9962354302406311
+lesion,pad,1,AK,jpeg,1,0.9888845682144165,True,True,AK,True,0.9056600332260132
+lesion,pad,2,SCC,jpeg,1,0.9999983310699463,True,True,AK,True,0.35813018679618835
+lesion,pad,3,SCC,jpeg,1,0.9999995231628418,True,True,BCC,True,0.70110684633255
+lesion,pad,4,NV,jpeg,1,0.9999834299087524,True,True,NV,True,0.7000859379768372
+lesion,pad,5,BCC,jpeg,1,0.9862931370735168,True,False,BCC,True,0.46512269973754883
+lesion,pad,6,AK,jpeg,1,0.9990165829658508,True,True,AK,False,0.3305028975009918
+lesion,pad,7,BKL,jpeg,1,0.999983549118042,True,True,BKL,True,0.7809116244316101
+lesion,pad,8,BCC,jpeg,1,0.9999516010284424,True,True,BCC,True,0.6573089361190796
+lesion,pad,9,MEL,jpeg,1,0.9999989867210388,True,True,MEL,True,0.9811811447143555
+lesion,pad,10,BKL,jpeg,1,0.9930635690689087,True,True,BKL,True,0.6640281677246094
+lesion,pad,11,MEL,jpeg,1,0.9999831914901733,True,True,MEL,True,0.523272693157196
+negative,flat skin colour,0,,jpeg,1,0.003429114818572998,False,True,NV,,
+negative,textured skin colour,1,,jpeg,1,1.7881393432617188e-07,False,True,AK,,
+negative,random noise,2,,jpeg,1,1.4603137969970703e-05,False,True,NV,,
+negative,checkerboard,3,,jpeg,1,0.007039934396743774,False,True,NV,,
+lesion,isic,0,MEL,jpeg,2,0.9999977350234985,True,True,NV,True,0.8383525013923645
+lesion,isic,1,NV,jpeg,2,0.9999921917915344,True,True,NV,True,0.8870120048522949
+lesion,isic,2,AK,jpeg,2,0.9999982118606567,True,True,NV,False,0.024806326255202293
+lesion,isic,3,MEL,jpeg,2,0.9751490354537964,True,True,MEL,True,0.4620625674724579
+lesion,isic,4,BCC,jpeg,2,0.9998348355293274,True,False,AK,False,0.11398015171289444
+lesion,isic,5,BKL,jpeg,2,0.9999308586120605,True,True,NV,True,0.9116740226745605
+lesion,isic,6,SCC,jpeg,2,0.9304062128067017,True,False,NV,True,0.3105499744415283
+lesion,isic,7,AK,jpeg,2,0.9979053139686584,True,True,MEL,True,0.6277287602424622
+lesion,isic,8,NV,jpeg,2,0.9999449253082275,True,True,NV,True,0.9595222473144531
+lesion,isic,9,BCC,jpeg,2,0.99842768907547,True,False,BCC,True,0.34998059272766113
+lesion,isic,10,BKL,jpeg,2,0.015749722719192505,False,False,AK,False,0.08209377527236938
+lesion,isic,11,SCC,jpeg,2,0.7329105734825134,True,True,NV,True,0.681587278842926
+lesion,pad,0,NV,jpeg,2,0.9998061656951904,True,True,NV,True,0.9489191174507141
+lesion,pad,1,AK,jpeg,2,0.33867478370666504,False,True,AK,True,0.6213351488113403
+lesion,pad,2,SCC,jpeg,2,0.9998129606246948,True,False,AK,True,0.4658156633377075
+lesion,pad,3,SCC,jpeg,2,0.9999933242797852,True,True,BCC,True,0.5540821552276611
+lesion,pad,4,NV,jpeg,2,0.9999910593032837,True,True,NV,True,0.9380510449409485
+lesion,pad,5,BCC,jpeg,2,0.9672114849090576,True,False,BCC,True,0.43695318698883057
+lesion,pad,6,AK,jpeg,2,0.9973490238189697,True,True,AK,False,0.30700621008872986
+lesion,pad,7,BKL,jpeg,2,0.9999586939811707,True,True,BKL,True,0.43579837679862976
+lesion,pad,8,BCC,jpeg,2,0.999687910079956,True,True,BCC,True,0.5546385645866394
+lesion,pad,9,MEL,jpeg,2,0.9999985694885254,True,True,MEL,True,0.8895822763442993
+lesion,pad,10,BKL,jpeg,2,0.9415411949157715,True,True,BKL,True,0.4721406102180481
+lesion,pad,11,MEL,jpeg,2,0.9999218583106995,True,True,BCC,False,0.12386652827262878
+negative,flat skin colour,0,,jpeg,2,0.004100680351257324,False,True,NV,,
+negative,textured skin colour,1,,jpeg,2,1.0639429092407227e-05,False,True,NV,,
+negative,random noise,2,,jpeg,2,3.6269426345825195e-05,False,True,AK,,
+negative,checkerboard,3,,jpeg,2,0.0061956048011779785,False,True,NV,,
+lesion,isic,0,MEL,jpeg,3,0.9947447180747986,True,True,NV,True,0.9566812515258789
+lesion,isic,1,NV,jpeg,3,0.9999935030937195,True,True,NV,True,0.9322993755340576
+lesion,isic,2,AK,jpeg,3,0.9986541867256165,True,True,NV,False,0.010024233721196651
+lesion,isic,3,MEL,jpeg,3,0.901689887046814,True,True,NV,False,0.45167621970176697
+lesion,isic,4,BCC,jpeg,3,0.0990387499332428,False,True,NV,False,0.006426820531487465
+lesion,isic,5,BKL,jpeg,3,0.9997228384017944,True,True,NV,True,0.9583215117454529
+lesion,isic,6,SCC,jpeg,3,0.12542980909347534,False,True,NV,True,0.8461044430732727
+lesion,isic,7,AK,jpeg,3,0.6536082029342651,True,True,NV,False,0.3362298011779785
+lesion,isic,8,NV,jpeg,3,0.9980427026748657,True,True,NV,True,0.9869207143783569
+lesion,isic,9,BCC,jpeg,3,0.33944499492645264,False,False,BCC,True,0.29854997992515564
+lesion,isic,10,BKL,jpeg,3,0.008469432592391968,False,True,NV,True,0.8390596508979797
+lesion,isic,11,SCC,jpeg,3,0.3051168918609619,False,True,NV,True,0.8950620889663696
+lesion,pad,0,NV,jpeg,3,0.8915008306503296,True,True,NV,True,0.9157165288925171
+lesion,pad,1,AK,jpeg,3,0.11066663265228271,False,False,AK,True,0.35455235838890076
+lesion,pad,2,SCC,jpeg,3,0.9267889261245728,True,False,MEL,False,0.22914241254329681
+lesion,pad,3,SCC,jpeg,3,0.5401891469955444,True,True,NV,False,0.001529405009932816
+lesion,pad,4,NV,jpeg,3,0.9999901056289673,True,True,NV,True,0.953080415725708
+lesion,pad,5,BCC,jpeg,3,0.8294485807418823,True,False,BCC,True,0.33056047558784485
+lesion,pad,6,AK,jpeg,3,0.9942458271980286,True,True,AK,False,0.163759246468544
+lesion,pad,7,BKL,jpeg,3,0.9793509244918823,True,True,NV,False,0.09888333827257156
+lesion,pad,8,BCC,jpeg,3,0.9725086688995361,True,True,NV,False,0.030976582318544388
+lesion,pad,9,MEL,jpeg,3,0.999406099319458,True,True,NV,False,0.08359581232070923
+lesion,pad,10,BKL,jpeg,3,0.41957536339759827,False,True,NV,False,0.04479070007801056
+lesion,pad,11,MEL,jpeg,3,0.9927471280097961,True,True,MEL,True,0.528140664100647
+negative,flat skin colour,0,,jpeg,3,0.004035919904708862,False,True,NV,,
+negative,textured skin colour,1,,jpeg,3,0.0005085170269012451,False,True,NV,,
+negative,random noise,2,,jpeg,3,0.0025343894958496094,False,True,BKL,,
+negative,checkerboard,3,,jpeg,3,0.005381941795349121,False,True,NV,,
+lesion,isic,0,MEL,clutter,1,0.9974697828292847,True,True,NV,True,0.7760840654373169
+lesion,isic,1,NV,clutter,1,0.99995356798172,True,True,NV,True,0.9839017987251282
+lesion,isic,2,AK,clutter,1,0.9999208450317383,True,True,BKL,False,0.3392829895019531
+lesion,isic,3,MEL,clutter,1,0.9536298513412476,True,True,MEL,True,0.6596863865852356
+lesion,isic,4,BCC,clutter,1,0.9999653697013855,True,True,BCC,True,0.37459880113601685
+lesion,isic,5,BKL,clutter,1,0.9998362064361572,True,True,NV,True,0.9061736464500427
+lesion,isic,6,SCC,clutter,1,0.9213259816169739,True,True,BCC,False,0.21861717104911804
+lesion,isic,7,AK,clutter,1,0.9993184804916382,True,True,MEL,True,0.8213651180267334
+lesion,isic,8,NV,clutter,1,0.9350224137306213,True,True,NV,True,0.9850584268569946
+lesion,isic,9,BCC,clutter,1,0.9889036417007446,True,True,BCC,True,0.5634531378746033
+lesion,isic,10,BKL,clutter,1,0.9889050722122192,True,True,AK,False,0.05617289990186691
+lesion,isic,11,SCC,clutter,1,0.9168412685394287,True,True,NV,True,0.8169110417366028
+lesion,pad,0,NV,clutter,1,0.9753100872039795,True,True,NV,True,0.9985319375991821
+lesion,pad,1,AK,clutter,1,0.9053862690925598,True,True,BKL,False,0.2675815522670746
+lesion,pad,2,SCC,clutter,1,0.8461371660232544,True,False,BKL,False,0.09686337411403656
+lesion,pad,3,SCC,clutter,1,0.9942250847816467,True,True,BCC,True,0.38322585821151733
+lesion,pad,4,NV,clutter,1,0.999532163143158,True,True,NV,True,0.9298315048217773
+lesion,pad,5,BCC,clutter,1,0.17780855298042297,False,False,BCC,True,0.3723962903022766
+lesion,pad,6,AK,clutter,1,0.9676531553268433,True,False,SCC,False,0.20295853912830353
+lesion,pad,7,BKL,clutter,1,0.9512443542480469,True,True,BKL,True,0.5982176661491394
+lesion,pad,8,BCC,clutter,1,0.9998548626899719,True,True,BCC,True,0.4258018136024475
+lesion,pad,9,MEL,clutter,1,0.99885493516922,True,True,MEL,True,0.5437943339347839
+lesion,pad,10,BKL,clutter,1,0.9935320615768433,True,True,BKL,True,0.6430733799934387
+lesion,pad,11,MEL,clutter,1,0.9932017922401428,True,True,BKL,False,0.03271803259849548
+negative,flat skin colour,0,,clutter,1,0.00019046664237976074,False,True,BKL,,
+negative,textured skin colour,1,,clutter,1,5.364418029785156e-07,False,True,NV,,
+negative,random noise,2,,clutter,1,3.30507755279541e-05,False,True,NV,,
+negative,checkerboard,3,,clutter,1,2.980232238769531e-07,False,True,NV,,
+lesion,isic,0,MEL,clutter,2,0.12133607268333435,False,True,NV,True,0.9454832077026367
+lesion,isic,1,NV,clutter,2,0.06911244988441467,False,True,NV,True,0.9871494174003601
+lesion,isic,2,AK,clutter,2,0.8665552139282227,True,True,BKL,False,0.0602245070040226
+lesion,isic,3,MEL,clutter,2,0.029169738292694092,False,True,BKL,False,0.3210723102092743
+lesion,isic,4,BCC,clutter,2,0.7325950264930725,True,True,BCC,True,0.33828914165496826
+lesion,isic,5,BKL,clutter,2,0.13030913472175598,False,True,NV,True,0.8901626467704773
+lesion,isic,6,SCC,clutter,2,0.00048223137855529785,False,True,AK,False,0.023744819685816765
+lesion,isic,7,AK,clutter,2,0.006767749786376953,False,True,MEL,True,0.4767957031726837
+lesion,isic,8,NV,clutter,2,0.00491681694984436,False,True,NV,True,0.884872555732727
+lesion,isic,9,BCC,clutter,2,0.09808248281478882,False,False,BCC,True,0.3686939775943756
+lesion,isic,10,BKL,clutter,2,0.0009531080722808838,False,True,AK,False,0.05605025961995125
+lesion,isic,11,SCC,clutter,2,0.033537089824676514,False,True,NV,True,0.8058253526687622
+lesion,pad,0,NV,clutter,2,0.012050509452819824,False,True,NV,True,0.989316999912262
+lesion,pad,1,AK,clutter,2,0.007365047931671143,False,True,NV,False,0.1501111090183258
+lesion,pad,2,SCC,clutter,2,0.009703963994979858,False,True,AK,True,0.45101016759872437
+lesion,pad,3,SCC,clutter,2,0.005949527025222778,False,True,BCC,True,0.38708508014678955
+lesion,pad,4,NV,clutter,2,0.15468311309814453,False,True,NV,True,0.8317902684211731
+lesion,pad,5,BCC,clutter,2,0.0010993480682373047,False,False,BCC,True,0.2574795186519623
+lesion,pad,6,AK,clutter,2,0.27766692638397217,False,True,AK,False,0.06098383665084839
+lesion,pad,7,BKL,clutter,2,0.0008362233638763428,False,True,BKL,True,0.7272258400917053
+lesion,pad,8,BCC,clutter,2,0.20797747373580933,False,True,BCC,True,0.5377933979034424
+lesion,pad,9,MEL,clutter,2,0.010717630386352539,False,True,NV,False,0.022761745378375053
+lesion,pad,10,BKL,clutter,2,0.048028916120529175,False,False,BKL,True,0.298532634973526
+lesion,pad,11,MEL,clutter,2,0.011048942804336548,False,True,BKL,False,0.010963572189211845
+negative,flat skin colour,0,,clutter,2,0.0005137026309967041,False,True,NV,,
+negative,textured skin colour,1,,clutter,2,5.415081977844238e-05,False,True,NV,,
+negative,random noise,2,,clutter,2,0.00012323260307312012,False,True,NV,,
+negative,checkerboard,3,,clutter,2,0.0,False,True,NV,,
+lesion,isic,0,MEL,clutter,3,0.00037992000579833984,False,True,NV,True,0.9386143088340759
+lesion,isic,1,NV,clutter,3,0.0003584921360015869,False,True,NV,True,0.9567601680755615
+lesion,isic,2,AK,clutter,3,0.006767451763153076,False,False,BCC,False,0.11082848906517029
+lesion,isic,3,MEL,clutter,3,0.006874054670333862,False,True,MEL,True,0.7028547525405884
+lesion,isic,4,BCC,clutter,3,0.018458247184753418,False,True,BCC,True,0.3434494435787201
+lesion,isic,5,BKL,clutter,3,0.010447502136230469,False,True,NV,True,0.7607909440994263
+lesion,isic,6,SCC,clutter,3,0.00046759843826293945,False,True,AK,False,0.07738637924194336
+lesion,isic,7,AK,clutter,3,6.434321403503418e-05,False,False,BCC,False,0.09545410424470901
+lesion,isic,8,NV,clutter,3,0.00011652708053588867,False,True,NV,True,0.9345130920410156
+lesion,isic,9,BCC,clutter,3,0.004366487264633179,False,False,AK,False,0.2639589309692383
+lesion,isic,10,BKL,clutter,3,0.0006678402423858643,False,True,AK,False,0.1548597663640976
+lesion,isic,11,SCC,clutter,3,0.0009206831455230713,False,False,NV,True,0.3848602771759033
+lesion,pad,0,NV,clutter,3,0.002507627010345459,False,True,NV,True,0.959881603717804
+lesion,pad,1,AK,clutter,3,0.0006746947765350342,False,True,NV,False,0.12703649699687958
+lesion,pad,2,SCC,clutter,3,0.0004908740520477295,False,True,BKL,False,0.09235303103923798
+lesion,pad,3,SCC,clutter,3,0.0002983510494232178,False,True,NV,False,0.20310795307159424
+lesion,pad,4,NV,clutter,3,0.0008795857429504395,False,True,NV,True,0.8800415396690369
+lesion,pad,5,BCC,clutter,3,0.0020419657230377197,False,False,NV,False,0.06760145723819733
+lesion,pad,6,AK,clutter,3,0.004172086715698242,False,False,AK,False,0.048080459237098694
+lesion,pad,7,BKL,clutter,3,3.3229589462280273e-05,False,True,AK,False,0.04525640234351158
+lesion,pad,8,BCC,clutter,3,0.00017064809799194336,False,True,AK,False,0.3095760643482208
+lesion,pad,9,MEL,clutter,3,5.602836608886719e-06,False,True,NV,False,0.03506963700056076
+lesion,pad,10,BKL,clutter,3,0.0012888908386230469,False,True,BCC,False,0.06229610741138458
+lesion,pad,11,MEL,clutter,3,0.00021064281463623047,False,True,NV,False,0.011192422360181808
+negative,flat skin colour,0,,clutter,3,0.003413677215576172,False,True,NV,,
+negative,textured skin colour,1,,clutter,3,7.647275924682617e-05,False,False,AK,,
+negative,random noise,2,,clutter,3,9.149312973022461e-06,False,False,NV,,
+negative,checkerboard,3,,clutter,3,9.238719940185547e-07,False,True,NV,,

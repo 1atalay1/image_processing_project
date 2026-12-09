@@ -1,0 +1,11 @@
+{
+  "source_side": 1024,
+  "output_side": 256,
+  "measure": "standard deviation (0-1) where the pattern is finer than the output grid can represent; 0 means no aliasing",
+  "residual": {
+    "nearest": 0.3535181145593128,
+    "bilinear, no anti-aliasing": 0.16980119616287942,
+    "bicubic, no anti-aliasing": 0.2700921817418081,
+    "bicubic, anti-aliased": 0.006889644890764735
+  }
+}

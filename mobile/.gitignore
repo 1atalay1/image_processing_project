@@ -48,5 +48,8 @@ app.*.map.json
 assets/model/*.onnx
 assets/model/model_info.json
 assets/model/parity.json
+assets/model/gate_info.json
+assets/model/gate_parity.json
+assets/model/gate_report.json
 # APKs copied out of the build folder
 /dist/

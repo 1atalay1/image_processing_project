@@ -9,3 +9,5 @@ __pycache__/
 /data/
 /prep/
 /runs/
+# downloaded copy of the lesion gate; the app's copy is in mobile/assets/model/
+/gate_model/

@@ -3,6 +3,7 @@
 Bibliographic details were checked on 2026-11-29 against Crossref (DOIs), arXiv, the PMLR, JMLR and NeurIPS
 proceedings pages, and the ISIC challenge web pages. The three ISIC 2019 data papers are the ones the ISIC data page
 asks users of the training set to cite. Page numbers are left out where the publisher's page does not give them.
+The sources of the lesion gate were checked on 2026-12-07 against Crossref, arXiv, DataCite and the NeurIPS pages.
 """
 from __future__ import annotations
 
@@ -83,6 +84,63 @@ REFERENCES = {
     "a_distance": 'S. Ben-David, J. Blitzer, K. Crammer and F. Pereira, "Analysis of representations for domain '
                   'adaptation," in *Advances in Neural Information Processing Systems* 19, 2006. '
                   "https://papers.nips.cc/paper_files/paper/2006/hash/b1b0432ceafb0ce714426e9114852ac7-Abstract.html",
+    # lesion gate of the app
+    "mobilenetv3": 'A. Howard, M. Sandler, G. Chu, L.-C. Chen, B. Chen, M. Tan, W. Wang, Y. Zhu, R. Pang, '
+                   'V. Vasudevan, Q. V. Le and H. Adam, "Searching for MobileNetV3," in *Proc. IEEE/CVF International '
+                   "Conference on Computer Vision*, pp. 1314–1324, 2019. https://doi.org/10.1109/ICCV.2019.00140",
+    "milk10k": "MILK study team, *MILK10k*, ISIC Archive, 2025 (CC BY-NC 4.0). https://doi.org/10.34970/648456",
+    "coco": 'T.-Y. Lin, M. Maire, S. Belongie, J. Hays, P. Perona, D. Ramanan, P. Dollár and C. L. Zitnick, '
+            '"Microsoft COCO: Common objects in context," in *Computer Vision – ECCV 2014*, pp. 740–755, 2014. '
+            "https://doi.org/10.1007/978-3-319-10602-1_48",
+    "hands11k": 'M. Afifi, "11K Hands: Gender recognition and biometric identification using a large dataset of hand '
+                'images," *Multimedia Tools and Applications* 78, pp. 20835–20854, 2019. '
+                "https://doi.org/10.1007/s11042-019-7424-8",
+    "fairface": 'K. Kärkkäinen and J. Joo, "FairFace: Face attribute dataset for balanced race, gender, and age for '
+                'bias measurement and mitigation," in *Proc. IEEE Winter Conference on Applications of Computer '
+                'Vision*, pp. 1547–1557, 2021. https://doi.org/10.1109/WACV48630.2021.00159',
+    "energy": 'W. Liu, X. Wang, J. Owens and Y. Li, "Energy-based out-of-distribution detection," in *Advances in '
+              "Neural Information Processing Systems* 33, 2020. "
+              "https://proceedings.neurips.cc/paper_files/paper/2020/hash/f5496252609c43eb8a3d147ab9b9c006-Abstract.html",
+    # related work and image-processing background of the course report (ceng471/); checked on 2026-12-08 against
+    # Crossref, OpenAlex, arXiv, Europe PMC and Open Library
+    "esteva": 'A. Esteva, B. Kuprel, R. A. Novoa, J. Ko, S. M. Swetter, H. M. Blau and S. Thrun, "Dermatologist-level '
+              'classification of skin cancer with deep neural networks," *Nature* 542(7639), pp. 115–118, 2017. '
+              "https://doi.org/10.1038/nature21056",
+    "gessert": 'N. Gessert, M. Nielsen, M. Shaikh, R. Werner and A. Schlaefer, "Skin lesion classification using '
+               'ensembles of multi-resolution EfficientNets with meta data," *MethodsX* 7, 100864, 2020. '
+               "https://doi.org/10.1016/j.mex.2020.100864",
+    "combalia": 'M. Combalia, N. Codella, V. Rotemberg, C. Carrera, S. Dusza, D. Gutman, B. Helba, H. Kittler, '
+                'N. R. Kurtansky, K. Liopyris, M. A. Marchetti, S. Podlipnik, S. Puig, C. Rinner, P. Tschandl, '
+                'J. Weber, A. Halpern and J. Malvehy, "Validation of artificial intelligence prediction models for skin '
+                'cancer diagnosis using dermoscopy images: the 2019 International Skin Imaging Collaboration Grand '
+                'Challenge," *The Lancet Digital Health* 4(5), pp. e330–e339, 2022. '
+                "https://doi.org/10.1016/S2589-7500(22)00021-8",
+    "pacheco_meta": 'A. G. C. Pacheco and R. A. Krohling, "The impact of patient clinical information on automated skin '
+                    'cancer detection," *Computers in Biology and Medicine* 116, 103545, 2019. '
+                    "https://doi.org/10.1016/j.compbiomed.2019.103545",
+    "daneshjou": 'R. Daneshjou, K. Vodrahalli, R. A. Novoa, M. Jenkins, W. Liang, V. Rotemberg, J. Ko, S. M. Swetter, '
+                 'E. E. Bailey, O. Gevaert, P. Mukherjee, M. Phung, K. Yekrang, B. Fong, R. Sahasrabudhe, J. A. C. '
+                 'Allerup, U. Okata-Karigane, J. Zou and A. S. Chiou, "Disparities in dermatology AI performance on a '
+                 'diverse, curated clinical image set," *Science Advances* 8(32), eabq6147, 2022. '
+                 "https://doi.org/10.1126/sciadv.abq6147",
+    "freeman": 'K. Freeman, J. Dinnes, N. Chuchu, Y. Takwoingi, S. E. Bayliss, R. N. Matin, A. Jain, F. M. Walter, '
+               'H. C. Williams and J. J. Deeks, "Algorithm based smartphone apps to assess risk of skin cancer in '
+               'adults: systematic review of diagnostic accuracy studies," *BMJ* 368, m127, 2020. '
+               "https://doi.org/10.1136/bmj.m127",
+    "hendrycks": 'D. Hendrycks and T. Dietterich, "Benchmarking neural network robustness to common corruptions and '
+                 'perturbations," in *International Conference on Learning Representations*, 2019. '
+                 "https://arxiv.org/abs/1903.12261",
+    "domainbed": 'I. Gulrajani and D. Lopez-Paz, "In search of lost domain generalization," arXiv:2007.01434, 2020. '
+                 "https://arxiv.org/abs/2007.01434",
+    "lpft": 'A. Kumar, A. Raghunathan, R. Jones, T. Ma and P. Liang, "Fine-tuning can distort pretrained features and '
+            'underperform out-of-distribution," in *International Conference on Learning Representations*, 2022. '
+            "https://arxiv.org/abs/2202.10054",
+    "keys": 'R. Keys, "Cubic convolution interpolation for digital image processing," *IEEE Transactions on Acoustics, '
+            'Speech, and Signal Processing* 29(6), pp. 1153–1160, 1981. https://doi.org/10.1109/TASSP.1981.1163711',
+    "jpeg": 'G. K. Wallace, "The JPEG still picture compression standard," *IEEE Transactions on Consumer Electronics* '
+            "38(1), pp. xviii–xxxiv, 1992. https://doi.org/10.1109/30.125072",
+    "gonzalez": "R. C. Gonzalez and R. E. Woods, *Digital Image Processing*, 4th ed., Pearson, 2017. "
+                "ISBN 978-0-13-335672-4.",
 }
 
 

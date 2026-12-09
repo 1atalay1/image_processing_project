@@ -1,0 +1,559 @@
+{
+  "n_lesions": 24,
+  "n_negatives": 4,
+  "n_per_source": {
+    "isic": 12,
+    "pad": 12
+  },
+  "images": "first column of result/gradcam/examples_{isic,pad}.png (154x154 re-renderings, resized to 256)",
+  "caveat": "ISIC test images are held out for both models; the PAD-UFES-20 images were part of the app model's training data, so for them only stability is meaningful",
+  "classifier_sha256": "ea63ca9cba2c32eb95ca299d7d9447929c72a9c9c1cb0693b911b44c163ba9f6",
+  "gate_sha256": "c5e565a8401759e5589a0680599af00ff4739ce3fc8eda41b2bd2c40c0371e45",
+  "gate_threshold": 0.5,
+  "energy_threshold": 2.1650709128026397,
+  "degradations": {
+    "noise": {
+      "label": "Sensor noise",
+      "meaning": "standard deviation (pixel range 0-1)",
+      "levels": [
+        0.04,
+        0.08,
+        0.16
+      ]
+    },
+    "defocus": {
+      "label": "Defocus blur",
+      "meaning": "Gaussian sigma in pixels",
+      "levels": [
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    "motion": {
+      "label": "Motion blur",
+      "meaning": "blur length in pixels",
+      "levels": [
+        7,
+        13,
+        21
+      ]
+    },
+    "contrast": {
+      "label": "Low contrast",
+      "meaning": "contrast factor",
+      "levels": [
+        0.6,
+        0.4,
+        0.25
+      ]
+    },
+    "dark": {
+      "label": "Under-exposure",
+      "meaning": "brightness gain",
+      "levels": [
+        0.6,
+        0.4,
+        0.25
+      ]
+    },
+    "bright": {
+      "label": "Over-exposure",
+      "meaning": "brightness gain",
+      "levels": [
+        1.3,
+        1.6,
+        2.0
+      ]
+    },
+    "shadow": {
+      "label": "Uneven illumination",
+      "meaning": "amplitude of a brightness ramp",
+      "levels": [
+        0.3,
+        0.6,
+        0.9
+      ]
+    },
+    "cast": {
+      "label": "Warm colour cast",
+      "meaning": "red gain +x, blue gain -x",
+      "levels": [
+        0.1,
+        0.2,
+        0.3
+      ]
+    },
+    "lowres": {
+      "label": "Low resolution",
+      "meaning": "down-scaling factor",
+      "levels": [
+        0.5,
+        0.25,
+        0.125
+      ]
+    },
+    "jpeg": {
+      "label": "JPEG compression",
+      "meaning": "JPEG quality",
+      "levels": [
+        50,
+        20,
+        8
+      ]
+    },
+    "clutter": {
+      "label": "Cluttered background",
+      "meaning": "side of the picture inside the frame",
+      "levels": [
+        0.75,
+        0.55,
+        0.4
+      ]
+    }
+  },
+  "conditions": [
+    {
+      "degradation": "clean",
+      "level": 0,
+      "value": null,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 1.0,
+      "prediction_unchanged_isic": 1.0,
+      "prediction_unchanged_pad": 1.0,
+      "correct_isic": 6,
+      "lesions_accepted_by_energy": 0.875,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "noise",
+      "level": 1,
+      "value": 0.04,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.75,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.9166666666666666,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.8333333333333334,
+      "negatives_accepted_by_energy": 0.75
+    },
+    {
+      "degradation": "noise",
+      "level": 2,
+      "value": 0.08,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.5,
+      "prediction_unchanged_isic": 0.5,
+      "prediction_unchanged_pad": 0.5,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.7916666666666666,
+      "negatives_accepted_by_energy": 0.75
+    },
+    {
+      "degradation": "noise",
+      "level": 3,
+      "value": 0.16,
+      "lesions_accepted_by_gate": 0.7083333333333334,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.375,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.16666666666666666,
+      "correct_isic": 2,
+      "lesions_accepted_by_energy": 1.0,
+      "negatives_accepted_by_energy": 0.75
+    },
+    {
+      "degradation": "defocus",
+      "level": 1,
+      "value": 1.0,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.7916666666666666,
+      "prediction_unchanged_isic": 0.75,
+      "prediction_unchanged_pad": 0.8333333333333334,
+      "correct_isic": 6,
+      "lesions_accepted_by_energy": 0.875,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "defocus",
+      "level": 2,
+      "value": 2.0,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.875,
+      "prediction_unchanged_isic": 0.75,
+      "prediction_unchanged_pad": 1.0,
+      "correct_isic": 4,
+      "lesions_accepted_by_energy": 0.8333333333333334,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "defocus",
+      "level": 3,
+      "value": 4.0,
+      "lesions_accepted_by_gate": 0.75,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.4166666666666667,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.25,
+      "correct_isic": 2,
+      "lesions_accepted_by_energy": 0.875,
+      "negatives_accepted_by_energy": 0.75
+    },
+    {
+      "degradation": "motion",
+      "level": 1,
+      "value": 7,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.6666666666666666,
+      "prediction_unchanged_isic": 0.6666666666666666,
+      "prediction_unchanged_pad": 0.6666666666666666,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.8333333333333334,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "motion",
+      "level": 2,
+      "value": 13,
+      "lesions_accepted_by_gate": 0.875,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.625,
+      "prediction_unchanged_isic": 0.75,
+      "prediction_unchanged_pad": 0.5,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.8333333333333334,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "motion",
+      "level": 3,
+      "value": 21,
+      "lesions_accepted_by_gate": 0.75,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.5833333333333334,
+      "prediction_unchanged_isic": 0.6666666666666666,
+      "prediction_unchanged_pad": 0.5,
+      "correct_isic": 3,
+      "lesions_accepted_by_energy": 0.7916666666666666,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "contrast",
+      "level": 1,
+      "value": 0.6,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.7083333333333334,
+      "prediction_unchanged_isic": 0.8333333333333334,
+      "prediction_unchanged_pad": 0.5833333333333334,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.7083333333333334,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "contrast",
+      "level": 2,
+      "value": 0.4,
+      "lesions_accepted_by_gate": 0.9583333333333334,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.4166666666666667,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.25,
+      "correct_isic": 3,
+      "lesions_accepted_by_energy": 0.7916666666666666,
+      "negatives_accepted_by_energy": 0.75
+    },
+    {
+      "degradation": "contrast",
+      "level": 3,
+      "value": 0.25,
+      "lesions_accepted_by_gate": 0.8333333333333334,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.375,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.16666666666666666,
+      "correct_isic": 2,
+      "lesions_accepted_by_energy": 0.9166666666666666,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "dark",
+      "level": 1,
+      "value": 0.6,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.75,
+      "prediction_unchanged_isic": 0.8333333333333334,
+      "prediction_unchanged_pad": 0.6666666666666666,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.7916666666666666,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "dark",
+      "level": 2,
+      "value": 0.4,
+      "lesions_accepted_by_gate": 0.9166666666666666,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.4583333333333333,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.3333333333333333,
+      "correct_isic": 2,
+      "lesions_accepted_by_energy": 0.6666666666666666,
+      "negatives_accepted_by_energy": 0.75
+    },
+    {
+      "degradation": "dark",
+      "level": 3,
+      "value": 0.25,
+      "lesions_accepted_by_gate": 0.4583333333333333,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.375,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.16666666666666666,
+      "correct_isic": 2,
+      "lesions_accepted_by_energy": 0.6666666666666666,
+      "negatives_accepted_by_energy": 0.75
+    },
+    {
+      "degradation": "bright",
+      "level": 1,
+      "value": 1.3,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.7083333333333334,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.8333333333333334,
+      "correct_isic": 6,
+      "lesions_accepted_by_energy": 0.7916666666666666,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "bright",
+      "level": 2,
+      "value": 1.6,
+      "lesions_accepted_by_gate": 0.9583333333333334,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.625,
+      "prediction_unchanged_isic": 0.6666666666666666,
+      "prediction_unchanged_pad": 0.5833333333333334,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.7916666666666666,
+      "negatives_accepted_by_energy": 0.75
+    },
+    {
+      "degradation": "bright",
+      "level": 3,
+      "value": 2.0,
+      "lesions_accepted_by_gate": 0.875,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.6666666666666666,
+      "prediction_unchanged_isic": 0.75,
+      "prediction_unchanged_pad": 0.5833333333333334,
+      "correct_isic": 3,
+      "lesions_accepted_by_energy": 0.7916666666666666,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "shadow",
+      "level": 1,
+      "value": 0.3,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.875,
+      "prediction_unchanged_isic": 0.8333333333333334,
+      "prediction_unchanged_pad": 0.9166666666666666,
+      "correct_isic": 7,
+      "lesions_accepted_by_energy": 0.9166666666666666,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "shadow",
+      "level": 2,
+      "value": 0.6,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.8333333333333334,
+      "prediction_unchanged_isic": 0.8333333333333334,
+      "prediction_unchanged_pad": 0.8333333333333334,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.8333333333333334,
+      "negatives_accepted_by_energy": 0.75
+    },
+    {
+      "degradation": "shadow",
+      "level": 3,
+      "value": 0.9,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.7083333333333334,
+      "prediction_unchanged_isic": 0.6666666666666666,
+      "prediction_unchanged_pad": 0.75,
+      "correct_isic": 4,
+      "lesions_accepted_by_energy": 0.7083333333333334,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "cast",
+      "level": 1,
+      "value": 0.1,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.875,
+      "prediction_unchanged_isic": 0.8333333333333334,
+      "prediction_unchanged_pad": 0.9166666666666666,
+      "correct_isic": 6,
+      "lesions_accepted_by_energy": 0.9166666666666666,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "cast",
+      "level": 2,
+      "value": 0.2,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.8333333333333334,
+      "prediction_unchanged_isic": 0.8333333333333334,
+      "prediction_unchanged_pad": 0.8333333333333334,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.7916666666666666,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "cast",
+      "level": 3,
+      "value": 0.3,
+      "lesions_accepted_by_gate": 0.9166666666666666,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.7916666666666666,
+      "prediction_unchanged_isic": 0.8333333333333334,
+      "prediction_unchanged_pad": 0.75,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.8333333333333334,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "lowres",
+      "level": 1,
+      "value": 0.5,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.8333333333333334,
+      "prediction_unchanged_isic": 0.8333333333333334,
+      "prediction_unchanged_pad": 0.8333333333333334,
+      "correct_isic": 7,
+      "lesions_accepted_by_energy": 0.875,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "lowres",
+      "level": 2,
+      "value": 0.25,
+      "lesions_accepted_by_gate": 0.9583333333333334,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.875,
+      "prediction_unchanged_isic": 0.75,
+      "prediction_unchanged_pad": 1.0,
+      "correct_isic": 4,
+      "lesions_accepted_by_energy": 0.8333333333333334,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "lowres",
+      "level": 3,
+      "value": 0.125,
+      "lesions_accepted_by_gate": 0.75,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.4583333333333333,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.3333333333333333,
+      "correct_isic": 2,
+      "lesions_accepted_by_energy": 0.9166666666666666,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "jpeg",
+      "level": 1,
+      "value": 50,
+      "lesions_accepted_by_gate": 1.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.7916666666666666,
+      "prediction_unchanged_isic": 0.6666666666666666,
+      "prediction_unchanged_pad": 0.9166666666666666,
+      "correct_isic": 3,
+      "lesions_accepted_by_energy": 0.8333333333333334,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "jpeg",
+      "level": 2,
+      "value": 20,
+      "lesions_accepted_by_gate": 0.9166666666666666,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.7916666666666666,
+      "prediction_unchanged_isic": 0.75,
+      "prediction_unchanged_pad": 0.8333333333333334,
+      "correct_isic": 4,
+      "lesions_accepted_by_energy": 0.75,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "jpeg",
+      "level": 3,
+      "value": 8,
+      "lesions_accepted_by_gate": 0.7083333333333334,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.5416666666666666,
+      "prediction_unchanged_isic": 0.6666666666666666,
+      "prediction_unchanged_pad": 0.4166666666666667,
+      "correct_isic": 3,
+      "lesions_accepted_by_energy": 0.8333333333333334,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "clutter",
+      "level": 1,
+      "value": 0.75,
+      "lesions_accepted_by_gate": 0.9583333333333334,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.7083333333333334,
+      "prediction_unchanged_isic": 0.75,
+      "prediction_unchanged_pad": 0.6666666666666666,
+      "correct_isic": 5,
+      "lesions_accepted_by_energy": 0.875,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "clutter",
+      "level": 2,
+      "value": 0.55,
+      "lesions_accepted_by_gate": 0.08333333333333333,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.6666666666666666,
+      "prediction_unchanged_isic": 0.6666666666666666,
+      "prediction_unchanged_pad": 0.6666666666666666,
+      "correct_isic": 4,
+      "lesions_accepted_by_energy": 0.875,
+      "negatives_accepted_by_energy": 1.0
+    },
+    {
+      "degradation": "clutter",
+      "level": 3,
+      "value": 0.4,
+      "lesions_accepted_by_gate": 0.0,
+      "negatives_accepted_by_gate": 0.0,
+      "prediction_unchanged": 0.375,
+      "prediction_unchanged_isic": 0.5833333333333334,
+      "prediction_unchanged_pad": 0.16666666666666666,
+      "correct_isic": 4,
+      "lesions_accepted_by_energy": 0.75,
+      "negatives_accepted_by_energy": 0.5
+    }
+  ]
+}
