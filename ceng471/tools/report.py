@@ -82,8 +82,8 @@ def front(d: Doc, f, t: dict, toc: str) -> str:
     base, aug, k50 = (f.methods.loc[r] for r in ("baseline", "smartphone_aug", "ft_smartphone_aug_k50"))
     full, dann = f.methods.loc["ft_smartphone_aug_kall"], f.methods.loc["dann"]
     train_images = sum(v[0] for v in f.data["isic"]["counts"].values())
-    members = "".join(f"<tr><td>{m['role']}</td><td>{todo(m['name'])}</td><td>{todo(m['id'])}</td></tr>"
-                      for m in t["members"])
+    members = "".join(f"<tr><td>{'Members' if i == 0 else ''}</td><td>{todo(m['name'])}</td><td>{todo(m['id'])}</td></tr>"
+                      for i, m in enumerate(t["members"]))
     cover = f"""<section class="cover">
 <div class="course">{t['course']} · {t['semester']} Semester</div>
 <div class="kind">Term project report</div>
