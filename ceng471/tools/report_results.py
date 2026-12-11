@@ -17,6 +17,21 @@ from domainshift.labels import CLASSES
 ADAPTED_FT = [(k, f"ft_baseline_k{k}", f"ft_smartphone_aug_k{k}") for k in (5, 10, 20, 50, "all")]
 
 
+
+def tsne_two_rows():
+    """The five t-SNE panels (one row in the result file) as rows of three and two, so that each is larger."""
+    from PIL import Image
+    page = Image.open(RESULT / "features" / "fig_tsne_domains.png").convert("RGB")
+    cuts = [0, 510, 1012, 1513, 2014, page.width]
+    panels = [page.crop((a, 0, b, page.height)) for a, b in zip(cuts, cuts[1:])]
+    w = max(p.width for p in panels)
+    out = Image.new("RGB", (3 * w, 2 * page.height), "white")
+    for k, panel in enumerate(panels):
+        row, col = divmod(k, 3)
+        x = col * w + (w // 2 if row else 0)
+        out.paste(panel, (x, row * page.height))
+    return out
+
 def predicted_share(run: str, seeds=SEEDS) -> np.ndarray:
     """Share of the PAD-UFES-20 images that a method assigns to each class, averaged over the seeds."""
     shares = []
@@ -49,7 +64,7 @@ def experiments(d: Doc, f):
     d.heading(1, "Experiments and results", label="sec:experiments")
     d.heading(2, "Experimental setup")
     d.p(f"All trainings of the study ran on a Google Colab GPU: {tr['runs']} runs, {tr['total_hours']:.1f} GPU-hours in "
-        f"total. Analyses and measurements that need no training ran on the laptop described in {d.ref('tab:env')}. Each "
+        f"total. Analyses and measurements that need no training ran on a computer CPU without a GPU. Each "
         "method is trained with three seeds (0, 1, 2), which change the initial weights of the new layers, the order of "
         "the images, the augmentation draws and the labelled subsets. Reported values are means over the seeds.")
     d.table("tab:experiments", "Experiments. PAD-UFES-20 folds never share a patient.",
@@ -184,12 +199,11 @@ def experiments(d: Doc, f):
         f"all folds and seeds it was {epochs[best_epoch]:.2f} after epoch {best_epoch + 1}, when λ was still small, and "
         f"{epochs[-1]:.2f} after the last. The likely cause is the different class mix: nevi are {nv_isic:.0%} of ISIC "
         f"but {nv_true:.0%} of "
-        "PAD-UFES-20. Making the two feature distributions equal then pushes smartphone images of all classes towards "
-        f"the source distribution, dominated by nevi, which is why {predicted_share('dann')[nv]:.0%} of the smartphone "
-        f"images are called nevus. Theory predicts this risk {d.cite('invariant_limits', 'label_shift')}; we did not test "
-        "this explanation separately, for example by re-weighting the source classes. A weaker λ reduces the damage "
-        f"but does not help ({low.d_ba:+.3f} [{low.d_ba_lo:+.3f}, {low.d_ba_hi:+.3f}], one seed). No target labels "
-        "were used to tune λ or to stop training early, as that would break the unsupervised setting.")
+        "PAD-UFES-20. Forcing the two feature distributions to be equal pushes smartphone images towards the "
+        f"nevus-dominated source, so {predicted_share('dann')[nv]:.0%} of the smartphone images are called nevus. "
+        f"Theory predicts this risk {d.cite('invariant_limits', 'label_shift')}, but we did not test it separately. A "
+        f"weaker λ reduces the damage but does not help ({low.d_ba:+.3f} [{low.d_ba_lo:+.3f}, {low.d_ba_hi:+.3f}], one "
+        "seed).")
     d.figure("fig:curves", "Left: validation curves of the source-only models (the smartphone curve is only watched). "
                            "Right: DANN on fold 0 with the accuracy of the domain discriminator.",
              RESULT / "report" / "fig_training_curves.png")
@@ -214,7 +228,7 @@ def experiments(d: Doc, f):
         f"{d.ref('tab:cam')}). On smartphone images it is largest where the baseline is wrong: "
         f"{pad_base.loc[False].border_ratio:.2f} against {pad_base.loc[True].border_ratio:.2f} when it is right, centre "
         f"focus {pad_base.loc[False].center_ratio:.2f} against {pad_base.loc[True].center_ratio:.2f}. This is a "
-        "correlation, not proof that background causes the errors. DANN concentrates on the centre but still classifies "
+        "correlation, not proof that background causes the errors. DANN looks at the centre but still classifies "
         "poorly: looking at the right place is not enough. The examples "
         f"({d.ref('fig:camex')}) show lesions attended to correctly but misclassified, and maps that drift to pen marks "
         "or skin around the lesion.")
@@ -234,11 +248,9 @@ def experiments(d: Doc, f):
         f"({d.ref('tab:adist')}, {d.ref('fig:tsne')}). Yet it classifies worse than the baseline, while fine-tuned "
         "models improve with almost unchanged separability. Domain invariance by itself is therefore neither necessary "
         "nor sufficient here.")
-    d.figure("fig:tsne", "t-SNE of the pooled features of ISIC test (blue) and PAD fold 0 (orange) images. From left to "
-                         "right: baseline, smartphone augmentation, fine-tuning (k = 20), augmentation plus "
-                         "fine-tuning (k = 50) and DANN; the domain-classifier accuracy and proxy A-distance printed "
-                         "above each panel are those of " + d.ref("tab:adist") + ".",
-             RESULT / "features" / "fig_tsne_domains.png")
+    d.figure("fig:tsne", "t-SNE of the features of ISIC test (blue) and PAD fold 0 (orange) images for five models; the "
+                         "numbers above each panel are those of " + d.ref("tab:adist") + ".",
+             tsne_two_rows(), width="96%")
 
     # ---- gate ----------------------------------------------------------------------------------
     d.heading(2, "Rejecting photos without a skin lesion (RQ6)", label="sec:gate-results")
@@ -297,15 +309,13 @@ def experiments(d: Doc, f):
         rows.append([name, f"{x['parameters'] / 1e6:.2f} M", f"{x['macs'] / 1e6:.0f} M", f"{x['file_mb']:.1f} MB",
                      f"{x['load_ms']:.0f} ms", f"{x['median_ms']:.1f} / {x['p90_ms']:.1f} ms",
                      f"+{x['memory_added_mb']:.0f} MB"])
-    d.table("tab:cost", f"Cost of the two models with ONNX Runtime on the laptop CPU ({x['runs']} runs).",
+    d.table("tab:cost", f"Cost of the two models with ONNX Runtime on a computer CPU ({x['runs']} runs).",
             ["Model", "Parameters", "Multiply-adds", "File", "Load", "Median / 90th pct.", "Memory"], rows)
     d.p(f"Preparing a {b['preprocessing_photo'][0]}×{b['preprocessing_photo'][1]} JPEG takes "
         f"{b['preprocessing_ms']:.0f} ms with the Python code. {apk_breakdown(b['apk_mb'])} Training one model takes a "
         "median of "
         f"{minutes['baseline']:.1f} minutes (baseline), {minutes['smartphone_aug']:.1f} (augmentation), "
-        f"{minutes['dann']:.1f} (DANN) and {min(ft):.1f}–{max(ft):.1f} (fine-tuning). On the Android emulator used for "
-        "testing, one photo took tens of seconds; an emulator is far slower than a phone, and the time on a physical "
-        "phone has not been measured.")
+        f"{minutes['dann']:.1f} (DANN) and {min(ft):.1f}–{max(ft):.1f} (fine-tuning). The time on a phone has not been measured.")
 
     # ---- deployment ------------------------------------------------------------------------------
     d.heading(2, "Deployment checks and processing stages")
@@ -326,9 +336,8 @@ def experiments(d: Doc, f):
     d.p(f"{d.ref('fig:stages')} follows pictures through the stages. The two smartphone photos were part of the training "
         "data of the application's model, so only the dermoscopic rows show behaviour on unseen images.")
     d.figure("fig:stages", "Stages: input (256 px), network input (224 px), 7×7 class activation map of the top class and "
-                           "heatmap; the textured non-lesion is stopped by the gate. The same pictures and models as "
-                           "result/robustness/fig_app_stages.png, in a wider layout (ceng471/tools/figures.py).",
-             FIGURES / "fig_app_stages_wide.png")
+                           "heatmap; the textured non-lesion is stopped by the gate.",
+             RESULT / "robustness" / "fig_app_stages.png")
 
 
 def _sci(v: float) -> str:
@@ -379,7 +388,7 @@ def degradations(d: Doc, f):
     clean = conditions[("clean", 0)]
     d.p(f"The two models of the application were run on {s['n_lesions']} lesion images ({s['n_per_source']['isic']} "
         f"ISIC test images and {s['n_per_source']['pad']} PAD-UFES-20 images) and {s['n_negatives']} synthetic non-lesions "
-        "under every condition. This measures only <b>how much the outputs change</b>: the images are small crops taken "
+        "under every condition. This measures only how much the outputs change: the images are small crops taken "
         "from the Grad-CAM example figures and enlarged to 256 pixels, and the smartphone ones were in the model's "
         f"training data, so no accuracy is reported. {d.ref('fig:stability')} shows that cluttered background, noise, "
         "low contrast and under-exposure change the predicted class most often, while uneven light and colour casts "
@@ -418,15 +427,15 @@ def discussion(d: Doc, f):
     base, k5 = m.loc["baseline"], m.loc["ft_baseline_k5"]
     d.heading(1, "Discussion", label="sec:discussion")
     d.heading(2, "What explains the results")
-    d.ul(["<b>The gap is class-dependent.</b> The baseline still recognises most nevi but loses actinic keratoses and "
+    d.ul(["The gap is class-dependent. The baseline still recognises most nevi but loses actinic keratoses and "
           "carcinomas, probably because in a phone photo these show scaly, red or crusted skin that looks very unlike "
           "their dermoscopic structures.",
-          "<b>Augmentation helps partially.</b> It can imitate lighting, blur, noise, framing and the missing dermoscope "
+          "Augmentation helps partially. It can imitate lighting, blur, noise, framing and the missing dermoscope "
           "vignette, but not the structures a dermatoscope makes visible under the skin surface, which phone photos lack.",
-          "<b>Labels matter more than alignment.</b> Even five labelled images per class recover "
+          "Labels matter more than alignment. Even five labelled images per class recover "
           f"{k5.gap_recovered_pct:.0f}% of the gap, while unsupervised alignment made things worse: with a different "
           "class mix, matching distributions is not the same as matching classes.",
-          "<b>Source and target accuracy compete.</b> Fine-tuning on smartphone images alone forgets part of the "
+          "Source and target accuracy compete. Fine-tuning on smartphone images alone forgets part of the "
           "dermoscopy knowledge."])
     d.heading(2, "Errors and difficult cases")
     d.ul(["SCC is confused with BCC and AK; the three are related and often look similar in a close-up.",
@@ -437,7 +446,7 @@ def discussion(d: Doc, f):
     d.heading(2, "Trade-offs and bottlenecks")
     d.p("The main bottleneck is labelled smartphone data: every large improvement needed expert labels. Computation is "
         "not a bottleneck for inference (the classifier takes about "
-        f"{f.bench['models']['classifier']['median_ms']:.0f} ms on a 2014 laptop CPU), and training the whole study took "
+        f"{f.bench['models']['classifier']['median_ms']:.0f} ms on a computer CPU), and training the whole study took "
         f"{f.training['total_hours']:.0f} GPU-hours. A stricter gate would reject more non-lesions but also more real "
         "lesions, especially dark or distant ones; the threshold was chosen to keep lesions.")
     d.heading(2, "Limitations")
@@ -459,8 +468,8 @@ def discussion(d: Doc, f):
 def contributions(d: Doc, f, t: dict):
     names = [todo(m["name"]) for m in t["members"]]
     d.heading(1, "Individual contributions and learning outcomes", label="sec:contrib")
-    d.p(f"The work was divided between the two members: <b>Person 1</b> ({names[0]}) was responsible for the data, the "
-        f"baseline and the in-domain evaluation; <b>Person 2</b> ({names[1]}) for the adaptation methods, the "
+    d.p(f"The work was divided between the two members: Person 1 ({names[0]}) was responsible for the data, the "
+        f"baseline and the in-domain evaluation; Person 2 ({names[1]}) for the adaptation methods, the "
         "cross-domain results and the Grad-CAM analysis. Work beyond this agreed list (marked <i>additional</i>) was "
         "divided between both. Both members are expected to be able to explain every part of the project.")
     d.table("tab:categories", "Contributions by the categories of the course guidelines.",
@@ -468,11 +477,11 @@ def contributions(d: Doc, f, t: dict):
             widths=["18%", "41%", "41%"], keep=False)
     for i, items in enumerate((PERSON_1, PERSON_2)):
         d.heading(2, f"Person {i + 1}: tasks and related parts of the project")
-        d.ul([f"<b>{title}</b>{' <i>(additional)</i>' if extra else ''}. {text} <span class='small'>Parts: "
+        d.ul([f"{title}{' <i>(additional)</i>' if extra else ''}. {text} <span class='small'>Parts: "
               f"<code>{files}</code></span>" for title, text, files, extra in items])
     d.heading(2, "Learning outcomes")
     if not t.get("learning_outcomes_confirmed"):  # set in team.json once both members have made the lists their own
         d.p(todo("[Each member: check, and rewrite in your own words, your learning outcomes before submitting.]"))
     for i in (1, 2):
-        d.p(f"<b>Person {i}</b> ({names[i - 1]}):")
+        d.p(f"Person {i} ({names[i - 1]}):")
         d.ul(LEARNING[i])

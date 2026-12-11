@@ -24,60 +24,57 @@ OUT = CENG / "report" / "CENG471_Report.pdf"
 # on without a new page, and figures that float: a figure that does not fit at the bottom of a page moves to the top
 # of the next one while the text after it fills the gap (as in LaTeX).
 COMPACT_CSS = """
-@page { margin: 13mm 13mm 13mm 13mm; }
-body { font: 9pt/1.28 Cambria, 'Times New Roman', serif; }
-h1 { font-size: 13pt; margin: 9pt 0 4pt; padding-bottom: 2pt; break-before: auto; }
-h2 { font-size: 10.4pt; margin: 5.5pt 0 2.5pt; }
-h3 { font-size: 9.6pt; margin: 5pt 0 2pt; }
-p { margin: 0 0 3.5pt; }
-ul, ol { margin: 0 0 3.5pt; padding-left: 13pt; }
-li { margin-bottom: 0.8pt; }
-code, pre { font-size: 7.6pt; }
-pre { padding: 3pt 5pt; margin: 2pt 0 4pt; line-height: 1.22; }
-figure { float: left; clear: both; width: 100%; margin: 2pt 0 4pt; }
-figcaption, caption { font-size: 7.8pt; line-height: 1.25; }
-figcaption { margin-top: 2pt; }
-table { font-size: 7.5pt; line-height: 1.17; margin: 2pt 0 4pt; }
-th { padding: 1.2pt 2.6pt; }
-td { padding: 1pt 2.6pt; }
-.eq { margin: 1pt 0 3pt; }
-.eq math { font-size: 9.6pt; }
-.note { padding: 3pt 7pt; margin: 3pt 0 5pt; }
-.grid span { font-size: 7pt; }
-.small { font-size: 8pt; }
+@page { margin: 18mm 18mm 18mm 18mm; }
+body { font: 11pt/1.4 Cambria, 'Times New Roman', serif; }
+h1 { font-size: 15pt; margin: 12pt 0 5pt; padding-bottom: 2pt; break-before: auto; }
+h2 { font-size: 12.5pt; margin: 8pt 0 3pt; }
+h3 { font-size: 11.5pt; margin: 6pt 0 2pt; }
+p { margin: 0 0 5pt; }
+ul, ol { margin: 0 0 5pt; padding-left: 16pt; }
+li { margin-bottom: 1.5pt; }
+code, pre { font-size: 9pt; }
+pre { padding: 3pt 5pt; margin: 2pt 0 5pt; line-height: 1.25; }
+figure { float: left; clear: both; width: 100%; margin: 3pt 0 6pt; }
+figcaption, caption { font-size: 9.5pt; line-height: 1.3; }
+figcaption { margin-top: 3pt; }
+table { font-size: 9pt; line-height: 1.25; margin: 3pt 0 7pt; }
+.tablewrap { display: inline-block; width: 100%; break-inside: avoid; }  /* no table is split across two pages */
+th { padding: 1.6pt 3pt; }
+td { padding: 1.4pt 3pt; }
+.eq { margin: 2pt 0 4pt; }
+.eq math { font-size: 11.5pt; }
+.note { padding: 3pt 7pt; margin: 3pt 0 6pt; }
+.grid span { font-size: 8.5pt; }
+.small { font-size: 9.5pt; }
 .cover { page: auto; width: auto; height: auto; padding: 0 0 4pt; display: block; break-after: auto; }
-.cover .course { font-size: 9.5pt; }
-.cover .kind { margin-top: 7pt; font-size: 8.5pt; letter-spacing: 1.2pt; }
-.cover .title { font-size: 18pt; margin: 3pt 0 3pt; line-height: 1.18; }
-.cover .sub { font-size: 10pt; line-height: 1.3; }
-.cover table { margin: 6pt 0 4pt; font-size: 9pt; }
-.cover td { padding: 1pt 14pt 1pt 0; }
-.cover .foot { margin-top: 4pt; font-size: 8.2pt; line-height: 1.4; }
-.toc { columns: 3; font-size: 7.4pt; column-gap: 12pt; }
-.toc div { margin-bottom: 0.4pt; }
-.toc .l1 { margin-top: 2.5pt; }
-.toc .l2 { padding-left: 8pt; }
-.toc .dots { margin: 0 3pt; }
-.refs { columns: 2; column-gap: 14pt; }
-.refs p { font-size: 7.5pt; line-height: 1.2; margin-bottom: 1pt; text-indent: -13pt; padding-left: 13pt;
+.cover .course { font-size: 11pt; }
+.cover .kind { margin-top: 8pt; font-size: 9.5pt; letter-spacing: 1.2pt; }
+.cover .title { font-size: 20pt; margin: 4pt 0 4pt; line-height: 1.18; }
+.cover .sub { font-size: 12pt; line-height: 1.3; }
+.cover table { margin: 8pt 0 6pt; font-size: 11pt; }
+.cover td { padding: 1.5pt 14pt 1.5pt 0; }
+.cover .foot { margin-top: 6pt; font-size: 10pt; line-height: 1.4; }
+.toc { columns: 1; font-size: 12pt; }
+.toc div { margin-bottom: 2pt; }
+.toc .l1 { margin-top: 7pt; font-weight: normal; }
+.toc .l2 { padding-left: 16pt; }
+.toc .dots { margin: 0 4pt; }
+.refs { columns: 1; }
+.refs p { font-size: 10pt; line-height: 1.3; margin-bottom: 3pt; text-indent: -20pt; padding-left: 20pt;
           break-inside: avoid; }
-pre.cmd { font-size: 7.2pt; padding: 2pt 5pt; margin: 1pt 0 3pt; }
-.duo { display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 14pt; align-items: start; margin-bottom: 0; }
-.duo table { font-size: 7.3pt; }
-.duo table:last-child { margin-bottom: 0; }
 p:has(+ .eq) { break-after: avoid; }
 .grid + figcaption { margin-top: 4pt; }
 """
 
 
 # Width of every figure in the compact report, in per cent of the text width (the study guide uses the widths given where
-# the figures are added). Plots with small lettering stay wide, photographs shrink.
+# the figures are added). Every figure is wide enough to read when printed.
 FIGURE_WIDTHS = {
-    "fig:pipeline": "80%", "fig:kernel": "80%", "fig:augstages": "90%", "fig:augpreview": "62%", "fig:dann": "80%",
-    "fig:appflow": "72%", "fig:classes": "62%", "fig:samples": "66%", "fig:demo": "74%", "fig:app": "76%",
-    "fig:gap": "80%", "fig:confbase": "74%", "fig:methods": "77%", "fig:ftcurve": "75%", "fig:recall": "92%",
-    "fig:confbest": "74%", "fig:curves": "80%", "fig:camex": "72%", "fig:tsne": "100%", "fig:resampling": "85%",
-    "fig:stages": "100%", "fig:degradations": "100%", "fig:stability": "80%",
+    "fig:pipeline": "90%", "fig:kernel": "100%", "fig:augstages": "100%", "fig:augpreview": "100%", "fig:dann": "90%",
+    "fig:appflow": "72%", "fig:classes": "80%", "fig:samples": "100%", "fig:demo": "100%", "fig:app": "100%",
+    "fig:gap": "100%", "fig:confbase": "95%", "fig:methods": "100%", "fig:ftcurve": "90%", "fig:recall": "100%",
+    "fig:confbest": "95%", "fig:curves": "100%", "fig:camex": "95%", "fig:tsne": "100%", "fig:resampling": "100%",
+    "fig:stages": "80%", "fig:degradations": "100%", "fig:stability": "100%",
 }
 
 
@@ -85,7 +82,7 @@ def front(d: Doc, f, t: dict, toc: str) -> str:
     base, aug, k50 = (f.methods.loc[r] for r in ("baseline", "smartphone_aug", "ft_smartphone_aug_k50"))
     full, dann = f.methods.loc["ft_smartphone_aug_kall"], f.methods.loc["dann"]
     train_images = sum(v[0] for v in f.data["isic"]["counts"].values())
-    members = "".join(f"<tr><td><b>{m['role']}</b></td><td>{todo(m['name'])}</td><td>{todo(m['id'])}</td></tr>"
+    members = "".join(f"<tr><td>{m['role']}</td><td>{todo(m['name'])}</td><td>{todo(m['id'])}</td></tr>"
                       for m in t["members"])
     cover = f"""<section class="cover">
 <div class="course">{t['course']} · {t['semester']} Semester</div>
@@ -93,7 +90,7 @@ def front(d: Doc, f, t: dict, toc: str) -> str:
 <div class="title">{TITLE}</div>
 <div class="sub">From dermoscopic images (ISIC 2019) to smartphone photographs (PAD-UFES-20),
 with an on-device Android prototype</div>
-<table><tr><td><b>Group</b></td><td colspan="2">{todo(t['group'])}</td></tr>
+<table><tr><td>Group</td><td colspan="2">{todo(t['group'])}</td></tr>
 <tr><td></td><td><i>Name</i></td><td><i>Student number</i></td></tr>{members}</table>
 <div class="foot">Source code: <a href="{t['repository']}">{t['repository']}</a><br>
 Submitted version (git tag): <code>{todo(t['version'])}</code><br>{t['date']}</div>
@@ -114,10 +111,9 @@ features of the two domains much harder to tell apart. The best recipe was expor
 Android phone, behind a second small network that rejects photos without a skin lesion, with the training preprocessing
 reimplemented on the device and a heatmap of the evidence for each prediction. The system is a research prototype, not a
 medical device.</p>
-<p><b>Keywords:</b> domain shift; domain adaptation; skin lesion classification; dermoscopy; smartphone images; image
-resampling; data augmentation; transfer learning; domain-adversarial neural network; Grad-CAM; out-of-distribution
-detection; on-device inference.</p>"""
-    return f'{cover}{abstract}<h1>Contents</h1>{toc}<div style="break-after: page"></div>'
+"""
+    return (f'{cover}{abstract}<div style="break-after: page"></div>'
+            f'<h1 class="flow" style="margin-top:0">Contents</h1>{toc}<div style="break-after: page"></div>')
 
 
 def introduction(d: Doc, f):
@@ -125,13 +121,13 @@ def introduction(d: Doc, f):
     d.heading(2, "Motivation")
     d.p(f"Early detection matters in skin cancer, and convolutional neural networks (CNNs) have reached "
         f"dermatologist-level results on large collections of skin images {d.cite('esteva')}. Much of this work uses "
-        "<b>dermoscopic</b> images, taken with a dermatoscope that magnifies the skin and lights it evenly. In primary "
-        "care and teledermatology, however, the available picture is often an ordinary <b>smartphone</b> photograph. It "
+        "dermoscopic images, taken with a dermatoscope that magnifies the skin and lights it evenly. In primary "
+        "care and teledermatology, however, the available picture is often an ordinary smartphone photograph. It "
         "differs from a dermoscopic image in scale, framing, illumination, colour balance, focus and background, and "
         "the photographed patients differ too. A classifier that looks accurate on dermoscopic test data may therefore "
         "fail exactly where an application would use it. This difference between the data a model learns from and the "
-        "data it meets is called <b>domain shift</b>; here the <b>source domain</b> is dermoscopy and the <b>target "
-        "domain</b> is smartphone photography.")
+        "data it meets is called domain shift; here the source domain is dermoscopy and the target "
+        "domain is smartphone photography.")
     d.p("The project has two parts: a controlled study that measures the shift and tries to reduce it, and an Android "
         "application that runs the best model on a phone, so that its behaviour can be tried on real photographs.")
 
@@ -228,23 +224,12 @@ def related_work(d: Doc, f):
          "Balanced accuracy 74.2% in cross-validation, 63.6% on the official test set (first place).",
          "Large ensemble, impractical on a phone; dermoscopy only.",
          "Supports EfficientNet and class balancing; internal validation was far more optimistic than the test."],
-        [f"Combalia et al., 2022 {d.cite('combalia')}",
-         "Evaluation of ISIC 2019 challenge algorithms (64 teams, 129 submissions) on 8,238 test images.",
-         "Best balanced accuracy 82.0% on HAM10000 images but 58.8% on BCN20000; on diagnoses absent from training, "
-         "algorithms were right 6% of the time and experts 26%.",
-         "Dermoscopy only.",
-         "Even within dermoscopy a new source costs a lot; unfamiliar inputs need handling."],
-        [f"Pacheco and Krohling, 2019 {d.cite('pacheco_meta')}",
-         "Skin-cancer detection from smartphone images combined with patient clinical information.",
-         "Clinical information improved balanced accuracy by about 7%.",
-         "Needs reliable metadata.",
-         "Smartphone images are a distinct, harder setting; metadata is a possible extension."],
         [f"Daneshjou et al., 2022 {d.cite('daneshjou')}",
          "Test of dermatology AI on a curated, diverse set of 656 clinical images.",
          "ROC-AUC 27–36% below the original results, worse for dark skin; fine-tuning on the new data closed the gap.",
          "Small test set.",
          "External images can expose a large gap that fine-tuning reduces, as in our results."],
-        [f"Ganin and Lempitsky, 2015; Ganin et al., 2016 {d.cite('grl', 'dann')}",
+        [f"Ganin et al., 2016 {d.cite('dann')}",
          "Features that predict the class but not the domain, learned through a gradient-reversal layer; standard "
          "adaptation benchmarks.",
          "Better target accuracy on the benchmarks without target labels.",
@@ -255,17 +240,6 @@ def related_work(d: Doc, f):
          "With different label distributions, invariance plus low source error does not guarantee low target error.",
          "Theoretical bounds.",
          "A likely reason for the failure of DANN here."],
-        [f"Kumar et al., 2022 {d.cite('lpft')}",
-         "Full fine-tuning against linear probing under distribution shift.",
-         "Fine-tuning was 2% better in distribution but 7% worse out of distribution; linear probing then fine-tuning "
-         "was best.",
-         "General image benchmarks.",
-         "Our fine-tuned models also lose source accuracy."],
-        [f"Gulrajani and Lopez-Paz, 2020 {d.cite('domainbed')}",
-         "Fair testbed for domain-generalisation algorithms.",
-         "Carefully tuned plain training (ERM) matches the specialised methods.",
-         "Generalisation without any target data.",
-         "Strong baselines and no model selection on test data."],
         [f"Hendrycks and Dietterich, 2019 {d.cite('hendrycks')}",
          "Benchmarks of common image corruptions and perturbations at graded severities.",
          "Standard classifiers lose accuracy under corruptions.",
@@ -299,7 +273,7 @@ def related_work(d: Doc, f):
          "Largest gain.", "Needs expert labels; loses source accuracy."],
         [f"Adversarial alignment (DANN) {d.cite('dann')}", "Unlabeled target images; similar class mix.",
          f"{minutes['dann']:.1f} min", "No target labels.", "Failed here."],
-        [f"Class-conditional or label-shift-aware alignment {d.cite('cdan', 'label_shift')}",
+        [f"Class-conditional or label-shift-aware alignment {d.cite('label_shift')}",
          "Class predictions or label ratios can be estimated.", "not measured",
          "Designed for different class mixes.", "More complex; not implemented."],
         [f"Segmentation + hand-crafted features + classifier {d.cite('gonzalez')}",
@@ -319,7 +293,7 @@ def related_work(d: Doc, f):
         ["github.com/pytorch/vision", "PyTorch team", "BSD-3", "models/efficientnet.py, mobilenetv3.py",
          "Library: architectures and ImageNet weights (not modified)."],
         ["github.com/python-pillow/Pillow", "J. A. Clark and contributors", "MIT-CMU", "src/libImaging/Resample.c",
-         "Resampling <b>ported to Dart</b> (mobile/lib/src/preprocess.dart) with attribution."],
+         "Resampling ported to Dart (mobile/lib/src/preprocess.dart) with attribution."],
         ["github.com/ngessert/isic2019", "N. Gessert", "MIT", "train.py, eval.py, models.py, ensemble.py",
          "Consulted; no code included."],
         ["github.com/jacobgil/pytorch-grad-cam", "J. Gildenblat", "MIT", "grad_cam.py, base_cam.py",
@@ -343,16 +317,16 @@ def conclusion(d: Doc, f):
     summary = f.gate["summary"]
     d.heading(1, "Conclusion and future work", label="sec:conclusion")
     d.p("The research questions are answered as follows.")
-    d.ul([f"<b>RQ1.</b> A dermoscopy-trained CNN lost {gap.gap_abs:.3f} balanced accuracy on smartphone images "
+    d.ul([f"RQ1. A dermoscopy-trained CNN lost {gap.gap_abs:.3f} balanced accuracy on smartphone images "
           f"({base.isic_test_ba:.3f} → {base.ba:.3f}, 95% interval of the gap {gap.gap_lo:.3f}–{gap.gap_hi:.3f}).",
-          f"<b>RQ2.</b> Augmentation imitating phone photos, without any target data, raised it to {aug.ba:.3f} "
+          f"RQ2. Augmentation imitating phone photos, without any target data, raised it to {aug.ba:.3f} "
           f"(+{aug.d_ba:.3f} [{aug.d_ba_lo:.3f}, {aug.d_ba_hi:.3f}]) and kept the dermoscopy accuracy.",
-          f"<b>RQ3.</b> Labelled smartphone images helped most: with 50 per class after augmentation {k50.ba:.3f}, with "
+          f"RQ3. Labelled smartphone images helped most: with 50 per class after augmentation {k50.ba:.3f}, with "
           f"all labelled pool images {full.ba:.3f}. Starting from the augmentation model was better at every subset size.",
-          f"<b>RQ4.</b> DANN made the two domains look similar in feature space but lowered accuracy to {dann.ba:.3f}.",
-          "<b>RQ5.</b> On smartphone images the baseline looked away from the centre more often, especially when it was "
+          f"RQ4. DANN made the two domains look similar in feature space but lowered accuracy to {dann.ba:.3f}.",
+          "RQ5. On smartphone images the baseline looked away from the centre more often, especially when it was "
           "wrong.",
-          f"<b>RQ6.</b> A separate lesion gate accepted {summary['lesion_accepted']:.1%} of test lesion photos and "
+          f"RQ6. A separate lesion gate accepted {summary['lesion_accepted']:.1%} of test lesion photos and "
           f"rejected {summary['healthy_skin_rejected']:.1%} of healthy-skin pictures and "
           f"{summary['unseen_rejected']:.1%} of kinds of pictures it had never seen; clutter, noise and strong "
           "under-exposure were the degradations that disturbed the system most."])
@@ -367,29 +341,6 @@ def conclusion(d: Doc, f):
 
 def appendices(d: Doc, f):
     d.start_appendices()
-    d.heading(1, "Reproducing the results", label="app:repro")
-    d.p("Install the dependencies (Python 3.10 or newer):")
-    d.raw('<pre class="cmd">pip install -r requirements.txt</pre>')
-    d.p("Full study on a GPU (Google Colab: <code>colab_pipeline.ipynb</code>):")
-    d.raw("<pre class='cmd'>python -m domainshift.prepare --isic_root &lt;isic&gt; --pad_root &lt;pad&gt; --out_dir prep\n"
-          "python -m domainshift.pipeline --prep_dir prep --runs_dir runs --seeds 0 1 2\n"
-          "python -m domainshift.pipeline --prep_dir prep --runs_dir runs --stages dann --dann_lambda 0.1 "
-          "--dann_tag _l0.1 --seeds 0\n"
-          "python -m domainshift.pipeline --prep_dir prep --runs_dir runs --seeds 0 1 2 --stages deploy export writeup"
-          "</pre>")
-    d.p("Lesion gate: <code>colab_gate.ipynb</code>. Degradation study on held-out smartphone folds (optional): "
-        "<code>colab_robustness.ipynb</code>.")
-    d.p("Checks and measurements that run on a laptop without a GPU:")
-    d.raw('<pre class="cmd">python -m pytest\n'
-          "python -m domainshift.robustness stability --model_dir mobile/assets/model --examples result/gradcam --out "
-          "result/robustness\n"
-          "python -m domainshift.benchmark --model_dir mobile/assets/model --out result/benchmark\n"
-          "python ceng471/tools/figures.py\n"
-          "python ceng471/tools/report.py</pre>")
-    d.p("Application (Windows, Flutter and the Android SDK installed): <code>mobile/build_apk.ps1</code>; a ready APK "
-        "for arm64 phones is in <code>release/</code>.")
-
-    d.raw('<div class="duo"><div>')  # Appendices B and C side by side
     d.heading(1, "Results of every seed", label="app:seeds")
     per_seed = table("table_per_seed.csv")
     names = f.methods["method"].to_dict()
@@ -402,18 +353,17 @@ def appendices(d: Doc, f):
 
     pairs = table("table_pairwise.csv")
     pairs = pairs[pairs.run_a.isin(names) & pairs.run_b.isin(names)]
-    d.raw("</div><div>")
     d.heading(1, "Paired differences between methods", label="app:pairs")
     d.table("tab:pairs", "Differences in balanced accuracy on identical bootstrap resamples (first minus second).",
             ["First", "Second", "Difference", "95% interval"],
             [[names[r.run_a], names[r.run_b], f"{r.d_ba:+.3f}", f"[{r.d_ba_lo:+.3f}, {r.d_ba_hi:+.3f}]"]
              for r in pairs.itertuples()], num_from=2, widths=["31%", "31%", "16%", "22%"], keep=False)
-    d.raw("</div></div>")
 
 
 def main():
     f, t, d = facts(), team(), Doc()
     d.fig_widths = FIGURE_WIDTHS
+    d.toc_depth = 1  # main sections only, so that the contents fit on one page
     introduction(d, f)
     related_work(d, f)
     report_method.methodology(d, f)

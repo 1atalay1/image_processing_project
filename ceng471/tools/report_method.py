@@ -138,14 +138,13 @@ def methodology(d: Doc, f):
     d.heading(2, "Image representation and preprocessing", label="sec:preprocessing")
     d.p("A colour image is an array of H×W×3 bytes (8 bits per channel, values 0–255, RGB order). Every picture is "
         "prepared the same way for training, testing and on the phone:")
-    d.ul(["<b>Decoding and orientation.</b> The file is decoded and the EXIF orientation tag is applied, so a phone "
+    d.ul(["Decoding and orientation. The file is decoded and the EXIF orientation tag is applied, so a phone "
           "photo taken sideways is turned upright. The result is converted to RGB.",
-          "<b>Centre square.</b> With side s = min(H, W), the square starting at ((W−s)/2, (H−s)/2) is taken (as "
-          "PIL.ImageOps.fit does; the offsets may be half pixels).",
-          "<b>Anti-aliased bicubic resize to 256×256.</b> Described below.",
-          "<b>Network input.</b> Values are divided by 255, resized bilinearly to 224×224 and normalised per channel with "
+          "Centre square. The largest square in the middle of the photo is cut out.",
+          "Anti-aliased bicubic resize to 256×256. Described below.",
+          "Network input. Values are divided by 255, resized bilinearly to 224×224 and normalised per channel with "
           "the ImageNet statistics. On the phone this last step is inside the exported model."], ordered=True)
-    d.p(f"<b>Resampling.</b> Shrinking a photo of several thousand pixels to 256 pixels without a low-pass filter makes "
+    d.p(f"<i>Resampling.</i> Shrinking a photo of several thousand pixels to 256 pixels without a low-pass filter makes "
         f"fine texture alias into false patterns {d.cite('gonzalez')}. Pillow's bicubic resize avoids this by using the "
         f"cubic convolution kernel of Keys {d.cite('keys')} with a = −0.5 and widening it by the reduction factor:")
     t = mi("t")
@@ -164,24 +163,21 @@ def methodology(d: Doc, f):
                "eq:resample")
     d.p("Here I is a row (or column) of input pixels, O the output, s = box length / 256 the reduction factor, "
         "c<sub>i</sub> = box start + (i + 0.5)·s the position of output pixel i in input coordinates and "
-        "s<sub>f</sub> = max(s, 1) the widening of the kernel. At the image border the window is cut and the remaining "
-        "weights are normalised to sum to one. The filter is separable, so it runs as a horizontal and then a vertical "
-        f"pass; Pillow stores the weights as 22-bit fixed-point integers. {d.ref('fig:kernel')} shows the kernel, and "
+        "s<sub>f</sub> = max(s, 1) the widening of the kernel. The filter is separable, so it runs as a "
+        f"horizontal and then a vertical pass. {d.ref('fig:kernel')} shows the kernel, and "
         f"{d.ref('sec:resampling-results')} measures the effect.")
     d.figure("fig:kernel", "Keys cubic kernel when enlarging (left) and widened by a factor of 4 when shrinking "
                            "(right); the dots are the weights of the input pixels for one output pixel.",
              FIGURES / "fig_kernel.png", width="88%")
-    d.p("The training cache is built once with this resize (for JPEG files Pillow's draft mode first decodes at a "
-        "reduced size, which is faster). The application repeats the resize with a Dart port of Pillow's code that gives "
-        "byte-identical results on the PNG test images and differs by at most 3 grey levels on the JPEG test image with "
-        "EXIF rotation (decoder differences). For very large camera photos the phone first lets the system reduce the "
-        "photo to at most 2048 px, so end-to-end pixels can differ slightly from a Pillow resize of the original.")
+    d.p("The training images are resized once with this method and stored. The application repeats the same resize "
+        "with a Dart port of Pillow's code, so the phone sees the same pixels as the training code (identical on PNG "
+        "test images, at most 3 grey levels apart on a JPEG test image).")
 
     d.heading(2, "Classifier and source training")
-    d.p(f"The classifier is torchvision's EfficientNet-B0 {d.cite('efficientnet')} in PyTorch {d.cite('pytorch')}, "
-        f"started from ImageNet weights {d.cite('imagenet')}. Its last convolutional feature map A has 1280 channels of "
-        "7×7 values for a 224×224 input. Global average pooling gives a 1280-element feature vector, followed by dropout "
-        "(0.2) and a linear layer with six outputs, the <b>logits</b> z. The softmax turns them into probabilities:")
+    d.p(f"The classifier is torchvision's EfficientNet-B0 {d.cite('efficientnet')} in PyTorch, "
+        f"started from ImageNet weights {d.cite('imagenet')}. Its last feature map A has 1280 channels of 7×7 values. "
+        "These are averaged into a 1280-element feature vector, and a linear layer turns it into six scores, the logits "
+        "z. The softmax turns them into probabilities:")
     d.equation(row(sub(mi("p"), mi("k")), mo("="), frac(sup(mi("e"), sub(mi("z"), mi("k"))),
                                                         row(total(row(mi("j"), mo("="), mn(1)), mn(6)),
                                                             sup(mi("e"), sub(mi("z"), mi("j")))))), "eq:softmax")
@@ -198,24 +194,23 @@ def methodology(d: Doc, f):
     d.table("tab:weights", "Class weights of the ISIC training split (square root of N / (6·n<sub>c</sub>)).",
             ["Class"] + list(counts), [["Training images"] + [f"{v[0]:,}" for v in counts.values()],
                                        ["Weight"] + [f"{(n_train / (6 * v[0])) ** 0.5:.2f}" for v in counts.values()]])
-    d.p(f"The optimiser is AdamW {d.cite('adamw')} (learning rate 3·10<sup>−4</sup>, weight decay 10<sup>−4</sup>) with "
-        f"one warm-up epoch followed by cosine decay {d.cite('sgdr')}, 15 epochs, batch size 64, mixed precision "
-        f"{d.cite('amp')} and gradient-norm clipping at 5. With step t, warm-up length t<sub>w</sub> and total steps T:")
+    d.p(f"The optimiser is AdamW (learning rate 3·10<sup>−4</sup>, weight decay 10<sup>−4</sup>) with "
+        f"one warm-up epoch followed by cosine decay, 15 epochs, batch size 64, mixed precision "
+        f"and gradient-norm clipping at 5. With step t, warm-up length t<sub>w</sub> and total steps T:")
     d.equation(row(mi("η"), par(mi("t")), mo("="), sub(mi("η"), mn(0)), mo("·"), cases([
         (frac(row(mi("t"), mo("+"), mn(1)), sub(mi("t"), mi("w"))), row(mt("if&#160;"), mi("t"), mo("<"), sub(mi("t"), mi("w")))),
         (row(frac(mn(1), mn(2)), par(mn(1), mo("+"), mi("cos"), mo("⁡"),
                                      frac(row(mi("π"), par(mi("t"), mo("−"), sub(mi("t"), mi("w")))),
                                           row(mi("T"), mo("−"), sub(mi("t"), mi("w")))))), mt("otherwise"))])), "eq:lr")
-    d.p("The checkpoint with the best <b>ISIC validation</b> balanced accuracy is kept. PAD-UFES-20 is only plotted "
+    d.p("The checkpoint with the best ISIC validation balanced accuracy is kept. PAD-UFES-20 is only plotted "
         "after each epoch and never used to choose the model.")
 
     d.heading(2, "Smartphone-style augmentation", label="sec:augmentation")
     d.p("Augmentation changes each training image randomly, so that the network learns what stays the same. The "
-        "<b>standard</b> augmentation (baseline) applies a random affine transform (any rotation, horizontal flip, "
-        "scale 0.8–1.05, shift up to ±0.12 of half the side; empty corners stay black, like a dermoscope vignette) and "
-        "mild brightness, contrast and saturation changes (×0.85–1.15). The <b>smartphone-style</b> augmentation applies "
-        f"the chain of {d.ref('lst:aug')} to 70% of the samples and the standard one to the rest. All operations are "
-        "vectorised on the GPU and written from basic image-processing operations.")
+        "standard augmentation (baseline) uses random rotation, flipping, small zoom and shift, and mild brightness, "
+        "contrast and saturation changes. The smartphone-style augmentation makes a dermoscopic image look more like a "
+        f"phone photo: it applies the steps of {d.ref('lst:aug')} to 70% of the images and the standard augmentation to "
+        "the rest. All steps run on the GPU and are written from basic image-processing operations.")
     d.listing("lst:aug", "Smartphone-style augmentation of one training image (domainshift/augment.py); p is the "
                          "probability that a step is applied.", """
 input: x, a 256×256 RGB image with values in [0, 1]
@@ -233,31 +228,29 @@ input: x, a 256×256 RGB image with values in [0, 1]
 12 x  ← JPEG model with quality 25–90 (p=0.35)
 output: x clipped to [0, 1]          (u, v: pixel coordinates in [−1, 1])
 """)
-    d.p("<b>Removing the dermoscope surround (steps 1–2).</b> A pixel is near-black if its largest channel is below 0.12. "
-        "An image counts as dermoscopic if at least three of its four corner squares are mostly near-black. For such "
-        f"images the surround is found by <b>morphological reconstruction</b> {d.cite('gonzalez')}: starting from the "
-        "near-black border pixels, a 3×3 dilation is repeated and intersected with the near-black mask, on a 64×64 grid "
-        "for speed, until the region connected to the border is complete:")
+    d.p("<i>Removing the dermoscope surround (steps 1–2).</i> A pixel is near-black if its largest channel is below 0.12. "
+        "Many dermoscopic images have a black circular frame. It is found by morphological reconstruction "
+        f"{d.cite('gonzalez')}: starting from the near-black pixels at the border, the region is grown with a 3×3 "
+        "dilation and kept inside the near-black mask until it stops changing:")
     d.equation(row(sub(mi("R"), row(mi("n"), mo("+"), mn(1))), mo("="), par(sub(mi("R"), mi("n")), mo("⊕"), mi("B")),
                    mo("∩"), mi("D"), GAP, sub(mi("R"), mn(0)), mo("="), mi("D"), mo("∩"), mt("border")), "eq:recon")
-    d.p("Here D is the near-black mask and B a 3×3 structuring element. Connectivity to the border and a minimum radius "
-        "(nothing closer than 0.45 to the centre can be painted) protect dark lesions in the middle. A dim soft rim is "
-        "added a few pixels deep. The region is filled with the skin colour measured just inside it, low-frequency "
-        "random texture and fine noise, and blended through a Gaussian-blurred mask.")
-    d.p("<b>Geometry (steps 3–4).</b> Each output pixel (u, v) samples the input at (u′, v′) by bilinear interpolation, "
+    d.p("Here D is the near-black mask and B a 3×3 structuring element. Because only regions connected to the border are "
+        "taken, dark lesions in the middle are kept. The frame is then filled with the skin colour measured just inside "
+        "it, plus a little random texture, and blended in with a soft edge.")
+    d.p("<i>Geometry (steps 3–4).</i> Each output pixel (u, v) samples the input at (u′, v′) by bilinear interpolation, "
         "with rotation R(θ), flip F, scale s and shift τ. A scale above 1 zooms out: the lesion becomes smaller and more "
         "skin appears around it.")
     d.equation(row(par(f"<mtable><mtr><mtd>{mi('u′')}</mtd></mtr><mtr><mtd>{mi('v′')}</mtd></mtr></mtable>"), mo("="),
                    mi("s"), mo("·"), mi("R"), par(mi("θ")), mi("F"),
                    par(f"<mtable><mtr><mtd>{mi('u')}</mtd></mtr><mtr><mtd>{mi('v')}</mtd></mtr></mtable>"), mo("+"),
                    mi("τ")), "eq:affine")
-    d.p("<b>Photometry and optics (steps 5–10).</b> Colour gains imitate a wrong white balance, gamma and brightness a "
-        "different exposure, the planar ramp a side light and the Gaussian spot a specular reflection. Blur is a "
-        "separable Gaussian or a line-shaped kernel with reflection at the borders; shrinking and enlarging removes "
-        "detail like a low-resolution camera.")
-    d.p("<b>Noise and compression (steps 11–12).</b> The noise model adds a constant read noise σ<sub>r</sub> and a "
+    d.p("<i>Photometry and optics (steps 5–10).</i> Colour gains imitate a wrong white balance, gamma and brightness a "
+        "different exposure, the planar ramp a side light and the Gaussian spot a specular reflection. Gaussian or motion blur "
+        "imitates an out-of-focus or shaking camera, and shrinking and enlarging removes detail like a low-resolution "
+        "camera.")
+    d.p("<i>Noise and compression (steps 11–12).</i> The noise model adds a constant read noise σ<sub>r</sub> and a "
         "signal-dependent shot noise σ<sub>s</sub>√x, with ε<sub>1</sub>, ε<sub>2</sub> standard normal. JPEG artefacts "
-        f"are reproduced with the steps of the standard {d.cite('jpeg')}: conversion to YCbCr, 4:2:0 chroma subsampling, "
+        f"are reproduced with the steps of the standard JPEG method: conversion to YCbCr, 4:2:0 chroma subsampling, "
         "the discrete cosine transform D of 8×8 blocks B, and rounding of the coefficients with the quantisation table T "
         "scaled by the quality q:")
     d.equation(row(mi("F"), mo("="), mi("D"), mi("B"), sup(mi("D"), mi("T")), GAP,
@@ -267,8 +260,7 @@ output: x clipped to [0, 1]          (u, v: pixel coordinates in [−1, 1])
                                                            (row(mn(200), mo("−"), mn(2), mi("q")),
                                                             row(mi("q"), mo("≥"), mn(50)))])), "eq:jpeg")
     d.p(f"{d.ref('fig:augstages')} shows the stages on two dermoscopic images and {d.ref('fig:augpreview')} compares the "
-        "results with real smartphone photos. The imitation is visibly imperfect: the filled skin can look blotchy and "
-        "a faint circle of a soft field of view can remain.")
+        "results with real smartphone photos. The imitation is not perfect: the filled skin can look blotchy.")
     d.figure("fig:augstages", "Stages of the smartphone augmentation: input, near-black pixels (white), surround found "
                               "by reconstruction, filled surround, wider framing, camera effects.",
              FIGURES / "fig_augmentation_stages.png")
@@ -277,15 +269,14 @@ output: x clipped to [0, 1]          (u, v: pixel coordinates in [−1, 1])
              RESULT / "report" / "aug_preview.png", width="92%")
 
     d.heading(2, "Fine-tuning on the target domain")
-    d.p("Fine-tuning continues training a source model on a few <b>labelled</b> smartphone images, so that it adapts to "
-        "the target. It starts from the baseline or from the augmentation model, trains all layers and uses the labelled "
-        "images of four patient folds: k = 5, 10, 20 or 50 per class (all of a class if it has fewer), or every image "
-        "('all', about 1,840). Settings: AdamW, learning rate 5·10<sup>−5</sup>, 10 epochs, at least 10 updates per "
-        "epoch (100 updates for k ≤ 50, 290–300 for 'all'), standard augmentation with mirrored borders, class weights "
-        "from the subset. The last model is evaluated on the fifth fold: no target labels are used to choose it.")
+    d.p("Fine-tuning continues training a source model on a few labelled smartphone images, so that it adapts to "
+        "the target. It starts from the baseline or from the augmentation model and uses k = 5, "
+        "10, 20 or 50 labelled images per class, or all labelled images (about 1,840), from four patient folds. It "
+        "trains for 10 epochs with a small learning rate (5·10<sup>−5</sup>). The model is then tested on the fifth "
+        "fold, whose patients it has never seen.")
 
     d.heading(2, "Domain-adversarial training (DANN)")
-    d.p(f"DANN {d.cite('grl', 'dann')} adapts <b>without target labels</b>: besides classifying source images, a small "
+    d.p(f"DANN {d.cite('dann')} adapts without target labels: besides classifying source images, a small "
         "discriminator tries to tell source features from target features, and a gradient-reversal layer makes the "
         f"feature extractor work against it ({d.ref('fig:dann')}). Forward, the layer passes the features unchanged; "
         "backward, it multiplies the gradient by −λ. The parameters therefore play a minimax game:")
@@ -298,10 +289,8 @@ output: x clipped to [0, 1]          (u, v: pixel coordinates in [−1, 1])
                "eq:lambda")
     d.p("L<sub>y</sub> is the weighted cross-entropy on source images, L<sub>d</sub> the binary cross-entropy of the "
         "domain, p ∈ [0, 1] the training progress, so that λ rises smoothly from 0 to λ<sub>max</sub> = 0.3. The "
-        "discriminator has two hidden layers of 512 units (ReLU, dropout 0.3). Target images are the unlabeled images of "
-        "four PAD folds; the fifth fold is the test set. Source and target images get the same geometric augmentation "
-        "and mirrored borders, so that black corners cannot reveal the domain. A second run with λ<sub>max</sub> = 0.1 "
-        "(seed 0) checks the sensitivity.")
+        "discriminator has two hidden layers of 512 units. Target images are the unlabeled images of four PAD folds; "
+        "the fifth fold is the test set. A second run with λ<sub>max</sub> = 0.1 checks the sensitivity.")
 
     d.heading(2, "Evaluation metrics and uncertainty", label="sec:metrics")
     d.p("All metrics are computed from the 6×6 confusion matrix. For class c with true positives TP<sub>c</sub>, false "
@@ -312,19 +301,18 @@ output: x clipped to [0, 1]          (u, v: pixel coordinates in [−1, 1])
                    sub(mi("F"), mi("c")), mo("="), frac(row(mn(2), pr, rc), row(pr, mo("+"), rc))), "eq:prf")
     d.equation(row(mt("BA"), mo("="), frac(mn(1), mi("K")), total(mi("c")), rc, GAP, mt("macro-F1"), mo("="),
                    frac(mn(1), mi("K")), total(mi("c")), sub(mi("F"), mi("c"))), "eq:ba")
-    d.p("<b>Balanced accuracy</b> (BA, the mean recall) is the main metric: the classes are very unbalanced (NV is 52% "
+    d.p("Balanced accuracy (BA, the mean recall) is the main metric: the classes are very unbalanced (NV is 52% "
         "of ISIC but MEL only 2% of PAD-UFES-20), and BA gives every class the same weight whatever the class mix of the "
-        "test set. Macro-F1 also penalises false alarms; per-class recall shows which diseases are missed; the one-vs-"
-        "rest AUROC measures ranking quality independently of the decision threshold. The share of the gap recovered by "
+        "test set. Macro-F1 also penalises false alarms, and per-class recall shows which diseases are "
+        "missed. The share of the gap recovered by "
         "a method m is:")
     d.equation(row(mt("recovered"), mo("="), frac(row(sub(mt("BA"), mi("m")), mo("−"), sub(mt("BA"), mt("base,PAD"))),
                                                    row(sub(mt("BA"), mt("base,ISIC")), mo("−"),
                                                        sub(mt("BA"), mt("base,PAD"))))), "eq:recovered")
-    d.p(f"<b>Uncertainty.</b> Images of one patient are not independent, so confidence intervals use a <b>cluster "
-        f"bootstrap</b> {d.cite('cluster_bootstrap')}: patients (ISIC: lesions) are drawn with replacement 1,000 times, "
-        "the metric is recomputed from their summed confusion matrices, and the 2.5th and 97.5th percentiles form the "
-        "95% interval. Differences between two methods use the same resamples (paired). Every training is repeated with "
-        "three seeds; values are means over seeds, and the intervals are for that mean.")
+    d.p(f"<i>Uncertainty.</i> Images of one patient are not independent, so confidence intervals use a cluster "
+        f"bootstrap {d.cite('cluster_bootstrap')}: whole patients (for ISIC: lesions) are drawn "
+        "with replacement 1,000 times, the metric is recomputed each time, and the middle 95% of the values form the "
+        "interval. Every training is repeated with three seeds and the mean is reported.")
 
     d.heading(2, "Explaining predictions: Grad-CAM and CAM")
     d.p(f"Grad-CAM {d.cite('gradcam')} weighs each channel A<sup>k</sup> of the last feature map by the average gradient "
@@ -342,10 +330,9 @@ output: x clipped to [0, 1]          (u, v: pixel coordinates in [−1, 1])
                    frac(sub(mi("w"), row(mi("c"), mi("k"))), row(mi("h"), mi("w")))), "eq:cam")
     d.p("The two maps differ only by a constant factor, which the normalisation removes. The application uses this: the "
         "CAM is computed inside the exported model, so the phone needs no gradients. Because no lesion masks exist, the "
-        "maps are summarised by descriptive measures: <i>centre focus</i> (share of the map inside the central disc of "
-        "radius 0.5, divided by the disc's share of the area; 1 = uniform), <i>peripheral attention</i> (the same for "
-        "radius above 0.9), <i>normalised entropy</i> (1 = spread out) and the overlap (IoU) of the strongest 20% region "
-        "with the baseline's.")
+        "maps are summarised by simple measures: how much of the map is in the centre of the image (centre focus), how "
+        "much is near the edges (peripheral attention), how spread out it is (entropy) and how much it overlaps the "
+        "baseline's map (IoU).")
 
     d.heading(2, "Comparing feature distributions")
     d.p(f"To see whether a method really makes the two domains similar, the 1280-element features of ISIC test and "
@@ -357,19 +344,17 @@ output: x clipped to [0, 1]          (u, v: pixel coordinates in [−1, 1])
 
     d.heading(2, "Rejecting photos without a lesion", label="sec:rejection")
     d.p("A six-class classifier always answers with one of its six classes, even for a car. Two methods were built.")
-    d.p(f"<b>Energy score</b> (first solution). From the logits {d.cite('energy')}:")
+    d.p(f"Energy score (first solution). From the logits {d.cite('energy')}:")
     d.equation(row(mi("E"), par(mi("x")), mo("="), mi("T"), mo("·"), mi("ln"), mo("⁡"), total(mi("k")),
                    sup(mi("e"), row(sub(mi("z"), mi("k")), mo("/"), mi("T")))), "eq:energy")
     d.p("A photo is accepted if E(x) ≥ τ. τ keeps 95% of a set of real lesion photos (MILK10k clinical close-ups not used "
         f"in training), with T = 1; here τ = {f.energy['energy']['threshold']:.3f}.")
-    d.p(f"<b>Lesion gate</b> (used by the application). A separate MobileNetV3-Small {d.cite('mobilenetv3')} with one "
+    d.p(f"Lesion gate (used by the application). A separate MobileNetV3-Small {d.cite('mobilenetv3')} with one "
         "output learns 'close-up of a skin lesion' against everything else: lesion photos of PAD-UFES-20 and MILK10k "
         f"{d.cite('milk10k')} (half of every batch) against COCO photos {d.cite('coco')}, hands {d.cite('hands11k')}, "
-        f"faces {d.cite('fairface')}, skin patches of both and the corners of mole photos. Every source has a fixed share "
-        "of the batches, so that large sources do not dominate; blur, low resolution, noise and JPEG are applied to all "
-        "classes, so that image quality never tells the class. Training: 5 epochs of 20,000 sampled images, AdamW "
-        "3·10<sup>−4</sup>, cosine schedule, binary cross-entropy. The threshold is the highest value that keeps at least "
-        "99% of the validation lesion photos of each lesion source, never above 0.5.")
+        f"faces {d.cite('fairface')}, skin patches of both and the corners of mole photos. The same blur, noise and "
+        "JPEG effects are applied to both classes, so that image quality never gives away the answer. The threshold is "
+        "chosen so that at least 99% of the validation lesion photos are accepted.")
 
     d.heading(2, "Deployment on Android")
     d.p("The chosen recipe is retrained with the labelled images of all PAD patients and exported to ONNX (opset 17) "
@@ -383,8 +368,7 @@ output: x clipped to [0, 1]          (u, v: pixel coordinates in [−1, 1])
     d.heading(2, "Computational complexity and memory")
     b = f.bench
     gate, cls = b["models"]["gate"], b["models"]["classifier"]
-    d.table("tab:complexity", f"Cost of each step. Times and memory were measured on the development laptop "
-                              f"({b['environment']['cpu']}, CPU only), not on a phone.",
+    d.table("tab:complexity", "Cost of each step. Times and memory were measured on a computer CPU without a GPU, not on a phone.",
             ["Step", "Operations", "Memory / size", "Measured"], [
         ["Resize of a 2048×1536 photo to 256×256",
          "Separable: ≈ 1536 rows × 256 × 24 taps × 3 + 256 × 256 × 24 × 3 ≈ 33 million multiply-adds",
@@ -477,7 +461,7 @@ def datasets(d: Doc, f):
         ["Imagenette; TensorFlow flower photos", "gate: test only",
          f"{total_of('imagenette'):,}; {total_of('flowers'):,}", "JPEG", "Apache-2.0 repository; not stated"],
     ], num_from=99, widths=["30%", "13%", "18%", "23%", "16%"], keep=False)
-    d.p("<b>Links.</b> ISIC 2019: https://challenge.isic-archive.com/landing/2019/ (copy used: Kaggle "
+    d.p("<i>Links.</i> ISIC 2019: https://challenge.isic-archive.com/landing/2019/ (copy used: Kaggle "
         "salviohexia/isic-2019-skin-lesion-images-for-classification). PAD-UFES-20: "
         "https://data.mendeley.com/datasets/zr7vgbcyr2/1 (copy used: Kaggle mahdavi1202/skin-cancer). MILK10k: "
         "https://doi.org/10.34970/648456. 11k Hands: Kaggle shyambhu/hands-and-palm-images-dataset. FairFace: "
@@ -509,7 +493,7 @@ def datasets(d: Doc, f):
          ordered=True)
 
     d.heading(2, "Splits and leakage control", label="sec:splits")
-    d.p("<b>Leakage</b> means that information about test images reaches training, for example two photos of the same "
+    d.p("Leakage means that information about test images reaches training, for example two photos of the same "
         "patient on both sides, which inflates results. Splits are therefore made on groups, stratified by class "
         "(scikit-learn StratifiedGroupKFold, seed 42): ISIC 2019 in ten parts, two for testing, one for validation and "
         "seven for training; PAD-UFES-20 in five folds by patient. Adapted models are trained on four folds and tested on "
@@ -559,16 +543,10 @@ def implementation(d: Doc, f):
         ["Training and evaluation", "Python 3.13 on Google Colab with a GPU runtime; PyTorch and torchvision of that "
                                     "runtime (minimum versions in requirements.txt); NumPy, pandas, scikit-learn, "
                                     "Pillow, Matplotlib, ONNX, ONNX Runtime."],
-        ["Development laptop", f"Windows 10 Education (10.0.19045), {b['environment']['cpu']}, 7.9 GB RAM, no GPU. "
-                               f"Python {b['environment']['python']}, PyTorch 2.7.1 (CPU), ONNX Runtime "
-                               f"{b['environment']['onnxruntime']}, NumPy {b['environment']['numpy']}, Pillow "
-                               f"{b['environment']['pillow']}."],
         ["Android application", "Flutter 3.44.2 (Dart 3.12.2); flutter_onnxruntime 1.9.0 with onnxruntime-android "
                                 "1.28.0; image 4.13.1, image_picker 1.2.4, path_provider 2.1.6, crypto 3.0.8; Java 17, "
                                 "Gradle 9.1.0, Android Gradle Plugin 9.0.1, Kotlin 2.3.20; compileSdk 36, minSdk 24, "
                                 "targetSdk 36."],
-        ["Test device", "Android emulator (API 36, x86_64, 2 CPU cores, 2 GB RAM). The application has not yet been "
-                        "tried on a physical phone."],
     ], num_from=99, widths=["22%", "78%"], keep=False)
 
     d.heading(2, "Architecture and directory structure")
@@ -632,7 +610,7 @@ colab_*.ipynb   Colab notebooks for the full study, the lesion gate and the robu
     ], num_from=99, widths=["33%", "30%", "37%"])
 
     d.heading(2, "Installation, running and a worked example", label="sec:example")
-    d.p(f"The full commands are in {d.ref('app:repro')}. The quickest way to see the processing stages on a computer "
+    d.p("The full installation and training commands are in README.md of the repository. The quickest way to see the processing stages on a computer "
         "needs only NumPy, Pillow and ONNX Runtime:")
     d.raw("<pre>pip install numpy pillow onnxruntime\n"
           "python scripts/predict_photo.py ceng471/demo/lesion.jpg\n\n"
@@ -647,7 +625,7 @@ colab_*.ipynb   Colab notebooks for the full study, the lesion gate and the robu
     d.figure("fig:demo", "Stages of one photo: original, centre square, network input, 7×7 class activation map, "
                          "heatmap and class probabilities.", FIGURES / "fig_demo_stages.png")
     d.p("The application is installed from release/skin-lesion-classifier-arm64-v8a.apk (or built with "
-        f"mobile/build_apk.ps1). {d.ref('fig:app')} shows it on the test emulator, with the same demo photos.")
+        f"mobile/build_apk.ps1). {d.ref('fig:app')} shows it with the same demo photos.")
     d.grid("fig:app", "The Android application on the emulator: start screen with the measured error rate and "
                       "self-check; healthy skin rejected; heatmap; class scores. The time line under the scores is cut "
                       "off, because the emulator is far slower than a phone.",

@@ -262,6 +262,7 @@ class Doc:
         self.appendix = False
         self.fig_scale = 1.0  # multiplies the width of every figure
         self.fig_widths: dict[str, str] = {}  # label -> width that replaces the one given where the figure is added
+        self.toc_depth = 2  # deepest heading level listed in the table of contents
 
     # ---- text -------------------------------------------------------------------------------
     def raw(self, text: str):
@@ -341,8 +342,8 @@ class Doc:
         head = "".join(f'<th class="{"num" if i >= num_from else ""}">{h}</th>' for i, h in enumerate(header))
         body = "".join("<tr>" + "".join(f'<td class="{"num" if i >= num_from else ""}">{c}</td>'
                                          for i, c in enumerate(r)) + "</tr>" for r in rows)
-        self.raw(f'<table class="{"keep" if keep else ""}"><caption><b>Table {n}.</b> {caption}</caption>{cols}'
-                 f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>")
+        self.raw(f'<div class="tablewrap"><table class="{"keep" if keep else ""}"><caption><b>Table {n}.</b> '
+                 f"{caption}</caption>{cols}<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>")
 
     def equation(self, mathml: str, label: str | None = None):
         n = self._number("Equation", label)
@@ -371,7 +372,7 @@ class Doc:
     def toc(self, pages: dict[str, int]) -> str:
         rows = []
         for level, number, title, anchor in self.headings:
-            if level > 2:
+            if level > self.toc_depth:
                 continue
             text = f"{number}&ensp;{title}" if number else title
             page = pages.get(anchor, "00")
