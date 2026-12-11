@@ -1,10 +1,18 @@
 {
   "course": "CENG471 Introduction to Image Processing",
   "semester": "2026–2027 Fall",
-  "group": "[group number]",
+  "group": "15",
   "members": [
-    {"role": "Person 1", "name": "[Person 1 name]", "id": "[student number]"},
-    {"role": "Person 2", "name": "[Person 2 name]", "id": "[student number]"}
+    {
+      "role": "Person 1",
+      "name": "Osman Gazi Atalay",
+      "id": "23118080703"
+    },
+    {
+      "role": "Person 2",
+      "name": "Mustafa Emir Ceran",
+      "id": "24118080702"
+    }
   ],
   "repository": "https://github.com/1atalay1/image_processing_project",
   "version": "ceng471-submission",
