@@ -468,20 +468,20 @@ def discussion(d: Doc, f):
 def contributions(d: Doc, f, t: dict):
     names = [todo(m["name"]) for m in t["members"]]
     d.heading(1, "Individual contributions and learning outcomes", label="sec:contrib")
-    d.p(f"The work was divided between the two members: Person 1 ({names[0]}) was responsible for the data, the "
-        f"baseline and the in-domain evaluation; Person 2 ({names[1]}) for the adaptation methods, the "
+    d.p(f"The work was divided between the two members: {names[0]} was responsible for the data, the "
+        f"baseline and the in-domain evaluation; {names[1]} for the adaptation methods, the "
         "cross-domain results and the Grad-CAM analysis. Work beyond this agreed list (marked <i>additional</i>) was "
         "divided between both. Both members are expected to be able to explain every part of the project.")
     d.table("tab:categories", "Contributions by the categories of the course guidelines.",
-            ["Category", "Person 1", "Person 2"], [list(c) for c in CATEGORIES], num_from=99,
+            ["Category", names[0], names[1]], [list(c) for c in CATEGORIES], num_from=99,
             widths=["18%", "41%", "41%"], keep=False)
     for i, items in enumerate((PERSON_1, PERSON_2)):
-        d.heading(2, f"Person {i + 1}: tasks and related parts of the project")
+        d.heading(2, f"{names[i]}: tasks and related parts of the project")
         d.ul([f"{title}{' <i>(additional)</i>' if extra else ''}. {text} <span class='small'>Parts: "
               f"<code>{files}</code></span>" for title, text, files, extra in items])
     d.heading(2, "Learning outcomes")
     if not t.get("learning_outcomes_confirmed"):  # set in team.json once both members have made the lists their own
         d.p(todo("[Each member: check, and rewrite in your own words, your learning outcomes before submitting.]"))
     for i in (1, 2):
-        d.p(f"Person {i} ({names[i - 1]}):")
+        d.p(f"{names[i - 1]}:")
         d.ul(LEARNING[i])

@@ -108,16 +108,26 @@ CATEGORIES = [
      "related work, adaptation methods, cross-domain results, Grad-CAM, live demo"),
 ]
 
-# learning outcomes (to be confirmed by each member before submission)
+# learning outcomes of each member, in their own words
 LEARNING = {
-    1: ["How harmonising labels and grouping by patient or lesion changes what a test result means.",
-        "Why balanced accuracy and a cluster bootstrap are needed with imbalanced, clustered medical images.",
-        "What anti-aliasing is, why a plain bilinear shrink aliases, and how a library filter works internally.",
-        "That a preprocessing difference between training and the phone is a source of domain shift of its own.",
-        "How a second model can reject inputs the classifier was never meant to see, and where that evaluation is weak."],
-    2: ["How camera effects can be modelled as image operations (geometry, colour, convolution, noise, DCT).",
-        "The trade-off between adapting to a new domain and keeping performance on the old one.",
-        "Why aligning feature distributions (DANN) does not guarantee that classes are aligned.",
-        "What Grad-CAM shows, what it does not show, and why it equals CAM for this architecture.",
-        "How to deploy a PyTorch model on Android with ONNX Runtime and verify that it behaves identically."],
+    1: ["I learned that harmonising the labels and splitting by patient or lesion decide what a test result really "
+        "means: a random split would have put images of the same patient in training and test.",
+        "I learned why plain accuracy misleads on imbalanced medical data, and why balanced accuracy and a bootstrap "
+        "over patients give a fairer score and an honest confidence interval.",
+        "I understood aliasing in practice: a plain bilinear shrink creates false patterns, and a widened bicubic filter "
+        "removes them.",
+        "I saw that a small difference between the training preprocessing and the phone is a domain shift of its own, "
+        "so the resize had to be reproduced exactly on Android.",
+        "I learned how a second, small network can reject photos that are not skin lesions, and that its test numbers "
+        "are optimistic when the test pictures come from the same sources as the training pictures."],
+    2: ["I learned to model camera effects as image operations: geometric warps, colour changes, convolution for blur, "
+        "noise and the DCT steps of JPEG.",
+        "I saw the trade-off between adapting to a new domain and keeping performance on the old one: fine-tuning on "
+        "phone photos lowered the dermoscopy accuracy.",
+        "I learned that making the feature distributions of two domains similar (DANN) does not guarantee that the "
+        "classes are matched, especially when the class mix differs.",
+        "I learned what Grad-CAM shows and what it does not, and why it equals CAM for a network that ends in global "
+        "average pooling and one linear layer.",
+        "I learned how to export a PyTorch model to ONNX, run it on Android and check that the phone gives the same "
+        "outputs as Python."],
 }
