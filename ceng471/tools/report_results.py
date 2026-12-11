@@ -11,7 +11,7 @@ import pandas as pd
 
 from common import (FIGURES, RESULT, ROOT, SEEDS, Doc, example_rows, pad_predictions, per_class_metrics, read_json,
                     table, todo)
-from contributions import CATEGORIES, LEARNING, PERSON_1, PERSON_2
+from contributions import CATEGORIES, LEARNING
 from domainshift.labels import CLASSES
 
 ADAPTED_FT = [(k, f"ft_baseline_k{k}", f"ft_smartphone_aug_k{k}") for k in (5, 10, 20, 50, "all")]
@@ -455,10 +455,7 @@ def discussion(d: Doc, f):
           "The label mapping is approximate (BKL), and the two test sets differ in class mix and in how diagnoses were "
           "confirmed, so the gap mixes appearance, population and labelling effects.",
           "No correction for multiple comparisons: small differences between methods should not be over-interpreted.",
-          "PAD-UFES-20 comes from one university programme in Brazil; skin-tone and camera diversity were not analysed.",
-          "The gate is evaluated mostly on images from the same collections as its training data.",
-          "The application has only been tested on an emulator, and its model, trained on all of PAD-UFES-20, has no "
-          "test set of its own. The system is not clinically validated and must not be used for diagnosis."])
+          "PAD-UFES-20 comes from one university programme in Brazil; skin-tone and camera diversity were not analysed."])
     d.heading(2, "Possible improvements")
     d.p("Besides the future work of " + d.ref("sec:conclusion") + ": mix ISIC and smartphone images in fine-tuning, "
         "correct for the class mix when aligning, calibrate the probabilities and warn about dark or blurred photos.")
@@ -470,15 +467,11 @@ def contributions(d: Doc, f, t: dict):
     d.heading(1, "Individual contributions and learning outcomes", label="sec:contrib")
     d.p(f"The work was divided between the two members: {names[0]} was responsible for the data, the "
         f"baseline and the in-domain evaluation; {names[1]} for the adaptation methods, the "
-        "cross-domain results and the Grad-CAM analysis. Work beyond this agreed list (marked <i>additional</i>) was "
+        "cross-domain results and the Grad-CAM analysis. Work beyond this agreed list was "
         "divided between both. Both members are expected to be able to explain every part of the project.")
     d.table("tab:categories", "Contributions by the categories of the course guidelines.",
             ["Category", names[0], names[1]], [list(c) for c in CATEGORIES], num_from=99,
             widths=["18%", "41%", "41%"], keep=False)
-    for i, items in enumerate((PERSON_1, PERSON_2)):
-        d.heading(2, f"{names[i]}: tasks and related parts of the project")
-        d.ul([f"{title}{' <i>(additional)</i>' if extra else ''}. {text} <span class='small'>Parts: "
-              f"<code>{files}</code></span>" for title, text, files, extra in items])
     d.heading(2, "Learning outcomes")
     if not t.get("learning_outcomes_confirmed"):  # set in team.json once both members have made the lists their own
         d.p(todo("[Each member: check, and rewrite in your own words, your learning outcomes before submitting.]"))

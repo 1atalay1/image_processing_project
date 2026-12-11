@@ -26,7 +26,7 @@ OUT = CENG / "report" / "CENG471_Report.pdf"
 COMPACT_CSS = """
 @page { margin: 18mm 18mm 18mm 18mm; }
 body { font: 11pt/1.4 Cambria, 'Times New Roman', serif; }
-h1 { font-size: 15pt; margin: 12pt 0 5pt; padding-bottom: 2pt; break-before: auto; }
+h1 { font-size: 15pt; margin: 0 0 5pt; padding-bottom: 2pt; break-before: page; clear: both; }  /* every main section on a new page */
 h2 { font-size: 12.5pt; margin: 8pt 0 3pt; }
 h3 { font-size: 11.5pt; margin: 6pt 0 2pt; }
 p { margin: 0 0 5pt; }
@@ -71,7 +71,7 @@ p:has(+ .eq) { break-after: avoid; }
 # the figures are added). Every figure is wide enough to read when printed.
 FIGURE_WIDTHS = {
     "fig:pipeline": "90%", "fig:kernel": "100%", "fig:augstages": "100%", "fig:augpreview": "100%", "fig:dann": "90%",
-    "fig:appflow": "72%", "fig:classes": "80%", "fig:samples": "100%", "fig:demo": "100%", "fig:app": "100%",
+    "fig:appflow": "72%", "fig:classes": "80%", "fig:samples": "100%",
     "fig:gap": "100%", "fig:confbase": "95%", "fig:methods": "100%", "fig:ftcurve": "90%", "fig:recall": "100%",
     "fig:confbest": "95%", "fig:curves": "100%", "fig:camex": "95%", "fig:tsne": "100%", "fig:resampling": "100%",
     "fig:stages": "80%", "fig:degradations": "100%", "fig:stability": "100%",

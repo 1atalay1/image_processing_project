@@ -553,16 +553,17 @@ def implementation(d: Doc, f):
     d.p("The Python package <code>domainshift</code> holds the study; each stage is a command-line module that writes its "
         "outputs into a run directory, so a stage can be repeated alone. <code>mobile/</code> is a separate Flutter "
         "project that only needs the exported model files.")
-    d.listing("lst:tree", "Repository layout.", """
-domainshift/    research code (data, augmentation, models, training, metrics, analysis, export, gate, robustness)
-scripts/        notebook builders, dataset inspection, augmentation preview, synthetic data, predict_photo.py
-tests/          unit tests and a smoke test of the whole pipeline on synthetic data
-mobile/         Flutter application: lib/ (Dart), test/, integration_test/, assets/model/, build_apk.ps1
-release/        ready-to-install APK (arm64)
-result/         result files of the experiments (tables, figures, predictions, gate, robustness, benchmark)
-ceng471/        course report, slides, study guide, demo photos and the scripts that build them
-colab_*.ipynb   Colab notebooks for the full study, the lesion gate and the robustness evaluation
-""")
+    d.table("tab:tree", "Repository layout.", ["Folder", "Contents"], [
+        ["domainshift/", "Research code: data, augmentation, models, training, metrics, analysis, export, gate, "
+                         "robustness."],
+        ["scripts/", "Notebook builders, dataset inspection, augmentation preview, synthetic data, predict_photo.py."],
+        ["tests/", "Unit tests and a smoke test of the whole pipeline on synthetic data."],
+        ["mobile/", "Flutter application: lib/ (Dart), test/, integration_test/, assets/model/, build_apk.ps1."],
+        ["release/", "Ready-to-install APK (arm64)."],
+        ["result/", "Result files of the experiments: tables, figures, predictions, gate, robustness, benchmark."],
+        ["ceng471/", "Course report, slides, study guide, demo photos and the scripts that build them."],
+        ["colab_*.ipynb", "Colab notebooks for the full study, the lesion gate and the robustness evaluation."],
+    ], num_from=99, widths=["22%", "78%"])
     d.table("tab:files", "Main modules and what they do.", ["Module", "Role"], [
         ["prepare.py", "Read both datasets, harmonise labels, split by group, build the 256×256 cache."],
         ["augment.py", "GPU augmentation: evaluation, standard and smartphone modes."],
@@ -608,33 +609,3 @@ colab_*.ipynb   Colab notebooks for the full study, the lesion gate and the robu
         ["--dann_lambda", "0.3 (also 0.1)", "maximum gradient-reversal weight"],
         ["--seeds, --folds", "0 1 2; 0–4", "repetitions and patient folds (pipeline.py)"],
     ], num_from=99, widths=["33%", "30%", "37%"])
-
-    d.heading(2, "Installation, running and a worked example", label="sec:example")
-    d.p("The full installation and training commands are in README.md of the repository. The quickest way to see the processing stages on a computer "
-        "needs only NumPy, Pillow and ONNX Runtime:")
-    d.raw("<pre>pip install numpy pillow onnxruntime\n"
-          "python scripts/predict_photo.py ceng471/demo/lesion.jpg\n\n"
-          "photo: lesion.jpg (512 x 512)\n"
-          "lesion gate: 1.0000 (threshold 0.5) -&gt; accepted\n"
-          "  NV   100.0%\n"
-          "  ...\n"
-          "stages saved to lesion_stages.png</pre>")
-    d.p(f"{d.ref('fig:demo')} is the picture it saves. The demo photo is a crop of a PAD-UFES-20 image, which was part of "
-        "the training data of the application's model: it illustrates the stages, not the accuracy. "
-        "<code>ceng471/demo/healthy_skin.jpg</code> (skin next to the mole) is rejected by the gate.")
-    d.figure("fig:demo", "Stages of one photo: original, centre square, network input, 7×7 class activation map, "
-                         "heatmap and class probabilities.", FIGURES / "fig_demo_stages.png")
-    d.p("The application is installed from release/skin-lesion-classifier-arm64-v8a.apk (or built with "
-        f"mobile/build_apk.ps1). {d.ref('fig:app')} shows it with the same demo photos.")
-    d.grid("fig:app", "The Android application on the emulator: start screen with the measured error rate and "
-                      "self-check; healthy skin rejected; heatmap; class scores. The time line under the scores is cut "
-                      "off, because the emulator is far slower than a phone.",
-           [(FIGURES / "app_start.png", "(a) start"), (FIGURES / "app_reject.png", "(b) rejected"),
-            (FIGURES / "app_heatmap.png", "(c) heatmap"), (FIGURES / "app_scores.png", "(d) scores")],
-           columns=4, width="100%")
-
-    d.heading(2, "External code, models and licences")
-    d.p(f"The only adapted source code is the resampling of Pillow (MIT-CMU), ported to Dart. The EfficientNet-B0 and "
-        f"MobileNetV3-Small architectures and ImageNet weights come from torchvision (BSD-3). The libraries and their "
-        f"licences are listed in {d.ref('tab:repos')} and in THIRD_PARTY_NOTICES.md; the dataset licences are in "
-        f"{d.ref('tab:datasets')} (ISIC 2019 and MILK10k are non-commercial).")
