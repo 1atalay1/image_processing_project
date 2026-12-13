@@ -187,18 +187,17 @@ def build(deck: Deck, f, t: dict, a: dict):
               ], [0.2, 0.8], size=14, rowh=44)])
 
     # 3 ------------------------------------------------------------------------------------ questions
-    deck.add("Six research questions, two people", 1, 35,
-             f"These are the questions we measured. I cover data, baseline, evaluation, the lesion gate and the "
-             f"robustness test; {names[2]} covers the adaptation methods, Grad-CAM and the app. We both worked on "
-             f"code and experiments, and we both do the demo.",
+    deck.add("Five research questions, two people", 1, 35,
+             f"These are the questions we measured. I cover data, baseline, evaluation and the lesion gate; "
+             f"{names[2]} covers the adaptation methods, the results and the conclusion. We both worked on code and "
+             f"experiments.",
              [grid(40, 98, 880, [
                  ["", "Question"],
                  ["RQ1", "How much is lost from dermoscopy to phone photos?"],
                  ["RQ2", "How much does phone-style augmentation recover, with no phone data?"],
                  ["RQ3", "How much do a few labelled phone photos help?"],
                  ["RQ4", "Does unsupervised adversarial adaptation (DANN) help?"],
-                 ["RQ5", "Where do the models look? (Grad-CAM)"],
-                 ["RQ6", "Can non-lesion photos be rejected, and which image problems hurt?"],
+                 ["RQ5", "Can photos without a skin lesion be rejected?"],
              ], [0.08, 0.92], size=14, rowh=29),
               box(40, 326, 430, 156, [
                   f"**{names[1]}**",
@@ -213,35 +212,7 @@ def build(deck: Deck, f, t: dict, a: dict):
                   "device tests and user guide."],
                   fill="lt2", line="accent3", size=13, align="left", anchor="top", space=5)])
 
-    # 4 ------------------------------------------------------------------------------------ related work
-    cards = [
-        ("Esteva et al., 2017", "One CNN matched 21 dermatologists on biopsy-proven tasks (129,450 images).",
-         "Start from ImageNet weights."),
-        ("Gessert et al., 2020", "ISIC 2019 winner, an EfficientNet ensemble: balanced accuracy 74.2% in "
-                                 "cross-validation, 63.6% on the test set.", "One EfficientNet-B0 fits a phone."),
-        ("Daneshjou et al., 2022", "Dermatology AI lost 27–36% ROC-AUC on diverse clinical images; fine-tuning closed "
-                                   "the gap.", "Test on another domain."),
-        ("Ganin et al., 2015–16", "DANN: a gradient-reversal layer learns features that do not reveal the domain, "
-                                  "without target labels.", "Our unsupervised method."),
-        ("Zhao et al., 2019", "If the class mix differs, domain-invariant features need not give low target error.",
-         "Watch the class mix."),
-        ("Freeman et al., 2020", "Review of skin-cancer phone apps: they cannot be relied on to detect all cancers.",
-         "Call ours a prototype."),
-    ]
-    elements = []
-    for i, (who, finding, use) in enumerate(cards):
-        x, y = 40 + (i % 3) * 298, 98 + (i // 3) * 200
-        elements += [box(x, y, 284, 186, "", fill="lt2"),
-                     text(x + 14, y + 12, 256, 22, who, size=16, bold=True, color="accent1", font="head"),
-                     text(x + 14, y + 42, 256, 92, finding, size=14),
-                     text(x + 14, y + 144, 256, 36, "→ " + use, size=13, italic=True, color="accent2")]
-    deck.add("What earlier work told us", 2, 40,
-             "Transfer learning works for skin images, but accuracy often drops on a new source. DANN is the classic "
-             "way to adapt without labels, and theory warns that it can fail when the class mix differs, which "
-             "became important for us. Reviews of consumer apps are a reason to be careful with any claim.",
-             elements)
-
-    # 5 ------------------------------------------------------------------------------------ datasets
+    # 4 ------------------------------------------------------------------------------------ datasets
     deck.section("Data and baseline")
     top = max(max(isic_share.values()), max(pad_share.values())) * 1.15
     deck.add("Two public datasets with very different class mixes", 1, 35,
@@ -265,7 +236,7 @@ def build(deck: Deck, f, t: dict, a: dict):
                                         "SCC squamous cell carcinoma · BKL benign keratosis"],
                    size=13, space=8)])
 
-    # 6 ------------------------------------------------------------------------------------ preprocessing
+    # 5 ------------------------------------------------------------------------------------ preprocessing
     steps = ["Photo, any size", "Turn upright (EXIF)", "Centre square", "Anti-aliased bicubic to 256×256",
              "Bilinear to 224×224, normalise", "CNN"]
     elements = []
@@ -298,7 +269,7 @@ def build(deck: Deck, f, t: dict, a: dict):
              "phone. Splits are by patient or lesion, so the model is never tested on a person it has seen.",
              elements)
 
-    # 7 ------------------------------------------------------------------------------------ baseline and metric
+    # 6 ------------------------------------------------------------------------------------ baseline and metric
     always_nv = test_n["NV"] / sum(test_n.values())
     deck.add("Baseline: EfficientNet-B0, judged by balanced accuracy", 1, 30,
              "Plain accuracy is misleading with these class mixes: a program that always answers nevus gets more than "
@@ -326,7 +297,7 @@ def build(deck: Deck, f, t: dict, a: dict):
                                        "lesions, averaged over the seeds; differences between methods are paired."],
                   fill=None, line="accent1", size=14)])
 
-    # 8 ------------------------------------------------------------------------------------ the gap
+    # 7 ------------------------------------------------------------------------------------ the gap
     per_class = table("table_gap_per_class.csv")
     per_class = per_class[per_class.model == "Baseline (ISIC only)"].set_index("class").loc[list(CLASSES)]
     majority = max(pad_share, key=pad_share.get)
@@ -352,6 +323,39 @@ def build(deck: Deck, f, t: dict, a: dict):
                      ("PAD-UFES-20", per_class.recall_cross_domain,
                       [f"{v:.2f}" for v in per_class.recall_cross_domain], "accent2")],
                     legend=True, size=13, top=1.0, alt="recall per class on both datasets")])
+
+    # 8 ------------------------------------------------------------------------------------ gate
+    summary, test, energy = f.gate["summary"], f.gate["test"], f.energy
+    rejected = {kind: 1 - test[kind]["accepted"] for kind in ("imagenette", "flowers")}
+    deck.add("A second network refuses photos without a lesion", 1, 40,
+             "The classifier must choose one of six diseases, even for a photo of a hand or a flower. We first tried "
+             "thresholds on its own outputs, which let most unrelated pictures through. A small separate network "
+             "trained on lesions, hands, faces, healthy skin and objects works far better, including on two kinds of "
+             "pictures it never saw: everyday objects of Imagenette and flowers.",
+             [box(40, 100, 96, 48, "Photo", fill="lt2", line="accent1"),
+              box(168, 92, 214, 64, ["**Lesion gate**", "MobileNetV3-Small, threshold 0.5"], fill="accent1",
+                  color="lt1", size=13),
+              box(432, 78, 190, 40, "Classifier + heatmap", fill="lt2", line="accent4", size=13),
+              box(432, 134, 190, 40, "“No skin lesion found”", fill="lt2", line="accent2", size=13),
+              arrow(136, 124, 168, 124), arrow(382, 110, 432, 98), arrow(382, 138, 432, 154),
+              text(388, 82, 42, 18, "yes", size=12, color="accent4"),
+              text(388, 150, 42, 18, "no", size=12, color="accent2"),
+              grid(40, 196, 590, [
+                  ["Rejection method", "Lesion photos kept", "Imagenette rejected", "Flowers rejected"],
+                  ["Softmax confidence", f"{energy['msp']['tpr_holdout']:.0%}",
+                   f"{1 - energy['msp']['ood']['imagenette']['accepted']:.0%}",
+                   f"{1 - energy['msp']['ood']['flowers']['accepted']:.0%}"],
+                  ["Energy score", f"{energy['energy']['tpr_holdout']:.0%}",
+                   f"{1 - energy['energy']['ood']['imagenette']['accepted']:.0%}",
+                   f"{1 - energy['energy']['ood']['flowers']['accepted']:.0%}"],
+                  ["**Lesion gate**", f"**{summary['lesion_accepted']:.0%}**", f"**{rejected['imagenette']:.1%}**",
+                   f"**{rejected['flowers']:.1%}**"],
+              ], [0.34, 0.24, 0.22, 0.2], size=14, rowh=32),
+              box(40, 346, 590, 64, f"Healthy skin, hands and faces (test): **{summary['healthy_skin_rejected']:.1%}** "
+                                    "rejected", fill="lt2", size=17),
+              text(40, 424, 590, 60, "Not tested: other skin conditions such as eczema or acne. They will probably pass "
+                                     "the gate and receive one of the six labels.", size=13, color="accent6"),
+              picture(FIGURES / "app_reject.png", 660, 92, w=260, alt="the app rejects a photo of healthy skin")])
 
     # 9 ------------------------------------------------------------------------------------ augmentation, fine-tuning
     deck.section("Adaptation")
@@ -420,143 +424,8 @@ def build(deck: Deck, f, t: dict, a: dict):
               *callout(690, 354, f"{base.isic_test_ba:.2f} → {full.isic_test_ba:.2f}",
                        "the price: balanced accuracy on dermoscopy after fine-tuning", "accent2")])
 
-    # 12 ----------------------------------------------------------------------------------- why DANN failed
-    dist = table_features()
-    nv = CLASSES.index("NV")
-    deck.add("DANN mixed the two domains but not the diseases", 2, 30,
-             f"The plots show features of dermoscopy images in blue and phone images in orange. With DANN they overlap, "
-             f"so it did what it was designed for, but accuracy fell to {dann.ba:.2f}. We think the different class "
-             f"mix is the reason, as theory suggests, but we did not test that explanation separately.",
-             [picture(a["tsne_base"], 40, 96, w=270, alt="t-SNE of the baseline features"),
-              picture(a["tsne_dann"], 320, 96, w=270, alt="t-SNE of the DANN features"),
-              text(40, 416, 550, 20, "blue: dermoscopy (ISIC test)   ·   orange: phone (PAD-UFES-20)", size=12,
-                   color="accent6", align="center"),
-              grid(610, 104, 310, [
-                  ["", "Baseline", "DANN"],
-                  ["Domain classifier accuracy", f"{dist['baseline'][0]:.2f}", f"{dist['dann'][0]:.2f}"],
-                  ["Proxy A-distance", f"{dist['baseline'][1]:.2f}", f"{dist['dann'][1]:.2f}"],
-                  ["Phone BA", f"{base.ba:.3f}", f"{dann.ba:.3f}"],
-                  [f"Called nevus (true {pad_share['NV']:.0%})", f"{predicted_share('baseline')[nv]:.0%}",
-                   f"{predicted_share('dann')[nv]:.0%}"],
-              ], [0.52, 0.24, 0.24], size=13, rowh=34),
-              box(610, 300, 310, 140, [
-                  f"**Likely cause:** nevi are {isic_share['NV']:.0%} of ISIC but {pad_share['NV']:.0%} of PAD. "
-                  "Matching the whole distributions pushes phone images towards nevi.",
-                  "We did not test this explanation separately."], fill="lt2", size=14, align="left", space=8),
-              text(610, 452, 310, 40, f"The training discriminator ends at {discriminator_accuracy('dann', (0, 1, 2)):.2f} "
-                                      "accuracy (0.5 = cannot tell).", size=12, color="accent6")])
-
-    # 13 ----------------------------------------------------------------------------------- Grad-CAM
-    cam = table_cam()
-    deck.add("Grad-CAM: where the models look", 2, 30,
-             "Grad-CAM weights the last feature maps by the gradient of the class score. For our network this equals "
-             "the class activation map. On phone photos the baseline puts more attention near the edges, especially "
-             "when it is wrong. That is a correlation, not a proof. Looking at the right place is also not enough: "
-             "DANN looks at the centre and still fails.",
-             [picture(a["cam"], 30, 92, w=640, alt="Grad-CAM maps of five models on three phone images"),
-              text(690, 98, 230, 40, "**Peripheral attention** (outer ring; 1 = uniform), baseline", size=14),
-              grid(690, 146, 230, [
-                  ["Images", "Value"],
-                  ["Dermoscopy", f"{cam['isic']:.2f}"],
-                  ["Phone", f"{cam['pad']:.2f}"],
-                  ["Phone, right", f"{cam['right']:.2f}"],
-                  ["Phone, wrong", f"{cam['wrong']:.2f}"],
-              ], [0.65, 0.35], size=14, rowh=30),
-              box(690, 316, 230, 150, ["Blue: evidence for the predicted class.",
-                                       "White line: 60% of the maximum.",
-                                       "Correlation, not proof."], fill="lt2", size=14, align="left", space=8)])
-
-    # 14 ----------------------------------------------------------------------------------- gate
-    deck.section("Application")
-    summary, test, energy = f.gate["summary"], f.gate["test"], f.energy
-    rejected = {kind: 1 - test[kind]["accepted"] for kind in ("imagenette", "flowers")}
-    deck.add("A second network refuses photos without a lesion", 1, 40,
-             "The classifier must choose one of six diseases, even for a photo of a hand or a flower. We first tried "
-             "thresholds on its own outputs, which let most unrelated pictures through. A small separate network "
-             "trained on lesions, hands, faces, healthy skin and objects works far better, including on two kinds of "
-             "pictures it never saw: everyday objects of Imagenette and flowers.",
-             [box(40, 100, 96, 48, "Photo", fill="lt2", line="accent1"),
-              box(168, 92, 214, 64, ["**Lesion gate**", "MobileNetV3-Small, threshold 0.5"], fill="accent1",
-                  color="lt1", size=13),
-              box(432, 78, 190, 40, "Classifier + heatmap", fill="lt2", line="accent4", size=13),
-              box(432, 134, 190, 40, "“No skin lesion found”", fill="lt2", line="accent2", size=13),
-              arrow(136, 124, 168, 124), arrow(382, 110, 432, 98), arrow(382, 138, 432, 154),
-              text(388, 82, 42, 18, "yes", size=12, color="accent4"),
-              text(388, 150, 42, 18, "no", size=12, color="accent2"),
-              grid(40, 196, 590, [
-                  ["Rejection method", "Lesion photos kept", "Imagenette rejected", "Flowers rejected"],
-                  ["Softmax confidence", f"{energy['msp']['tpr_holdout']:.0%}",
-                   f"{1 - energy['msp']['ood']['imagenette']['accepted']:.0%}",
-                   f"{1 - energy['msp']['ood']['flowers']['accepted']:.0%}"],
-                  ["Energy score", f"{energy['energy']['tpr_holdout']:.0%}",
-                   f"{1 - energy['energy']['ood']['imagenette']['accepted']:.0%}",
-                   f"{1 - energy['energy']['ood']['flowers']['accepted']:.0%}"],
-                  ["**Lesion gate**", f"**{summary['lesion_accepted']:.0%}**", f"**{rejected['imagenette']:.1%}**",
-                   f"**{rejected['flowers']:.1%}**"],
-              ], [0.34, 0.24, 0.22, 0.2], size=14, rowh=32),
-              box(40, 346, 590, 64, f"Healthy skin, hands and faces (test): **{summary['healthy_skin_rejected']:.1%}** "
-                                    "rejected", fill="lt2", size=17),
-              text(40, 424, 590, 60, "Not tested: other skin conditions such as eczema or acne. They will probably pass "
-                                     "the gate and receive one of the six labels.", size=13, color="accent6"),
-              picture(FIGURES / "app_reject.png", 660, 92, w=260, alt="the app rejects a photo of healthy skin")])
-
-    # 15 ----------------------------------------------------------------------------------- robustness
-    stability = f.stability
-    clutter = [c for c in stability["conditions"] if c["degradation"] == "clutter"]
-    deck.add("Which image problems disturb the app?", 1, 30,
-             "We degraded 24 lesion images with noise, blur, low contrast, bad exposure, colour cast, low resolution, "
-             "JPEG and background clutter. Left: how often the predicted class stays the same. Right: how often the "
-             "gate still accepts the photo. A small lesion in a busy scene is refused, so the app asks for a close-up.",
-             [picture(RESULT / "robustness" / "fig_stability.png", 30, 92, w=660,
-                      alt="share of unchanged predictions and gate acceptance under degradations"),
-              text(710, 100, 210, 380, [
-                  f"{len(stability['degradations'])} degradations × 3 levels, {stability['n_lesions']} lesion images",
-                  "Class changes most with noise, low contrast, darkness and clutter",
-                  f"Medium clutter: the gate keeps only {clutter[1]['lesions_accepted_by_gate']:.0%}",
-                  "Uneven light and colour cast matter least",
-                  "Small set; its 12 phone images were in the app model’s training data, so it measures stability, not "
-                  "accuracy"], size=14, space=10, bullets=True)])
-
-    # 16 ----------------------------------------------------------------------------------- app
-    bench = f.bench
-    deck.add("The Android app runs the whole pipeline offline", 2, 30,
-             "The app is written in Flutter and runs both networks with ONNX Runtime on the phone. At start it checks "
-             "that the phone gives the same probabilities as Python on stored test images. These are the files we "
-             "will open if you want to see code.",
-             [picture(FIGURES / "app_scores.png", 40, 92, h=345, alt="class scores in the app"),
-              picture(FIGURES / "app_heatmap.png", 345, 92, h=345, alt="heatmap in the app"),
-              grid(670, 96, 250, [
-                  ["mobile/lib/src/", "Does"],
-                  ["preprocess.dart", "Pillow-like resize"],
-                  ["gate.dart", "lesion or not"],
-                  ["classifier.dart", "ONNX Runtime"],
-                  ["heatmap.dart", "colour overlay"],
-                  ["home_page.dart", "screen and flow"],
-              ], [0.5, 0.5], size=13, rowh=28),
-              text(670, 286, 250, 150, [
-                  f"APK {bench['apk_mb']:.0f} MB, no Internet permission",
-                  f"Laptop CPU: gate {bench['models']['gate']['median_ms']:.0f} ms, classifier "
-                  f"{bench['models']['classifier']['median_ms']:.0f} ms",
-                  "Speed on a real phone was not measured"], size=13, space=8, bullets=True),
-              text(40, 450, 600, 30, "Screens from an Android emulator.", size=12, color="accent6")])
-
-    # 17 ----------------------------------------------------------------------------------- demo
-    deck.section("Demo and conclusion")
-    deck.add("Live demonstration", 0, 150,
-             f"{names[2]} operates the phone, {names[1]} explains the stages and runs the same photo on the laptop. "
-             "Follow ceng471/presentation/DEMO.md. If the phone or the projector fails, show the figure on this slide "
-             "and the laptop script.",
-             [box(40, 98, 286, 130, ["**1. A skin lesion**", "gate accepts → six scores → heatmap"], fill="lt2",
-                  line="accent4", size=15, space=8),
-              box(337, 98, 286, 130, ["**2. Healthy skin**", "gate rejects → no class is shown"], fill="lt2",
-                  line="accent2", size=15, space=8),
-              box(634, 98, 286, 130, ["**3. The stages on the laptop**",
-                                      "python scripts/predict_photo.py ceng471/demo/lesion.jpg --out stages.png"],
-                  fill="lt2", line="accent1", size=14, space=8),
-              picture(FIGURES / "fig_demo_stages.png", 130, 244, w=700,
-                      alt="photo, centre square, network input, activation map, heatmap and scores")])
-
-    # 18 ----------------------------------------------------------------------------------- conclusion
+    # 12 ----------------------------------------------------------------------------------- conclusion
+    deck.section("Conclusion")
     columns = [
         ("What we found", "accent1", [
             f"Dermoscopy → phone costs {gap.gap_abs:.2f} balanced accuracy",
@@ -583,10 +452,8 @@ def build(deck: Deck, f, t: dict, a: dict):
                      text(x + 14, 148, 256, 280, items, size=15, space=12, bullets=True)]
     elements.append(box(40, 452, 880, 40, f"Code, report and APK: {t['repository']}  (tag {t['version']})   ·   "
                                           "Thank you. Questions?", fill="dk2", color="lt1", size=14))
-    deck.add("Results, limits and what we learned", 0, 40,
-             f"{names[1]}: the results and limitations. {names[2]}: what we learned and where to find the code. "
-             "Then questions.", elements)
-
+    deck.add("Results, limits and what we learned", 2, 40,
+             "The results and limitations, what we learned and where to find the code. Then questions.", elements)
 
 def table_features() -> dict:
     import pandas as pd
