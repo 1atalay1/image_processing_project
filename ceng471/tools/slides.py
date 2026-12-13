@@ -95,9 +95,6 @@ class Deck:
         speaker = self.names.get(who, "Both")
         for k in (1, 2):
             self.seconds[k] += seconds if who == k else seconds / 2 if who == 0 else 0
-        if extra.get("layout") != "title":
-            colour = {0: "dk2", 1: "accent1", 2: "accent3"}[who]
-            elements = [box(816, 35, 114, 26, speaker, fill=colour, color="lt1", size=11, bold=True)] + elements
         self.slides.append({"title": title, "elements": elements, "dark": False, "layout": "content",
                             "notes": f"[{speaker} – about {seconds} s]\n{notes}", **extra})
 
@@ -156,12 +153,12 @@ def build(deck: Deck, f, t: dict, a: dict):
         text(366, 450, 264, 20, "smartphone", size=13, color="lt2", align="center"),
         text(60, 506, 700, 18, "Images: ISIC 2019 (CC BY-NC 4.0) and PAD-UFES-20 (CC BY 4.0)", size=10, color="accent6"),
     ]
-    deck.add("Skin lesion classificationwhen the photo comes from a phone", 1, 15,
+    deck.add("From Dermascope to Smartphone:Classifying Skin Lesions", 1, 15,
              "Good morning. We study what happens when a skin-lesion classifier that learned from dermoscopy "
              "images is given ordinary phone photos, and we built an Android app around the result.",
              elements, layout="title", dark=True,
              subtitle=["Measuring and reducing the domain shift from dermoscopy to smartphone images",
-                       f"{t['course']}  ·  {t['semester']}  ·  Group {t['group']}", people])
+                       f"{t['course']}  ·  {t['semester']}  ·  Group ID {t['group']}", people])
 
     # 2 ------------------------------------------------------------------------------------ problem
     deck.add("A model that is good on dermoscopy can fail on a phone", 1, 40,
@@ -183,7 +180,7 @@ def build(deck: Deck, f, t: dict, a: dict):
                   ["Input", "one colour photo of a skin spot"],
                   ["Output", "6 class probabilities + heatmap, or “no skin lesion found”"],
                   ["Stages", "resize → lesion gate → CNN → class activation map"],
-                  ["Constraints", "runs offline on Android; test patients never seen in training"],
+                  ["Constraints", "test patients never seen in training"],
                   ["Success", "gap measured with 95% intervals; a method that reduces it; phone output = Python "
                               "output; non-lesion photos rejected"],
                   ["Not", "a medical device: a research prototype"],
@@ -195,14 +192,14 @@ def build(deck: Deck, f, t: dict, a: dict):
              f"robustness test; {names[2]} covers the adaptation methods, Grad-CAM and the app. We both worked on "
              f"code and experiments, and we both do the demo.",
              [grid(40, 98, 880, [
-                 ["", "Question", "Presented by"],
-                 ["RQ1", "How much is lost from dermoscopy to phone photos?", names[1]],
-                 ["RQ2", "How much does phone-style augmentation recover, with no phone data?", names[2]],
-                 ["RQ3", "How much do a few labelled phone photos help?", names[2]],
-                 ["RQ4", "Does unsupervised adversarial adaptation (DANN) help?", names[2]],
-                 ["RQ5", "Where do the models look? (Grad-CAM)", names[2]],
-                 ["RQ6", "Can non-lesion photos be rejected, and which image problems hurt?", names[1]],
-             ], [0.08, 0.74, 0.18], size=14, rowh=29),
+                 ["", "Question"],
+                 ["RQ1", "How much is lost from dermoscopy to phone photos?"],
+                 ["RQ2", "How much does phone-style augmentation recover, with no phone data?"],
+                 ["RQ3", "How much do a few labelled phone photos help?"],
+                 ["RQ4", "Does unsupervised adversarial adaptation (DANN) help?"],
+                 ["RQ5", "Where do the models look? (Grad-CAM)"],
+                 ["RQ6", "Can non-lesion photos be rejected, and which image problems hurt?"],
+             ], [0.08, 0.92], size=14, rowh=29),
               box(40, 326, 430, 156, [
                   f"**{names[1]}**",
                   "Dataset preparation, label harmonisation, patient-level splits, baseline CNN, evaluation and "
@@ -264,11 +261,9 @@ def build(deck: Deck, f, t: dict, a: dict):
                   ["Camera", "dermatoscope", "smartphone"],
                   ["Licence", "CC BY-NC 4.0", "CC BY 4.0"],
               ], [0.24, 0.38, 0.38], size=13, rowh=30),
-              text(610, 286, 310, 20, "**Labels made equal**", size=15),
-              text(610, 312, 310, 160, ["ACK → AK, NEV → NV, SEK → BKL", "DF, VASC and UNK removed from ISIC",
-                                        "AK actinic keratosis · BCC basal cell carcinoma · MEL melanoma · NV nevus · "
+              text(610, 286, 310, 160, ["AK actinic keratosis · BCC basal cell carcinoma · MEL melanoma · NV nevus · "
                                         "SCC squamous cell carcinoma · BKL benign keratosis"],
-                   size=13, space=8, bullets=True)])
+                   size=13, space=8)])
 
     # 6 ------------------------------------------------------------------------------------ preprocessing
     steps = ["Photo, any size", "Turn upright (EXIF)", "Centre square", "Anti-aliased bicubic to 256×256",
@@ -297,7 +292,7 @@ def build(deck: Deck, f, t: dict, a: dict):
         box(520, 424, 400, 58, "The phone repeats the same resizing (Pillow’s filter ported to Dart).", fill="lt2",
             size=14),
     ]
-    deck.add("Every image is prepared the same way, without leakage", 1, 40,
+    deck.add("Every image is prepared the same way", 1, 40,
              "Shrinking a large photo without a low-pass filter creates aliasing: false patterns, shown here on a "
              "zone plate. We use Pillow's anti-aliased bicubic filter in training and ported the same filter to the "
              "phone. Splits are by patient or lesion, so the model is never tested on a person it has seen.",
