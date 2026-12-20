@@ -455,7 +455,12 @@ def discussion(d: Doc, f):
           "The label mapping is approximate (BKL), and the two test sets differ in class mix and in how diagnoses were "
           "confirmed, so the gap mixes appearance, population and labelling effects.",
           "No correction for multiple comparisons: small differences between methods should not be over-interpreted.",
-          "PAD-UFES-20 comes from one university programme in Brazil; skin-tone and camera diversity were not analysed."])
+          "PAD-UFES-20 comes from one university programme in Brazil; skin-tone and camera diversity were not analysed.",
+          "The gate is evaluated mostly on images from the same collections as its training data; only Imagenette and "
+          "the flower photos are new sources.",
+          "The application was checked on an Android emulator and against the Python outputs; its speed on a physical "
+          "phone was not measured, and its model, trained on all of PAD-UFES-20, has no test set of its own. The "
+          "system is not clinically validated and must not be used for diagnosis."])
     d.heading(2, "Possible improvements")
     d.p("Besides the future work of " + d.ref("sec:conclusion") + ": mix ISIC and smartphone images in fine-tuning, "
         "correct for the class mix when aligning, calibrate the probabilities and warn about dark or blurred photos.")

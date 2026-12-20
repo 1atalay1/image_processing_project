@@ -280,13 +280,13 @@ from google.colab import files
 bundle = f'{RUNS}/deploy/mobile_model'
 names = ['skin_lesion.onnx', 'model_info.json', 'parity.json']
 missing = [n for n in names if not os.path.exists(f'{bundle}/{n}')]
-assert not missing, f"The export did not finish (missing: {missing}). Read the export output above and send it."
+assert not missing, f"The export did not finish (missing: {missing}). Read the export output above."
 sha = hashlib.sha256(open(f'{bundle}/skin_lesion.onnx', 'rb').read()).hexdigest()
 assert all(json.load(open(f'{bundle}/{n}'))['onnx_sha256'] == sha for n in names[1:]), (
     "The three files do not belong together; run the export again.")
 newest = max(os.path.getmtime(f'{RUNS}/deploy/model/model.pt'), os.path.getmtime(f'{RUNS}/report/table_methods.csv'))
 assert os.path.getmtime(f'{bundle}/model_info.json') >= newest, (
-    "These files are older than the model or the report, so the last export failed. Read its output and send it.")
+    "These files are older than the model or the report, so the last export failed. Read its output.")
 with zipfile.ZipFile(f'{DRIVE}/mobile_model.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for n in names:
         z.write(f'{bundle}/{n}', n)

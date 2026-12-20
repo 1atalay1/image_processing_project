@@ -539,14 +539,24 @@ def implementation(d: Doc, f):
     b = f.bench
     d.heading(1, "Implementation", label="sec:impl")
     d.heading(2, "Languages, libraries and hardware", label="sec:impl-env")
+    env = b["environment"]
     d.table("tab:env", "Software and hardware.", ["Where", "Versions and hardware"], [
-        ["Training and evaluation", "Python 3.13 on Google Colab with a GPU runtime; PyTorch and torchvision of that "
-                                    "runtime (minimum versions in requirements.txt); NumPy, pandas, scikit-learn, "
-                                    "Pillow, Matplotlib, ONNX, ONNX Runtime."],
+        ["Training and evaluation", "Python 3.13 on Google Colab (Linux) with a GPU runtime (NVIDIA T4); PyTorch and "
+                                    "torchvision of that runtime (minimum versions in requirements.txt); NumPy, pandas, "
+                                    "scikit-learn, Pillow, Matplotlib, ONNX, ONNX Runtime. Development environment: the "
+                                    "Colab notebooks colab_*.ipynb."],
+        ["Local computer", f"{env['os']} Education, {env['cpu']}, {env['logical_cores']} logical cores, 8 GB RAM, no "
+                           f"GPU. Python {env['python']}, PyTorch 2.7.1 (CPU), ONNX Runtime {env['onnxruntime']}, "
+                           f"NumPy {env['numpy']}, Pillow {env['pillow']}. Used for everything that needs no GPU: the "
+                           "robustness, resampling, time and memory measurements, the tests, this report and the "
+                           "APK build."],
         ["Android application", "Flutter 3.44.2 (Dart 3.12.2); flutter_onnxruntime 1.9.0 with onnxruntime-android "
                                 "1.28.0; image 4.13.1, image_picker 1.2.4, path_provider 2.1.6, crypto 3.0.8; Java 17, "
                                 "Gradle 9.1.0, Android Gradle Plugin 9.0.1, Kotlin 2.3.20; compileSdk 36, minSdk 24, "
                                 "targetSdk 36."],
+        ["Test device", "Android emulator (API 36, x86_64, 2 CPU cores, 2 GB RAM); the release APK targets 64-bit ARM "
+                        "phones with Android 7.0 or newer. The speed of the application on a physical phone was not "
+                        "measured."],
     ], num_from=99, widths=["22%", "78%"], keep=False)
 
     d.heading(2, "Architecture and directory structure")
@@ -561,7 +571,7 @@ def implementation(d: Doc, f):
         ["mobile/", "Flutter application: lib/ (Dart), test/, integration_test/, assets/model/, build_apk.ps1."],
         ["release/", "Ready-to-install APK (arm64)."],
         ["result/", "Result files of the experiments: tables, figures, predictions, gate, robustness, benchmark."],
-        ["ceng471/", "Course report, slides, study guide, demo photos and the scripts that build them."],
+        ["ceng471/", "Course report and the scripts that build it, slides, live demonstration plan and its photos."],
         ["colab_*.ipynb", "Colab notebooks for the full study, the lesion gate and the robustness evaluation."],
     ], num_from=99, widths=["22%", "78%"])
     d.table("tab:files", "Main modules and what they do.", ["Module", "Role"], [
@@ -609,3 +619,51 @@ def implementation(d: Doc, f):
         ["--dann_lambda", "0.3 (also 0.1)", "maximum gradient-reversal weight"],
         ["--seeds, --folds", "0 1 2; 0–4", "repetitions and patient folds (pipeline.py)"],
     ], num_from=99, widths=["33%", "30%", "37%"])
+
+    d.heading(2, "Installation, running and a worked example", label="sec:example")
+    d.p("All commands run from the repository folder. README.md and USER_GUIDE.md give every option; the Colab notebook "
+        "colab_pipeline.ipynb runs the same commands on a GPU. Install the Python dependencies (Python 3.10 or newer) and "
+        "repeat the study (an indented line continues the command above it):")
+    d.raw("<pre>pip install -r requirements.txt\n"
+          "python -m domainshift.prepare --isic_root &lt;isic&gt; --pad_root &lt;pad&gt; --out_dir prep\n"
+          "python -m domainshift.pipeline --prep_dir prep --runs_dir runs --seeds 0 1 2\n"
+          "python -m domainshift.pipeline --prep_dir prep --runs_dir runs --seeds 0\n"
+          "       --stages dann --dann_lambda 0.1 --dann_tag _l0.1\n"
+          "python -m domainshift.pipeline --prep_dir prep --runs_dir runs --seeds 0 1 2\n"
+          "       --stages deploy export writeup</pre>")
+    d.p("The lesion gate is trained with colab_gate.ipynb. Without a GPU and without the datasets, the tests run the whole "
+        "pipeline on synthetic images (<code>python -m pytest</code>), and the measurements and this report are "
+        "rebuilt from the result files:")
+    d.raw("<pre>python -m domainshift.robustness stability\n"
+          "python -m domainshift.benchmark\n"
+          "python ceng471/tools/figures.py\n"
+          "python ceng471/tools/report.py</pre>")
+    d.p("The quickest representative example runs the application's two models on one photo on a computer and needs "
+        "only NumPy, Pillow and ONNX Runtime:")
+    d.raw("<pre>pip install numpy pillow onnxruntime\n"
+          "python scripts/predict_photo.py ceng471/demo/lesion.jpg\n\n"
+          "photo: lesion.jpg (512 x 512)\n"
+          "lesion gate: 1.0000 (threshold 0.5) -&gt; accepted\n"
+          "  NV   100.0%\n"
+          "  ...\n"
+          "stages saved to lesion_stages.png</pre>")
+    d.p(f"{d.ref('fig:demo')} is the picture it saves. The demo photo is a crop of a PAD-UFES-20 image, which was part of "
+        "the training data of the application's model: it illustrates the stages, not the accuracy. "
+        "<code>ceng471/demo/healthy_skin.jpg</code> (skin next to the mole) is rejected by the gate (score 0.0005).")
+    d.figure("fig:demo", "Stages of one photo: original, centre square, network input, 7×7 class activation map, "
+                         "heatmap and class probabilities.", FIGURES / "fig_demo_stages.png")
+    d.p("The application is installed from release/skin-lesion-classifier-arm64-v8a.apk, or built with "
+        f"mobile/build_apk.ps1 (Flutter and the Android SDK). {d.ref('fig:app')} shows it with the same demo photos.")
+    d.grid("fig:app", "The Android application on the emulator: start screen with the measured error rate and "
+                      "self-check; healthy skin rejected; heatmap; class scores. The time line under the scores is cut "
+                      "off, because the emulator is far slower than a phone.",
+           [(FIGURES / "app_start.png", "(a) start"), (FIGURES / "app_reject.png", "(b) rejected"),
+            (FIGURES / "app_heatmap.png", "(c) heatmap"), (FIGURES / "app_scores.png", "(d) scores")],
+           columns=4, width="100%")
+
+    d.heading(2, "External code, models and licences")
+    d.p(f"The only adapted source code is the resampling of Pillow (MIT-CMU), ported to Dart. The EfficientNet-B0 and "
+        f"MobileNetV3-Small architectures and ImageNet weights come from torchvision (BSD-3). The libraries and their "
+        f"licences are listed in {d.ref('tab:repos')} and in THIRD_PARTY_NOTICES.md; the dataset licences are in "
+        f"{d.ref('tab:datasets')} (ISIC 2019 and MILK10k are non-commercial). Everything else in domainshift/, "
+        "scripts/, tests/, ceng471/tools/ and mobile/lib/ was written for this project.")

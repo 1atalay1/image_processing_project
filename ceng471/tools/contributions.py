@@ -1,4 +1,4 @@
-"""Who is responsible for what: the single source used by the report, the study guide and the slides.
+"""Who is responsible for what: the single source of the contribution tables of the report.
 
 The two core task lists follow the team's agreed split. Work done beyond that list (marked ``extra``) is divided between
 the two members. ``files`` are the parts of the repository each item lives in.
@@ -104,8 +104,10 @@ CATEGORIES = [
      "augmentation, fine-tuning and DANN runs, cross-domain results, Grad-CAM, app tests"),
     ("Documentation", "datasets, preprocessing, evaluation and gate sections; reproduction instructions",
      "adaptation, results and application sections; user guide"),
-    ("Presentation", "problem, datasets, preprocessing, baseline, evaluation, gate, robustness",
-     "related work, adaptation methods, cross-domain results, Grad-CAM, live demo"),
+    ("Presentation", "problem, research questions, datasets, preprocessing and its code, baseline, domain gap, "
+                     "augmentation and fine-tuning; explains the processing stages in the live demo",
+     "related work, DANN, comparison of the methods, lesion gate, application code, conclusions; runs the "
+     "application in the live demo"),
 ]
 
 # learning outcomes of each member, in their own words

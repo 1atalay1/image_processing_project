@@ -1,7 +1,7 @@
 # Live demonstration plan
 
-Part of slide 17, about 2.5 minutes. Person 2 operates the phone, Person 1 explains the stages and runs the same photo
-on the laptop. Rehearse it once with a clock.
+Given after slide 15 (there is no demonstration slide), about 2.5 minutes. Mustafa Emir Ceran operates the phone, Osman Gazi Atalay explains
+the stages and runs the same photo on the laptop. Rehearse it once with a clock.
 
 ## Before the day
 
@@ -29,19 +29,20 @@ on the laptop. Rehearse it once with a clock.
 
 | # | Who | Do | What appears | Say |
 |---|---|---|---|---|
-| 1 | Person 2 | Open the app. | Start screen with the model card and the measured error rates. | Everything runs on the phone; the app has no Internet permission and checks at start that it reproduces the Python outputs. |
-| 2 | Person 2 | **Choose photo** → `lesion.jpg`. | Six scores, nevus (NV) close to 100%. | Person 1: upright → centre square → anti-aliased resize → the gate accepts → the classifier → softmax. |
-| 3 | Person 2 | Switch on **Show where the model looked**. | Yellow-to-red overlay on the lesion. | It is the class activation map of the top class, not an outline of the lesion. |
-| 4 | Person 2 | **Choose photo** → `healthy_skin.jpg`. | "No skin lesion found in this photo". | The gate gave almost 0, below its threshold 0.5, so the classifier was not run. |
-| 5 | Person 1 | Run the laptop command above, then the same with `healthy_skin.jpg`. Open `stages.png`. | Console: gate 1.0000 accepted, NV 100%; for healthy skin gate 0.0005, no lesion. Picture: photo, 256 square, 224 input, 7×7 map, heatmap. | The same two ONNX files and the same stages as on the phone, made visible one by one. |
+| 1 | Mustafa Emir Ceran | Open the app. | Start screen with the model card and the measured error rates. | Everything runs on the phone; the app has no Internet permission and checks at start that it reproduces the Python outputs. |
+| 2 | Mustafa Emir Ceran | **Choose photo** → `lesion.jpg`. | Six scores, nevus (NV) close to 100%. | Osman Gazi Atalay: upright → centre square → anti-aliased resize → the gate accepts → the classifier → softmax. |
+| 3 | Mustafa Emir Ceran | Switch on **Show where the model looked**. | Yellow-to-red overlay on the lesion. | It is the class activation map of the top class, not an outline of the lesion. |
+| 4 | Mustafa Emir Ceran | **Choose photo** → `healthy_skin.jpg`. | "No skin lesion found in this photo". | The gate gave almost 0, below its threshold 0.5, so the classifier was not run. |
+| 5 | Osman Gazi Atalay | Run the laptop command above, then the same with `healthy_skin.jpg`. Open `stages.png`. | Console: gate 1.0000 accepted, NV 100%; for healthy skin gate 0.0005, no lesion. Picture: photo, 256 square, 224 input, 7×7 map, heatmap. | The same two ONNX files and the same stages as on the phone, made visible one by one. |
 
 Do not photograph classmates' skin: the model is wrong often, and a "melanoma" answer would be upsetting. If someone
 asks for a live photo, photograph your own hand and expect the "no lesion" message.
 
 ## If something fails
 
-* **Phone or mirroring:** use the laptop script (step 5) for both photos; slide 17 shows the expected picture.
-* **Laptop Python:** show `ceng471/figures/fig_demo_stages.png` and the app screenshots on slides 14 and 16.
+* **Phone or mirroring:** use the laptop script (step 5) for both photos; the figure `ceng471/figures/fig_demo_stages.png` shows the expected picture.
+* **Laptop Python:** show `ceng471/figures/fig_demo_stages.png` and the app screenshots `ceng471/figures/app_*.png`
+  (Figure 10 of the report).
 * Do not demonstrate on the Android emulator: one photo took tens of seconds there.
 
 ## Code tour: be ready to open any of these

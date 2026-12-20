@@ -99,7 +99,7 @@ for recipe, value in EXPECTED.items():
     if abs(got - value) > 0.01:
         bad.append(recipe)
 print(clean['clean_vs_stored_predictions'])
-assert not bad, f'These models do not reproduce the study results: {{bad}}. Send this output.'
+assert not bad, f'These models do not reproduce the study results: {{bad}}. Read the output above.'
 """)
 
 md("## 4. All degradations (about 10 minutes)")

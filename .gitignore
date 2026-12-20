@@ -11,3 +11,9 @@ __pycache__/
 /runs/
 # downloaded copy of the lesion gate; the app's copy is in mobile/assets/model/
 /gate_model/
+# operating-system files
+.DS_Store
+Thumbs.db
+# generated packages: the Colab code package (scripts/make_zip.py) and APKs built locally (the release copy is in release/)
+/skin-domain-shift.zip
+/mobile/dist/

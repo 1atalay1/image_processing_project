@@ -20,9 +20,9 @@ from common import CENG, SEEDS, Doc, build_pdf, facts, table, team, todo  # noqa
 TITLE = "Measuring and Reducing Domain Shift in Deep Learning-Based Multi-Class Skin Lesion Classification"
 OUT = CENG / "report" / "CENG471_Report.pdf"
 
-# Denser page than the study guide's: smaller type and margins, a title block instead of a cover page, sections that run
-# on without a new page, and figures that float: a figure that does not fit at the bottom of a page moves to the top
-# of the next one while the text after it fills the gap (as in LaTeX).
+# Denser page than the shared style sheet's: smaller type and margins, every main section on a new page, and figures
+# that float: a figure that does not fit at the bottom of a page moves to the top of the next one while the text after
+# it fills the gap (as in LaTeX). The cover page keeps the shared style.
 COMPACT_CSS = """
 @page { margin: 18mm 18mm 18mm 18mm; }
 body { font: 11pt/1.4 Cambria, 'Times New Roman', serif; }
@@ -46,14 +46,8 @@ td { padding: 1.4pt 3pt; }
 .note { padding: 3pt 7pt; margin: 3pt 0 6pt; }
 .grid span { font-size: 8.5pt; }
 .small { font-size: 9.5pt; }
-.cover { page: auto; width: auto; height: auto; padding: 0 0 4pt; display: block; break-after: auto; }
-.cover .course { font-size: 11pt; }
-.cover .kind { margin-top: 8pt; font-size: 9.5pt; letter-spacing: 1.2pt; }
-.cover .title { font-size: 20pt; margin: 4pt 0 4pt; line-height: 1.18; }
-.cover .sub { font-size: 12pt; line-height: 1.3; }
-.cover table { margin: 8pt 0 6pt; font-size: 11pt; }
-.cover td { padding: 1.5pt 14pt 1.5pt 0; }
-.cover .foot { margin-top: 6pt; font-size: 10pt; line-height: 1.4; }
+.cover table { font-size: 12pt; }
+.keywords { margin-top: 6pt; }
 .toc { columns: 1; font-size: 12pt; }
 .toc div { margin-bottom: 2pt; }
 .toc .l1 { margin-top: 7pt; font-weight: normal; }
@@ -67,11 +61,11 @@ p:has(+ .eq) { break-after: avoid; }
 """
 
 
-# Width of every figure in the compact report, in per cent of the text width (the study guide uses the widths given where
-# the figures are added). Every figure is wide enough to read when printed.
+# Width of every figure in the report, in per cent of the text width (these replace the widths given where the
+# figures are added). Every figure is wide enough to read when printed.
 FIGURE_WIDTHS = {
     "fig:pipeline": "90%", "fig:kernel": "100%", "fig:augstages": "100%", "fig:augpreview": "100%", "fig:dann": "90%",
-    "fig:appflow": "72%", "fig:classes": "80%", "fig:samples": "100%",
+    "fig:appflow": "72%", "fig:classes": "80%", "fig:samples": "100%", "fig:demo": "100%", "fig:app": "100%",
     "fig:gap": "100%", "fig:confbase": "95%", "fig:methods": "100%", "fig:ftcurve": "90%", "fig:recall": "100%",
     "fig:confbest": "95%", "fig:curves": "100%", "fig:camex": "95%", "fig:tsne": "100%", "fig:resampling": "100%",
     "fig:stages": "80%", "fig:degradations": "100%", "fig:stability": "100%",
@@ -111,9 +105,12 @@ features of the two domains much harder to tell apart. The best recipe was expor
 Android phone, behind a second small network that rejects photos without a skin lesion, with the training preprocessing
 reimplemented on the device and a heatmap of the evidence for each prediction. The system is a research prototype, not a
 medical device.</p>
+<p class="keywords"><b>Keywords:</b> domain shift; domain adaptation; skin lesion classification; dermoscopy; smartphone
+images; image resampling; data augmentation; transfer learning; domain-adversarial neural network; Grad-CAM;
+out-of-distribution detection; on-device inference.</p>
 """
-    return (f'{cover}{abstract}<div style="break-after: page"></div>'
-            f'<h1 class="flow" style="margin-top:0">Contents</h1>{toc}<div style="break-after: page"></div>')
+    # cover on its own page, then abstract, keywords and contents together on the second page
+    return f'{cover}{abstract}<h1 class="flow">Contents</h1>{toc}<div style="break-after: page"></div>'
 
 
 def introduction(d: Doc, f):

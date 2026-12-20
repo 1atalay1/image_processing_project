@@ -2,7 +2,7 @@
 
     python scripts/inspect_datasets.py /path/to/isic2019 /path/to/pad-ufes-20
 
-Paste the output to the person debugging the pipeline if `domainshift.prepare` cannot find labels or images.
+Run it to see where the labels and images are if `domainshift.prepare` cannot find them.
 Only needs pandas and Pillow.
 """
 import sys

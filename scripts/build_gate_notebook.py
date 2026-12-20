@@ -33,7 +33,7 @@ and healthy skin are rejected instead of getting a diagnosis.
 1. `Runtime → Change runtime type → T4 GPU`
 2. `Runtime → Run all` (about 30 minutes). Right at the start Google Drive asks for access: allow it, so that a copy of
    the result is saved there.
-3. At the end **`gate_model.zip`** is downloaded. Send that file back.
+3. At the end **`gate_model.zip`** is downloaded; unzip it into `mobile/assets/model/`.
 
 Data used (downloaded by this notebook): PAD-UFES-20 (CC BY 4.0), MILK10k (CC BY-NC), 11k Hands (academic use),
 FairFace (CC BY 4.0), COCO val2017, and Imagenette + flower photos for testing only.
@@ -65,7 +65,7 @@ import subprocess, sys
 check = subprocess.run([sys.executable, '-c', 'from domainshift.gate import preflight; preflight()'],
                        cwd='{CODE_DIR}', capture_output=True, text=True)
 print(check.stdout[-3000:], check.stderr[-3000:])
-assert check.returncode == 0, 'The setup failed. Send the output above.'
+assert check.returncode == 0, 'The setup failed. Read the output above.'
 """)
 
 md("## 2. Data (about 5.5 GB, 5-10 minutes)")
@@ -101,8 +101,8 @@ expected = {PAD: 2200, HANDS: 10000, f'{DATA}/milk': 10000, f'{DATA}/coco': 4900
 for root, least in expected.items():
     n = count(root)
     print(f'{n:6d} images  {root}')
-    assert n >= least, f'A download is incomplete or its layout changed: {root}. Send this output.'
-assert os.path.getsize(f'{DATA}/fairface.parquet') > 60e6, 'The FairFace download failed. Send this output.'
+    assert n >= least, f'A download is incomplete or its layout changed: {root}. Read the output above.'
+assert os.path.getsize(f'{DATA}/fairface.parquet') > 60e6, 'The FairFace download failed. Read the output above.'
 """)
 
 md("## 3. Train, choose the threshold, test and export (about 20 minutes)")
@@ -118,14 +118,14 @@ from google.colab import files
 OUT = '/content/gate_out'
 names = ['gate.onnx', 'gate_info.json', 'gate_parity.json', 'gate_report.json']
 missing = [n for n in names if not os.path.exists(f'{OUT}/{n}')]
-assert not missing, f'Training did not finish (missing: {missing}). Send the output of the cell above.'
+assert not missing, f'Training did not finish (missing: {missing}). Read the output of the cell above.'
 s = json.load(open(f'{OUT}/gate_report.json'))['summary']
 print(f"lesion photos accepted:        {s['lesion_accepted']:.1%}   (aim: at least 97%)")
 print(f"healthy skin rejected:         {s['healthy_skin_rejected']:.1%}   (aim: at least 95%)")
 print(f"everyday objects rejected:     {s['objects_rejected']:.1%}")
 print(f"never-seen picture kinds:      {s['unseen_rejected']:.1%} rejected")
 if s['lesion_accepted'] < 0.97 or s['healthy_skin_rejected'] < 0.95:
-    print('Below the aim: send this output before using the model.')
+    print('Below the aim: check these numbers before using the model.')
 with zipfile.ZipFile('/content/gate_model.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for n in names:
         z.write(f'{OUT}/{n}', n)

@@ -7,8 +7,9 @@ computer.
 
 Your Drive keeps the data cache and the finished runs in `MyDrive/skin_domain_shift/`. Nothing has to be deleted.
 
-1. **Replace the code package:** rename the old `skin-domain-shift.zip` on Drive (Drive would otherwise keep two files
-   with the same name), then upload the new one. The notebook stops with an error if it finds old code.
+1. **Replace the code package:** build it with `python scripts/make_zip.py` (it writes `skin-domain-shift.zip` into the
+   project folder), rename the old `skin-domain-shift.zip` on Drive (Drive would otherwise keep two files with the
+   same name), then upload the new one. The notebook stops with an error if it finds old code.
 2. In Colab: `File → Upload notebook` → the new `colab_pipeline.ipynb`. Then `Runtime → Change runtime type → T4 GPU`.
 3. Run the cells in order. Before section 5, the **plan cell** shows which runs will be skipped and which will be
    trained. Runs made with an older recipe move to `runs/_superseded/`. Once all three seeds have run it reads
@@ -28,7 +29,8 @@ Your Drive keeps the data cache and the finished runs in `MyDrive/skin_domain_sh
 
 ## B. First-time setup (new Drive or new computer)
 
-1. Create the folder `MyDrive/skin_domain_shift/` and upload `skin-domain-shift.zip` into it.
+1. Build the code package with `python scripts/make_zip.py`, create the folder `MyDrive/skin_domain_shift/` and
+   upload `skin-domain-shift.zip` into it.
 2. Open `colab_pipeline.ipynb` in Colab and select a T4 GPU.
 3. Datasets (`DATA_SOURCE` in section 2):
    * `"kaggle"` (default) downloads them directly. If Kaggle asks you to sign in: kaggle.com → *Settings → API →
